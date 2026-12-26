@@ -1,0 +1,44 @@
+name: Check the 25 control laboratories
+on:
+  push:
+    paths:
+      - "labs/**"
+      - "notebooks/**"
+      - "requirements.txt"
+      - "run_all.py"
+      - ".github/workflows/labs.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python run_all.py
+      - name: Check notebooks and bundled sources
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import json
+          with ZipFile('Python_Labs.zip') as archive:
+              for i in range(1,26):
+                  p = Path(f'notebooks/notebook{i:02}.ipynb')
+                  for file in [p,Path(f'labs/lab{i:02}.py')]:
+                      assert archive.read(file.as_posix())==file.read_bytes()
+                  for cell in json.loads(p.read_text())['cells']:
+                      if cell['cell_type']=='code':
+                          compile(''.join(cell['source']),str(p),'exec')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: control-lab-figures
+          path: figures/*.pdf
+          if-no-files-found: error
