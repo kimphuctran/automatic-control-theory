@@ -9,6 +9,28 @@
 
 Faites une prédiction, lancez la simulation et modifiez une hypothèse. Dans votre compte rendu, distinguez démonstration, vérification numérique et observation.
 
+## Enseignement, rédaction et révision du manuel
+
+**2009 · Premières notes de cours**
+
+En 2009, alors que j’enseignais à l’université Phan Chau Trinh, dans la province de Quang Nam au Vietnam, j’ai rédigé mes premières notes pour le cours *Lý thuyết điều khiển tự động* (Théorie de la commande automatique).
+
+**2009–2012 · Enseignement**
+
+J’ai assuré ce cours de 2009 à 2012. Une question d’automatique classique traverse encore le manuel. Comment savoir si un système dont la réponse paraît satisfaisante restera stable lorsque le gain, la charge ou la période d’échantillonnage change ?
+
+**2018–2024 · De l’automatique au calcul scientifique**
+
+En 2018, j’ai rejoint l’ENSAIT à l’Université de Lille. Dans mes cours en cycle ingénieur, les élèves utilisent Python et l’apprentissage automatique pour prendre des décisions de production et de gestion des stocks. À Lille, j’enseigne *Machine Learning with Python* à l’école doctorale MADIS depuis 2023 et *Using Python for Research* à l’école doctorale ENGSYS depuis 2024.
+
+**Décembre 2026 · Révision et enrichissement du manuscrit en anglais**
+
+Le manuel anglais développe le cours en 25 chapitres. Il aborde la commande optimale et sous contraintes, les expériences en Python, l’apprentissage automatique et l’apprentissage par renforcement. Les étudiants étudient la stabilité de chaque nouvelle loi de commande. Les cinq derniers chapitres portent sur les robots industriels, les usines intelligentes, les véhicules autonomes, l’équilibre des robots humanoïdes et les chaînes logistiques.
+
+Le travail éditorial a harmonisé les notations, les exemples numériques et les exercices. Chaque chapitre est accompagné d’un script Python et d’un carnet Jupyter. Les guides de travaux pratiques sont disponibles en anglais, français, néerlandais et vietnamien.
+
+[Parcours d’enseignement](https://sites.google.com/view/kim-phuc-tran#h.4tq8yq7n190f) · [Vérification des 25 scripts](https://github.com/kimphuctran/automatic-control-theory/actions/runs/51967839929)
+
 ## Expériences avec Python
 
 Utilisez Python 3.12. Extrayez l’archive et ouvrez un terminal dans le dossier contenant le fichier des dépendances. Créez et activez un environnement virtuel. Exécutez les commandes suivantes.

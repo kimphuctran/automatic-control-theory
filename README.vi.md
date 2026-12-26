@@ -9,6 +9,28 @@
 
 Dự đoán kết quả, chạy thí nghiệm rồi thay đổi một giả thiết. Trong báo cáo, phân biệt chứng minh, kiểm tra bằng số và quan sát thực nghiệm.
 
+## Lịch sử giảng dạy, biên soạn và biên tập
+
+**2009 · Biên soạn bài giảng**
+
+Năm 2009, khi là giảng viên Trường Đại học Phan Châu Trinh tại Quảng Nam, tôi biên soạn bài giảng đầu tiên cho học phần *Lý thuyết điều khiển tự động*.
+
+**2009–2012 · Giảng dạy**
+
+Tôi giảng dạy học phần này từ năm 2009 đến hết năm 2012. Một câu hỏi của lý thuyết điều khiển cổ điển vẫn xuyên suốt giáo trình. Làm thế nào để biết một hệ đang đáp ứng tốt có còn ổn định khi thay đổi hệ số khuếch đại, tải hoặc chu kỳ lấy mẫu?
+
+**2018–2024 · Từ điều khiển tự động đến tính toán khoa học**
+
+Năm 2018, tôi bắt đầu công tác tại ENSAIT, Đại học Lille. Trong chương trình kỹ sư, sinh viên sử dụng Python và học máy để ra quyết định về sản xuất và tồn kho. Tại Lille, tôi giảng dạy *Machine Learning with Python* cho nghiên cứu sinh của trường đào tạo tiến sĩ MADIS từ năm 2023 và *Using Python for Research* cho nghiên cứu sinh của ENGSYS từ năm 2024.
+
+**Tháng 12/2026 · Biên tập và mở rộng giáo trình tiếng Anh**
+
+Bản tiếng Anh phát triển học phần thành 25 chương, bổ sung điều khiển tối ưu, điều khiển có ràng buộc, thực hành Python, học máy và học tăng cường. Sinh viên áp dụng các tiêu chuẩn ổn định cho từng luật điều khiển mới. Năm chương cuối nghiên cứu robot công nghiệp, nhà máy thông minh, xe tự hành, bài toán giữ thăng bằng của robot hình người và chuỗi cung ứng.
+
+Quá trình biên tập thống nhất ký hiệu, ví dụ tính toán và bài tập giữa các chương. Mỗi chương có một chương trình Python và một Jupyter notebook. Hướng dẫn thực hành có bốn ngôn ngữ gồm tiếng Anh, tiếng Pháp, tiếng Hà Lan và tiếng Việt.
+
+[Quá trình giảng dạy](https://sites.google.com/view/kim-phuc-tran#h.4tq8yq7n190f) · [Kết quả kiểm thử 25 chương trình](https://github.com/kimphuctran/automatic-control-theory/actions/runs/51967839929)
+
 ## Thí nghiệm với Python
 
 Dùng Python 3.12. Giải nén và mở cửa sổ dòng lệnh trong thư mục chứa tệp requirements.txt. Tạo và kích hoạt môi trường ảo rồi chạy các lệnh sau.

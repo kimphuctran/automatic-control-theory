@@ -9,6 +9,28 @@
 
 Predict a result, run the experiment and change one assumption. In your report distinguish a proof, a numerical check and an observation.
 
+## Teaching, writing and revision history
+
+**2009 · Original course notes**
+
+I prepared my first lecture notes for *Lý thuyết điều khiển tự động* (Automatic Control Theory) in 2009, when I was a lecturer at Phan Chau Trinh University in Quang Nam, Vietnam.
+
+**2009–2012 · Teaching**
+
+I taught this course from 2009 through 2012. A question from classical control still runs through the book. How can we tell whether an apparently good response will remain stable when we change the gain, the load or the sampling period?
+
+**2018–2024 · From control to scientific computing**
+
+I joined ENSAIT at Université de Lille in 2018. My engineering teaching connects Python and machine learning with production and inventory decisions. At Lille I began teaching *Machine Learning with Python* for the MADIS doctoral school in 2023 and *Using Python for Research* for ENGSYS in 2024.
+
+**December 2026 · Revised and expanded English manuscript**
+
+The English text develops the course into 25 chapters. It adds constrained and optimal control, Python experiments, machine learning and reinforcement learning. Each new controller faces a stability test. The final five chapters examine industrial robots, smart factories, autonomous vehicles, humanoid balance and supply chains.
+
+The editorial work aligned the notation, numerical examples and exercises across chapters. Each chapter now has a Python script and a Jupyter notebook. The laboratory guides are available in English, French, Dutch and Vietnamese.
+
+[Teaching record](https://sites.google.com/view/kim-phuc-tran#h.4tq8yq7n190f) · [Verification of the 25 scripts](https://github.com/kimphuctran/automatic-control-theory/actions/runs/51967839929)
+
 ## Python experiments
 
 Use Python 3.12. Extract the archive and open a terminal beside the requirements file. Create a virtual environment and activate it. Run the following commands.

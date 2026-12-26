@@ -9,6 +9,28 @@
 
 Voorspel de uitkomst, voer het experiment uit en verander één aanname. Maak in je verslag onderscheid tussen een bewijs, een numerieke controle en een waarneming.
 
+## Onderwijs, totstandkoming en herziening van het boek
+
+**2009 · Eerste cursusnotities**
+
+In 2009 schreef ik mijn eerste cursusnotities voor *Lý thuyết điều khiển tự động* (Automatische regeltechniek). Ik was toen docent aan de Phan Chau Trinh-universiteit in de provincie Quang Nam in Vietnam.
+
+**2009–2012 · Onderwijs**
+
+Ik gaf dit vak van 2009 tot en met 2012. Een vraag uit de klassieke regeltechniek loopt nog steeds door het boek. Hoe weten we of een systeem dat goed lijkt te reageren stabiel blijft wanneer de versterking, de belasting of de bemonsteringsperiode verandert?
+
+**2018–2024 · Van regeltechniek naar wetenschappelijk rekenen**
+
+In 2018 ging ik aan de slag bij ENSAIT aan de Université de Lille. In de ingenieursopleiding gebruiken studenten Python en machinaal leren om beslissingen over productie en voorraden te nemen. In Lille geef ik sinds 2023 *Machine Learning with Python* aan de doctoraatsschool MADIS en sinds 2024 *Using Python for Research* aan ENGSYS.
+
+**December 2026 · Herziening en uitbreiding van het Engelse manuscript**
+
+Het Engelstalige boek werkt de cursus uit in 25 hoofdstukken. Het behandelt ook optimale regeling, regeling met beperkingen, Python-experimenten, machinaal leren en versterkend leren. Studenten onderzoeken de stabiliteit van elke nieuwe regelwet. De laatste vijf hoofdstukken gaan over industriële robots, slimme fabrieken, autonome voertuigen, het evenwicht van humanoïde robots en toeleveringsketens.
+
+Bij de redactie zijn de notatie, rekenvoorbeelden en oefeningen op elkaar afgestemd. Elk hoofdstuk heeft een Python-script en een Jupyter-notebook. De practicumhandleidingen zijn beschikbaar in het Engels, Frans, Nederlands en Vietnamees.
+
+[Onderwijservaring](https://sites.google.com/view/kim-phuc-tran#h.4tq8yq7n190f) · [Controle van de 25 scripts](https://github.com/kimphuctran/automatic-control-theory/actions/runs/51967839929)
+
 ## Experimenten met Python
 
 Gebruik Python 3.12. Pak het archief uit en open een terminal in de map met het bestand requirements.txt. Maak een virtuele omgeving aan en activeer die. Voer de volgende opdrachten uit.
