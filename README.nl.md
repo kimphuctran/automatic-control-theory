@@ -13,6 +13,8 @@ Voorspel de uitkomst, voer het experiment uit en verander één aanname. Maak in
 
 ## Onderwijs, totstandkoming en herziening van het boek
 
+Deze colleges maakten deel uit van het onderwijs dat ik van 2009 tot en met augustus 2018 ontwikkelde. Na mijn colleges over regeltechniek en industriële automatisering in Vietnam gaf ik les in Python en machine learning aan de Université Bretagne Sud. In september 2018 trad ik in dienst bij ENSAIT. [Onderwijsoverzicht, §1.2.1 (PDF)](https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf#page=22)
+
 **2009 · Eerste cursusnotities**
 
 In 2009 schreef ik mijn eerste cursusnotities voor *Lý thuyết điều khiển tự động* (Automatische regeltechniek). Ik was toen docent aan de Phan Chau Trinh-universiteit in de provincie Quang Nam in Vietnam.

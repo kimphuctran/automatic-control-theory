@@ -13,6 +13,8 @@ Predict a result, run the experiment and change one assumption. In your report d
 
 ## Teaching, writing and revision history
 
+These lectures were part of the teaching I developed from 2009 to August 2018, before joining ENSAIT in September 2018. After teaching feedback control and industrial automation in Vietnam, I taught Python and machine learning at Université Bretagne Sud. [Teaching record, §1.2.1 (PDF)](https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf#page=22)
+
 **2009 · Original course notes**
 
 I prepared my first lecture notes for *Lý thuyết điều khiển tự động* (Automatic Control Theory) in 2009, when I was a lecturer at Phan Chau Trinh University in Quang Nam, Vietnam.

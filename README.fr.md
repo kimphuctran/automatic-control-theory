@@ -13,6 +13,8 @@ Faites une prédiction, lancez la simulation et modifiez une hypothèse. Dans vo
 
 ## Enseignement, rédaction et révision du manuel
 
+Ces cours s’inscrivent dans les enseignements que j’ai élaborés de 2009 à août 2018, avant de rejoindre l’ENSAIT en septembre 2018. Après avoir enseigné la commande des systèmes et l’automatisation industrielle au Vietnam, j’ai enseigné Python et l’apprentissage automatique à l’Université Bretagne Sud. [Bilan des enseignements, §1.2.1 (PDF)](https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf#page=22)
+
 **2009 · Premières notes de cours**
 
 En 2009, alors que j’enseignais à l’université Phan Chau Trinh, dans la province de Quang Nam au Vietnam, j’ai rédigé mes premières notes pour le cours *Lý thuyết điều khiển tự động* (Théorie de la commande automatique).

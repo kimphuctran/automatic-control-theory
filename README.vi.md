@@ -13,6 +13,8 @@ Dự đoán kết quả, chạy thí nghiệm rồi thay đổi một giả thi�
 
 ## Lịch sử giảng dạy, biên soạn và biên tập
 
+Học phần này thuộc chương trình giảng dạy mà tôi từng bước xây dựng từ năm 2009 đến hết tháng 8 năm 2018. Sau khi dạy lý thuyết điều khiển và tự động hóa công nghiệp ở Việt Nam, tôi dạy Python và học máy tại Université Bretagne Sud. Tháng 9 năm 2018, tôi bắt đầu công tác tại ENSAIT. [Quá trình giảng dạy, mục 1.2.1 (PDF)](https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf#page=22)
+
 **2009 · Biên soạn bài giảng**
 
 Năm 2009, khi là giảng viên Trường Đại học Phan Châu Trinh tại Quảng Nam, tôi biên soạn bài giảng đầu tiên cho học phần *Lý thuyết điều khiển tự động*.
