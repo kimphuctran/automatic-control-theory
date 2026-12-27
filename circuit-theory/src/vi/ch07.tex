@@ -1,0 +1,35 @@
+\chapter{Hàm truyền, đồ thị Bode và ảnh hưởng của tải đo}\label{ch:7}
+
+\abstract{Bộ lọc RC khi chưa gắn tải cung cấp đường biên độ và pha tham chiếu. Dụng cụ mắc ở ngõ ra làm thay đổi bộ chia và vị trí cực. Khi đầu dò bổ sung điện dung, số đọc một chiều có thể rất gần dự kiến trong khi tần số cắt sai lệch lớn.}
+
+\keywords{đáp ứng tần số · tần số cắt · điện dung đầu dò}\index{dap ung tan so@đáp ứng tần số}\index{tan so cat@tần số cắt}\index{dien dung dau do@điện dung đầu dò}
+
+\section{Mô hình và giả thiết}
+
+\noindent\textbf{Từ bộ chia đến hàm truyền.}\enspace Nối R từ nguồn áp lý tưởng đến đầu ra, nối C từ đầu ra xuống đất. Với điều kiện đầu bằng 0 và đầu ra hở tải, bộ chia trở kháng cho H(s) = $V_{\mathrm{out}}$/$V_{\mathrm{in}}$ = 1/(1 + sRC). Tần số cực là 1/(RC) rad/s, còn tần số cắt $f_{c}$ = 1/(2πRC) Hz.
+
+\noindent\textbf{Đọc biên độ và pha.}\enspace Thay s bằng j2πf. Tại $f_{c}$, độ lớn bằng 1/√2 lần độ lợi một chiều và pha bằng −45°. Ở tần số đủ cao, mỗi khi tăng tần số mười lần, biên độ giảm xấp xỉ 20 dB. Pha tiến dần đến −90°.
+
+\noindent\textbf{Đo cả hai kênh.}\enspace Đo $V_{\mathrm{in}}$ ngay tại đầu vào mạch và $V_{\mathrm{out}}$ trên tụ cùng lúc. Dùng cùng thang biên độ cho hai số đọc (đỉnh hoặc RMS). Nếu đầu ra trễ Δt, pha bằng −360° f Δt. Ghi điện trở nguồn và đầu vào thiết bị khi so sánh phép đo với mô hình.
+
+\begin{equation}G_{\rm dB}=20\log_{10}|V_{\rm out}/V_{\rm in}|,\qquad \varphi=-\arctan(f/f_c)\end{equation}
+
+\begin{courseexample}Với R = 1 kΩ và C = 100 nF, $f_{c}$ ≈ 1,592 kHz. Nếu $V_{\mathrm{in}}$ = 1 V hiệu dụng tại $f_{c}$, $V_{\mathrm{out}}$ ≈ 0,707 V và trễ khoảng 78,5 µs, tức một phần tám chu kỳ. Tại 10$f_{c}$, |H| = 1/√101 ≈ 0,0995, tương ứng −20,04 dB.\end{courseexample}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\textwidth,height=42mm,keepaspectratio]{07-filter-vi.pdf}
+\caption{Đường độ lợi cắt mức −3,01 dB ở tần số cắt khi không tải.}\label{fig:7}\end{figure}
+
+\section{Điện dung đầu dò có thể bị che khuất khi đo một chiều}
+
+Nguồn áp lý tưởng cấp qua điện trở nối tiếp 10 kΩ. Lấy đầu ra trên tụ 1 nF nối đất. Mô hình hóa đầu dò bằng điện trở vào 1 MΩ mắc song song với điện dung vào 100 pF. Hai phần tử của đầu dò đều nối giữa đầu ra và đất. Giả sử dây nối ngắn và bỏ qua điện cảm dây.
+
+Ở chế độ một chiều, các tụ không có dòng. Độ lợi đo được bằng 1 MΩ chia cho 1,01 MΩ, tức 0,9901. Khi có quá độ, điện trở nhìn từ các tụ là 9,901 kΩ và tổng điện dung bằng 1,10 nF. Tần số cực đo được giảm từ 15,92 xuống 14,61 kHz. Độ lợi một chiều gần đúng có thể che khuất sai số tần số đáng kể.
+
+\begin{equation}\tau_{\mathrm{loaded}}=(R\parallel R_{\mathrm p})(C+C_{\mathrm p}).\end{equation}
+
+Mức cắt phải tính so với độ lợi dải thông đo được. Chỉ đối chiếu tần số cắt với giá trị danh định sẽ không xác định riêng được hai tham số của đầu dò.
+
+\begin{courseexercise}Mắc điện trở đo 1 kΩ song song với tụ. Tìm độ lợi một chiều và tần số cắt tính so với độ lợi mới.\end{courseexercise}
+
+\begin{courseexercise}Thay bằng đầu dò có cùng điện trở vào nhưng điện dung chỉ còn 10 pF. Tìm tần số cắt và độ lợi một chiều. Tần số cắt trùng danh định có chứng minh đầu dò là lý tưởng?\end{courseexercise}

@@ -1,0 +1,35 @@
+\chapter{Mạch RLC và các chế độ tắt dần}\label{ch:5}
+
+\abstract{Các cực của mạch RLC nối tiếp xác định chế độ tắt dần. Thời điểm đạt đỉnh và độ quá điều chỉnh liên hệ các cực với điện áp tụ sau kích thích bước. Hai đỉnh liên tiếp còn cho phép ước lượng điện trở khi đã biết điện cảm.}
+
+\keywords{tắt dần · độ quá điều chỉnh · độ giảm lôgarit}\index{tat dan@tắt dần}\index{do qua dieu chinh@độ quá điều chỉnh}\index{do giam logarit@độ giảm lôgarit}
+
+\section{Mô hình và giả thiết}
+
+\noindent\textbf{Chọn biến ra và điều kiện đầu.}\enspace Lấy điện áp tụ v làm đầu ra của mạch R, L, C nối tiếp. Thay i = C dv/dt vào KVL để được LC v″ + RC v′ + v = u. Hai trạng thái đầu là điện áp tụ và dòng cuộn cảm. Khi cả hai bằng 0 thì v(0) = v′(0) = 0.
+
+\noindent\textbf{Phân loại hai nghiệm.}\enspace Đặt α = R/(2L) và ω₀ = 1/√(LC). Nếu α < ω₀, hai nghiệm phức liên hợp gây dao động tắt dần với tần số góc $\omega_{d}$. Khi α = ω₀, hệ tắt dần tới hạn. Nếu α > ω₀, đáp ứng tự do gồm hai hàm mũ thực suy giảm.
+
+\noindent\textbf{Đọc đỉnh đầu sau bước vào.}\enspace Khi mạch ban đầu không tích năng và α < ω₀, đỉnh đầu của điện áp tụ xuất hiện tại $t_{p}$ = π/$\omega_{d}$. Độ vượt tương đối bằng exp(−α$t_{p}$). Phải đo độ vượt so với giá trị cuối và chuẩn hóa theo biên độ bước.
+
+\begin{equation}\omega_d=\sqrt{\omega_0^2-\alpha^2},\qquad R_{\mathrm{crit}}=2\sqrt{L/C}\end{equation}
+
+\begin{courseexample}Cho R = 20 Ω, L = 0,1 H, C = 100 µF. Ta có α = 100 s\textsuperscript{−1}, ω₀ ≈ 316,2 rad/s và $\omega_{d}$ = 300 rad/s. Sau bước 5 V, đỉnh đầu ở 10,47 ms, độ vượt khoảng 35,1\%. Điện áp đỉnh xấp xỉ 6,75 V.\end{courseexample}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\textwidth,height=42mm,keepaspectratio]{05-damping-vi.pdf}
+\caption{Giữ nguyên L và C, thay điện trở nối tiếp để quan sát ba dạng đáp ứng bước.}\label{fig:5}\end{figure}
+
+\section{Hai đỉnh dao động cho biết gì về mạch RLC nối tiếp?}
+
+Ngắt nguồn kích thích và quan sát điện áp tự do trên tụ của mạch RLC nối tiếp tắt dần dao động. Đo độ cao đỉnh so với điện áp cuối. Hai đỉnh dương liên tiếp cùng pha và cách nhau một chu kỳ dao động tắt dần. Khi lấy tỷ số hai độ cao, biên độ và pha ban đầu bị khử. Từ một đỉnh dương đến đáy âm tiếp theo chỉ là nửa chu kỳ.
+
+Hai đỉnh dương liên tiếp có độ cao 1,80 và 0,90 V, cách nhau 20 ms. Đường bao hàm mũ giảm một nửa. Hệ số suy giảm bằng 34,66 mỗi giây, còn tần số góc dao động tắt dần bằng 314,16 rad/s. Tần số góc riêng bằng căn tổng bình phương hai đại lượng này, tức 316,07 rad/s.
+
+\begin{equation}\alpha=\frac{\ln(A_1/A_2)}{T_d},\qquad \omega_d=\frac{2\pi}{T_d},\qquad R=2L\alpha.\end{equation}
+
+Nếu đo độc lập được L = 50 mH thì tổng điện trở nối tiếp là 3,47 Ω và điện dung xấp xỉ 200 µF. Điện trở suy ra bao gồm tổn hao cuộn dây và điện trở nguồn nếu chúng còn nằm trong vòng phóng điện.
+
+\begin{courseexercise}Giữ nguyên L và C. Tìm điện trở tới hạn. Nếu đặt R = 100 Ω thì đáp ứng thuộc chế độ nào?\end{courseexercise}
+
+\begin{courseexercise}Ở mạch thứ hai có cùng điện cảm, hai đỉnh dương giảm từ 1,20 xuống 0,60 V sau 10 ms. Tìm điện trở nối tiếp và điện dung.\end{courseexercise}

@@ -1,0 +1,35 @@
+\chapter{Node-voltage and mesh-current analysis}\label{ch:2}
+
+\abstract{A two-source network is solved twice, using a node potential and then two mesh currents. A second network shows how the conductance matrix changes when a voltmeter loads a node, and how to distinguish a changed circuit from a calculation error.}
+
+\keywords{node voltage · mesh current · measurement loading}\index{node voltage@node voltage}\index{mesh current@mesh current}\index{measurement loading@measurement loading}
+
+\section{Circuit model and assumptions}
+
+\noindent\textbf{Select a reference node.}\enspace Take the bottom wire as 0 V. The unknown node V connects to +12 V through 2 kΩ, to +6 V through 3 kΩ and to ground through 6 kΩ. Direct all three reference currents away from the node. Dividing a voltage in volts by a resistance in kΩ gives current in mA.
+
+\noindent\textbf{Build the node equation.}\enspace Write each branch current as (V − remote potential)/R. A grounded ideal voltage source fixes the potential at its other terminal. If a voltage source joins two unknown nodes, apply KCL to the surrounding supernode and add the source voltage constraint.
+
+\noindent\textbf{Change to mesh currents.}\enspace Place the 12 V source on the left, the 6 V source on the right and 6 kΩ in the middle. Define clockwise I₁ and I₂. The downward current in the shared branch is I₁ − I₂. KVL gives 8I₁ − 6I₂ = 12 and −6I₁ + 9I₂ = −6.
+
+\begin{equation}\frac{V-12}{2}+\frac{V-6}{3}+\frac V6=0\end{equation}
+
+\begin{courseexample}Multiply the node equation by 6 to obtain 3(V − 12) + 2(V − 6) + V = 0, hence V = 8 V. The 12 V branch supplies 2 mA. The other branches draw 2/3 and 4/3 mA. Mesh currents of 2 mA and 2/3 mA give the same V = 6(2 − 2/3) = 8 V.\end{courseexample}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\textwidth,height=42mm,keepaspectratio]{02-node.pdf}
+\caption{Both voltage sources share the reference node. The 6 kΩ branch belongs to both meshes.}\label{fig:2}\end{figure}
+
+\section{Reading the conductance matrix as a circuit}
+
+An ideal 10 V source feeds node A through 2 kΩ. A second 2 kΩ resistor connects A to ground. A 1 kΩ resistor connects A to node B, and another 1 kΩ resistor connects B to ground. Use volts, millisiemens and milliamperes. Each diagonal coefficient in the nodal matrix is the sum of the incident conductances. The off-diagonal entry is minus the conductance linking the two unknown nodes.
+
+These rules produce two equations and a useful independent check. If B is above ground while receiving no separate current injection, its voltage must lie below A. Without a meter, the equations give A at 3.333 V and B at 1.667 V. Now attach a 1 kΩ voltmeter between B and ground. Only the diagonal coefficient at B increases, from two to three millisiemens.
+
+\begin{equation}\begin{bmatrix}2&-1\\-1&2\end{bmatrix}\!\begin{bmatrix}V_A\\V_B\end{bmatrix}=\begin{bmatrix}5\\0\end{bmatrix}.\end{equation}
+
+The voltmeter reads 1.000 V and node A moves to 3.000 V. Loading one node has changed both voltages. The measurement therefore belongs in the equations used for diagnosis.
+
+\begin{courseexercise}Completely disconnect the 3 kΩ branch to the 6 V source. Find the node voltage and current drawn from 12 V.\end{courseexercise}
+
+\begin{courseexercise}Could this pair of voltages distinguish a 1 kΩ meter in parallel with a healthy 1 kΩ resistor from a single 0.5 kΩ resistor with an ideal meter?\end{courseexercise}

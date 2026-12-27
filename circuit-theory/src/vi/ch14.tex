@@ -1,0 +1,45 @@
+\chapter{Chọn đầu dò cho mạch cầu năm điện trở}\label{ch:14}
+
+\abstract{Điện trở tương đương tại cổng vận hành có thể vượt dung sai dù hai linh kiện khác nhau đều có thể là vị trí lỗi. Ta dựng lại bản ghi số 29 từ công trình của Kim Duc Tran và Kim Phuc Tran (2026), rồi dùng tập trạng thái phù hợp để trả lời hai câu hỏi. Có cần kiểm tra mạch cầu không? Nhánh song song đề xuất có đáp ứng yêu cầu vận hành không?}
+
+\keywords{mạch cầu · trạng thái phù hợp · nhánh mắc song song}\index{mach cau@mạch cầu}\index{trang thai phu hop@trạng thái phù hợp}\index{nhanh mac song song@nhánh mắc song song}
+
+\section{Xác định cổng và đại lượng đo}
+
+Đánh số bốn nút từ 0 đến 3, chọn nút 3 làm đất. Năm nhánh điện trở lần lượt nối các cặp nút (0,1), (0,2), (1,3), (2,3) và (1,2). Đầu dò Pj đo điện trở tương đương nhìn từ hai đầu nhánh Rj khi các nhánh còn lại vẫn nối trong mạch. Đại lượng vận hành là điện trở tương đương giữa nút 0 và nút 3. Quy tắc chẩn đoán không quan sát trực tiếp đại lượng này. \citep{bridge}
+
+Bản ghi số 29 của mô phỏng với hạt giống 41 cho mức thay đổi tương đối ở năm cổng là 0,4702\%, 0,0906\%, 7,6147\%, 11,1027\% và 1,3823\%. Số đọc tốt cách dự báo mô hình tối đa 0,3 điểm phần trăm. Trong các số đọc giữ lại, tối đa một số đọc có thể sai tùy ý. Một điện trở có thể mất đến 65\% điện dẫn danh định. Các giả thiết này xác định phạm vi các cách giải thích.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\textwidth,height=42mm,keepaspectratio]{bridge-topology.pdf}
+\caption{Số hiệu các nhánh và đầu dò theo mô hình lưu trữ. Điện trở vận hành được đo giữa các nút 0 và 3.}\label{fig:topology}\end{figure}
+
+\section{Dùng định luật Kirchhoff để kiểm tra giả thuyết lỗi}
+
+Trong mô hình, để dự báo một phép đo, đặt nguồn dòng thử 1 A đi vào một đầu cổng và đi ra ở đầu kia. Giải ba phương trình điện thế nút. Hiệu điện thế tính bằng vôn có trị số bằng điện trở tương đương tính bằng ôm. Lặp phép tính với mạch lành để quy đổi sang mức thay đổi tương đối. Với từng nhánh nghi lỗi, tăng tỷ lệ tổn thất điện dẫn rồi tìm khoảng phù hợp với từng số đọc tốt.
+
+Lần lượt bỏ qua từng đầu dò đã chọn, lấy giao các khoảng của những đầu dò còn lại và giữ mọi giao khác rỗng. Hai giả thuyết về số đọc sai có thể cho hai khoảng rời nhau. Lấy trung bình các đầu mút sẽ đưa thêm trạng thái không có căn cứ. Đối với một nhánh nhất định, điện trở tương đương tại một cổng không giảm khi điện dẫn nhánh suy giảm. Có thể dùng đầu mút để tính cận cho thay đổi tại cổng vận hành.
+
+\section{Hai bộ đầu dò cùng cho phép yêu cầu kiểm tra}
+
+Với P1, P3 và P4, R3 và R4 đều là vị trí lỗi phù hợp. Mức thay đổi tại cổng vận hành trước can thiệp nằm trong khoảng 3,2960\% đến 8,4143\%. Với P3, P4 và P5, vẫn còn hai vị trí đó nhưng cận trên giảm xuống 4,8761\%. Trong cả hai trường hợp, mọi trạng thái đều vượt 2,5\%. Do vậy có đủ căn cứ yêu cầu kiểm tra dù vị trí và mức độ lỗi chưa được xác định duy nhất.
+
+\begin{table}[htbp]\caption{Bản ghi 29. Mức thay đổi tương đối của điện trở vận hành (\%). Hai cận đầu tính trước khi can thiệp. Cột cuối tính sau khi mắc thêm 100 mS qua R3.}\label{tab:bridge}\centering\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Đầu dò & Trước, min. & Trước, max. & Sau, max.\\\midrule
+P1, P3, P4 & 3,2960 & 8,4143 & 4,9564\\
+P3, P4, P5 & 3,2960 & 4,8761 & 1,7197\\
+Cả năm & 3,2960 & 4,8761 & 1,7197\\
+\bottomrule\end{tabular}\end{table}
+
+\section{Đánh giá can thiệp trên mọi trạng thái còn lại}
+
+Trong mô hình, mắc nhánh điện dẫn lý tưởng 100 mS song song với R3 rồi tính lại điện trở vận hành so với giá trị mạch lành ban đầu. Với P1, P3 và P4, thay đổi xấu nhất là 4,9564\%. Với P3, P4 và P5, giá trị này bằng 1,7197\%. Chỉ bộ thứ hai bảo đảm mọi trạng thái sau can thiệp đều dưới 2,5\%. Ở bản ghi này, dùng cả năm đầu dò cho cùng các cận với bộ P3, P4 và P5.
+
+Chương trình ngoại tuyến bridge\_record29.py dùng số đọc và điện dẫn danh định đã lưu, giải lại phương trình nút và đối chiếu với bảng gốc. Điện dẫn nhánh mắc thêm tới hạn tính lại được khoảng 180,05 và 74,03 mS. Đây là các cận dưới đúng cho điều kiện bất đẳng thức nghiêm. Khi ở sát biên cần dùng kết quả sau can thiệp chưa làm tròn. Muốn xét công suất tiêu tán, giới hạn nhiệt hoặc tiếp xúc không chắc chắn, phải bổ sung mô hình.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\textwidth,height=42mm,keepaspectratio]{bridge-margin-vi.pdf}
+\caption{Mức thay đổi xấu nhất sau can thiệp và giới hạn vận hành 2,5\%.}\label{fig:margin}\end{figure}
+
+\begin{courseexercise}Chỉ có P1, P3 và P4, kỹ sư có thể khẳng định nhánh 100 mS chắc chắn gây vi phạm trên mạch đang xét không? Giữ thêm P5 thay đổi kết luận thế nào?\end{courseexercise}

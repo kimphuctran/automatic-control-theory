@@ -1,0 +1,31 @@
+\chapter{Giải thích từng dự đoán}\label{ch:9}
+
+\abstract{LIME, SHAP và kiểm tra ngẫu nhiên hóa trả lời những câu hỏi khác nhau về lời giải thích. Hai hàm điểm minh họa trùng nhau trên mọi dạng sóng bậc nhất lý tưởng nhưng phân bổ đóng góp khác nhau. Sự mơ hồ bắt nguồn từ ràng buộc vật lý giữa các đầu vào.}
+
+\keywords{giải thích cục bộ · phân bổ đóng góp · mức tham chiếu}\index{giai thich cuc bo@giải thích cục bộ}\index{phan bo dong gop@phân bổ đóng góp}\index{muc tham chieu@mức tham chiếu}
+
+\section{Câu hỏi và phương pháp}
+
+\noindent\textbf{2016 · LIME xấp xỉ một lân cận.}\enspace Ribeiro, Singh và Guestrin khớp mô hình đơn giản quanh một dự đoán, với trọng số lớn hơn cho điểm gần. Bài gốc minh họa bằng văn bản và ảnh. Khi áp dụng cho mạch RC, hãy thay đổi R và C rồi sinh lại dạng sóng để các mẫu tuân theo vật lý. \citep{lime}
+
+\noindent\textbf{2017 · SHAP phân bổ chênh lệch.}\enspace Lundberg và Lee phân bổ chênh lệch giữa dự đoán và giá trị nền cho các đặc trưng. Nêu rõ đại lượng đầu ra và tập tham chiếu. Đặc trưng tương quan như thời gian tăng và hằng số thời gian có thể mang thông tin trùng nhau. \citep{shap}
+
+\noindent\textbf{2018 · Kiểm tra bản đồ giải thích.}\enspace Adebayo và cộng sự so sánh bản đồ trước và sau khi ngẫu nhiên hóa trọng số hoặc huấn luyện lại với nhãn xáo trộn. Một số phương pháp vẫn cho bản đồ giống nhau. Trong bài tập dạng sóng, hãy lặp phép so sánh trên cùng một đầu vào. \citep{sanity}
+
+\begin{equation}f(x)=\phi_0+\phi_1+\phi_2\end{equation}
+
+\begin{courseexample}Ví dụ sư phạm với thang điểm tuyến tính. Điểm tham chiếu 0,30 và hai đóng góp +0,18, −0,04 cho điểm 0,44. Cộng lại là phép kiểm tra tính nhất quán đầu tiên.\end{courseexample}
+
+\section{Hai cách giải thích có thể khớp cùng một tập dạng sóng}
+
+Hệ thống giám sát ghi hằng số thời gian và thời gian tăng 10–90\% của một đáp ứng bậc nhất không nhiễu. Giải phương trình hàm mũ tại hai mức 10\% và 90\% tổng biến thiên cho thời gian tăng bằng hằng số thời gian nhân ln(9). Hai đại lượng phản ánh cùng một thông tin vật lý.
+
+Gọi x và y lần lượt là mức thay đổi tương đối so với danh định của hằng số thời gian và thời gian tăng. Mọi dạng sóng lý tưởng đều có x = y. Xét điểm chẩn đoán cục bộ 0,20 + 0,30x + 0,20y và một biểu thức khác 0,20 + 0,50x. Chúng trùng nhau trên mọi cặp khả dĩ của thí nghiệm nhưng phân bổ phần thay đổi vào hai đặc trưng theo cách khác nhau.
+
+\begin{equation}f_1(x,y)=0.2+0.3x+0.2y,\qquad f_2(x,y)=0.2+0.5x.\end{equation}
+
+Có thể thay riêng thời gian tăng trong phần mềm để phân biệt hai biểu thức. Phép thay đổi ấy không sinh ra từ họ mạch đang xét. Cần ghi rõ nhiễu động nào thực hiện được trên bàn thí nghiệm.
+
+\begin{courseexercise}Giá trị +0,18 có chứng minh thay tụ sẽ làm điểm giảm đúng 0,18 không?\end{courseexercise}
+
+\begin{courseexercise}Nguồn bước 3 V cấp cho mạch danh định 1 kΩ, 100 µF. So sánh việc tăng R 10\% và tăng C 10\%. Phép đo nào phân biệt được hai can thiệp?\end{courseexercise}

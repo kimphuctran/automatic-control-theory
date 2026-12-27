@@ -12,7 +12,7 @@
 
 Dự đoán kết quả, chạy thí nghiệm rồi thay đổi một giả thiết. Trong báo cáo, phân biệt chứng minh, kiểm tra bằng số và quan sát thực nghiệm.
 
-**Lý thuyết mạch tại Đại học Phan Châu Trinh** · [Bài giảng tiếng Việt](https://kimphuctran.github.io/automatic-control-theory/circuit-theory/vi/) · [English](https://kimphuctran.github.io/automatic-control-theory/circuit-theory/) · [Thực hành RC](https://kimphuctran.github.io/automatic-control-theory/circuit-theory/lab/?lang=vi) · [Học liệu](circuit-theory/)
+**Lý thuyết mạch tại Đại học Phan Châu Trinh · Chuyên khảo 2026** · [Sách tiếng Việt](https://kimphuctran.github.io/automatic-control-theory/circuit-theory/vi/) · [English](https://kimphuctran.github.io/automatic-control-theory/circuit-theory/) · [Thực hành RC](https://kimphuctran.github.io/automatic-control-theory/circuit-theory/lab/?lang=vi) · [Nguồn LaTeX Việt–Anh](circuit-theory/src/Circuit_Theory_Springer_LaTeX.zip) · [Nghiên cứu và học liệu](circuit-theory/)
 
 ## Lịch sử giảng dạy, biên soạn và biên tập
 

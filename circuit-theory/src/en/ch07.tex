@@ -1,0 +1,35 @@
+\chapter{Transfer functions, Bode plots and measurement loading}\label{ch:7}
+
+\abstract{An unloaded RC filter provides a reference magnitude and phase curve. Placing an instrument across the output alters both the divider and its pole. A good DC reading can coexist with a large cutoff-frequency error when the probe adds capacitance.}
+
+\keywords{frequency response · cutoff · probe capacitance}\index{frequency response@frequency response}\index{cutoff@cutoff}\index{probe capacitance@probe capacitance}
+
+\section{Circuit model and assumptions}
+
+\noindent\textbf{From divider to transfer function.}\enspace Connect R from an ideal voltage source to the output, and C from output to ground. With zero initial conditions and an unloaded output, the impedance divider gives H(s) = $V_{\mathrm{out}}$/$V_{\mathrm{in}}$ = 1/(1 + sRC). The pole frequency is 1/(RC) rad/s and the cutoff is $f_{c}$ = 1/(2πRC) Hz.
+
+\noindent\textbf{Read magnitude and phase.}\enspace Substitute s = j2πf. At $f_{c}$, magnitude is 1/√2 of the DC gain and phase is −45°. At sufficiently high frequencies, each tenfold increase in frequency reduces magnitude by approximately 20 dB. Phase approaches −90°.
+
+\noindent\textbf{Measure both channels.}\enspace Measure $V_{\mathrm{in}}$ at the circuit input and $V_{\mathrm{out}}$ across the capacitor simultaneously. Use the same amplitude convention (peak or RMS) for both readings. If the output lags by Δt, its phase is −360° f Δt. Record source and instrument input resistances when comparing data with the model.
+
+\begin{equation}G_{\rm dB}=20\log_{10}|V_{\rm out}/V_{\rm in}|,\qquad \varphi=-\arctan(f/f_c)\end{equation}
+
+\begin{courseexample}For R = 1 kΩ and C = 100 nF, $f_{c}$ ≈ 1.592 kHz. At $f_{c}$ with $V_{\mathrm{in}}$ = 1 V RMS, $V_{\mathrm{out}}$ ≈ 0.707 V and lags by about 78.5 µs, or one eighth of a period. At 10$f_{c}$, |H| = 1/√101 ≈ 0.0995, giving −20.04 dB.\end{courseexample}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\textwidth,height=42mm,keepaspectratio]{07-filter-en.pdf}
+\caption{The exact gain curve crosses −3.01 dB at the unloaded cutoff frequency.}\label{fig:7}\end{figure}
+
+\section{Probe capacitance can hide behind a good DC reading}
+
+Connect an ideal voltage step or sinusoidal source to a 10 kΩ series resistor and take the output across a 1 nF capacitor to ground. Model a real probe by its 1 MΩ input resistance in parallel with 100 pF of input capacitance. Both probe elements are connected from the output node to ground. Assume a short connection and neglect lead inductance.
+
+At DC the capacitors draw no current. The measured gain is 1 MΩ divided by 1.01 MΩ, or 0.9901. In a transient, the resistance seen by the capacitors is 9.901 kΩ and the total capacitance is 1.10 nF. The measured pole drops from 15.92 to 14.61 kHz. A nearly correct DC gain has therefore concealed an appreciable frequency error.
+
+\begin{equation}\tau_{\mathrm{loaded}}=(R\parallel R_{\mathrm p})(C+C_{\mathrm p}).\end{equation}
+
+The cutoff is taken relative to the measured passband gain. A test that compares only the cutoff to its nominal value cannot separately determine the two probe parameters.
+
+\begin{courseexercise}Connect a 1 kΩ measuring resistance across the capacitor. Find DC gain and cutoff relative to the new DC gain.\end{courseexercise}
+
+\begin{courseexercise}Replace the probe by one with the same input resistance but only 10 pF input capacitance. Find the new cutoff and DC gain. Does agreement of cutoff prove that the probe is ideal?\end{courseexercise}

@@ -1,0 +1,32 @@
+% Common settings for the author's English and Vietnamese course editions.
+\usepackage[paperwidth=170mm,paperheight=244mm,textwidth=124mm,textheight=191mm,centering,headheight=14pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage[no-math]{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\setmonofont[Scale=MatchLowercase]{Liberation Mono}
+\usepackage{amsmath,amssymb,graphicx,array,booktabs,tabularx,multicol,etoolbox,makeidx,xcolor,xurl}
+\usepackage[unicode,hidelinks,bookmarksnumbered,pdfpagelabels]{hyperref}
+\usepackage{bookmark}
+\graphicspath{{../figures/}}
+\makeindex
+\setcounter{tocdepth}{0}
+\setcounter{secnumdepth}{1}
+\setlength{\emergencystretch}{2.2em}
+\raggedbottom
+\urlstyle{same}
+% Identify the teaching edition released by the author.
+\makeatletter
+\patchcmd{\@maketitle}{{\Large Springer Nature\par}}{{\large\CourseEdition\par}}{}{\PackageError{circuit-theory}{Unexpected SNmono title-page definition}{}}
+\makeatother
+% Compact digital pagination with the native part and chapter headings.
+\renewcommand{\clearemptydoublepage}{\clearpage}
+\makeatletter
+\newcommand{\BookPart}[2]{\begingroup\def\@endpart{\par\vspace{13mm}}\part{#1}\noindent#2\par\endgroup}
+\makeatother
+\hypersetup{bookmarksdepth=1,pdfauthor={Kim Phuc Tran}}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.2}
+% Keep short alphabet groups compact in both language indexes.
+\renewcommand{\indexspace}{\par\vspace{2pt plus 1pt}}
+\widowpenalty=5000
+\clubpenalty=5000

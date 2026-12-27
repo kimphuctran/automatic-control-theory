@@ -1,0 +1,35 @@
+\chapter{RC diagnostic laboratory}\label{ch:11}
+
+\abstract{A reproducible RC simulation combines noisy voltage samples with an independent current reading. Residual and component bands define an inspectable rule. A finite observation window shows how the choice of a voltage reference can bias the estimated time constant.}
+
+\keywords{residual · sensor gain · parameter estimation}\index{residual@residual}\index{sensor gain@sensor gain}\index{parameter estimation@parameter estimation}
+
+\section{Question and method}
+
+\noindent\textbf{Generate the observations.}\enspace The nominal circuit has R = 1 kΩ, C = 100 µF and a 3 V input step. Generate 121 voltage samples 5 ms apart and an independent initial-current reading. Both components vary uniformly by ±1\% around their scenario values. Gaussian sensor noise has standard deviations of 6 mV and 15 µA.
+
+\noindent\textbf{Estimate the time constant and inspect residuals.}\enspace Linearly interpolate the first crossing of 3(1 − e\textsuperscript{−1}) V to estimate τ. Reconstruct the entire ideal voltage trace. Request review if the crossing is missing or the root mean square voltage error exceeds 20 mV.
+
+\noindent\textbf{Apply transparent component rules.}\enspace Estimate R from the initial current and C from τ/R. Deviations up to 8\% from nominal count as normal. At 12\% or more, report the component and the direction of deviation. Values between the thresholds trigger review.
+
+\begin{equation}R=V_s/I(0^+),\qquad C=\tau/R\end{equation}
+
+\begin{courseexample}For the first high-R case, the measured current is 2.3764 mA and the estimated time constant is 124.08 ms. This gives 1262.4 Ω and 98.29 µF with a voltage error of 5.21 mV. The rule flags high R.\end{courseexample}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\textwidth,height=42mm,keepaspectratio]{08-lab-en.pdf}
+\caption{Measure capacitor voltage over time and the independent initial current.}\label{fig:11}\end{figure}
+
+\section{A finite recording may hide a gain error}
+
+The laboratory script uses the known 3 V source level to locate the 63.2\% crossing and checks the whole waveform against the fitted model. Consider an alternative estimator that first divides each trace by its last sample. With a constant sensor gain and negligible offset, the gain cancels exactly in that ratio. A system that retains only the normalized trace loses direct evidence about the gain fault.
+
+Finite duration introduces a second effect. Suppose the last sample is acquired at three true time constants. At that time the capacitor has reached only about 95.02\% of the true final voltage. A crossing at 63.2\% of this observed endpoint occurs earlier than one true time constant, even for an ideal noiseless sensor. Normalization has made the reference level too low.
+
+\begin{equation}\frac{\widehat\tau}{\tau}=-\ln\!\left[1-(1-e^{-1})(1-e^{-3})\right].\end{equation}
+
+Keep the raw endpoint and the source setting together with any normalized features. The two forms answer different questions. Deciding whether a low endpoint indicates a slow response or a small sensor gain requires additional information about settling or calibration.
+
+\begin{courseexercise}Why check the residual before reporting a capacitor fault?\end{courseexercise}
+
+\begin{courseexercise}For a true 100 ms circuit and a trace ending at 600 ms, find the expected last sample under unit gain and under gain 0.85. Assume zero offset and zero initial capacitor voltage.\end{courseexercise}

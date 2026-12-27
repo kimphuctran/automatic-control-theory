@@ -1,0 +1,35 @@
+\chapter{First-order RC and RL transients}\label{ch:4}
+
+\abstract{Energy continuity and the post-switch resistance determine a first-order RC or RL transient. The same exponential law gives a two-sample estimator for the time constant. Its usefulness depends on knowing the final level and measuring appreciable gaps from it.}
+
+\keywords{time constant · initial state · step response}\index{time constant@time constant}\index{initial state@initial state}\index{step response@step response}
+
+\section{Circuit model and assumptions}
+
+\noindent\textbf{Identify the continuous state.}\enspace The laws $i_{C}$ = C duC/dt and $u_{L}$ = L diL/dt imply continuity of capacitor voltage and inductor current across a switch event when capacitor current and inductor voltage are finite. Analyse the circuit before switching to obtain the initial state.
+
+\noindent\textbf{Find the final state and time constant.}\enspace At DC steady state, an ideal capacitor is an open circuit and an ideal inductor is a short. In the post-switch circuit, set independent sources to zero and find the equivalent resistance $R_{\mathrm{eq}}$ seen by the storage element. For one capacitor, τ = $R_{\mathrm{eq}}$ C. For one inductor, τ = L/$R_{\mathrm{eq}}$.
+
+\noindent\textbf{Read a measured waveform.}\enspace After one τ, the quantity has travelled about 63.2\% of the distance from its initial to its final value. After five τ, about 0.67\% of the overall change remains. These two landmarks help check time units and estimate τ from data.
+
+\begin{equation}x(t)=x_\infty+(x_0-x_\infty)e^{-t/\tau},\qquad t\ge0\end{equation}
+
+\begin{courseexample}A 5 V step drives an initially uncharged 100 µF capacitor through 10 kΩ. Here τ = 1 s, so $u_{C}$(1 s) = 5(1 − e\textsuperscript{−1}) ≈ 3.16 V. The initial current is 0.5 mA. At 1 s it falls to (5 − 3.16)/10 ≈ 0.184 mA.\end{courseexample}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\textwidth,height=42mm,keepaspectratio]{04-step-en.pdf}
+\caption{After one time constant, capacitor voltage has covered 63.2\% of its final rise.}\label{fig:4}\end{figure}
+
+\section{Estimate a time constant from two samples}
+
+During a step response, the probe may begin recording after the switch closes. Let the final capacitor voltage be known from a separate steady-state reading. For a first-order RC circuit, the difference between that final voltage and the instantaneous voltage decays exponentially. The ratio of two such gaps removes the unknown initial amplitude and the absolute switch time.
+
+Consider a capacitor initially at 2 V charging towards 8 V with a 20 ms time constant. At 10 and 30 ms, its voltages are approximately 4.361 and 6.661 V. The two gaps are about 3.639 and 1.339 V. Their ratio is close to the base of natural logarithms. A 20 ms separation between the samples therefore recovers a time constant close to 20 ms.
+
+\begin{equation}\tau=\frac{t_2-t_1}{\ln\!\big[(v_\infty-v_1)/(v_\infty-v_2)\big]}.\end{equation}
+
+Both gaps must have the same sign and be measurably different from zero. Late samples can make a poor pair: a 20 mV error is only 0.67\% of a 3 V gap but 6.7\% of a 0.30 V gap. A wrong final voltage biases both gaps together.
+
+\begin{courseexercise}Apply a 10 V step to 200 Ω in series with 100 mH, starting at zero current. Find $i_{L}$ after one time constant.\end{courseexercise}
+
+\begin{courseexercise}A discharging capacitor approaches a nonzero reference. Its measured distance from that reference halves in 10 ms. What time constant follows?\end{courseexercise}

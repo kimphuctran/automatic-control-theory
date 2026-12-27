@@ -1,0 +1,35 @@
+\chapter{RLC circuits and damping regimes}\label{ch:5}
+
+\abstract{The poles of a series RLC circuit set its damping regime. Peak timing and overshoot connect those poles to the capacitor voltage after a step. Successive peaks also give an inverse experiment for estimating resistance when inductance is known.}
+
+\keywords{damping · overshoot · logarithmic decrement}\index{damping@damping}\index{overshoot@overshoot}\index{logarithmic decrement@logarithmic decrement}
+
+\section{Circuit model and assumptions}
+
+\noindent\textbf{Select an output and initial conditions.}\enspace Use capacitor voltage v as the output in a series R, L, C circuit. Substitute i = C dv/dt into KVL to obtain LC v″ + RC v′ + v = u. Initial capacitor voltage and inductor current specify both states. If both are zero, v(0) = v′(0) = 0.
+
+\noindent\textbf{Classify the two roots.}\enspace Set α = R/(2L) and ω₀ = 1/√(LC). If α < ω₀, complex-conjugate roots produce decaying oscillations at angular frequency $\omega_{d}$. Equality gives critical damping. For α > ω₀, the free response is a sum of two decaying real exponentials.
+
+\noindent\textbf{Read the first peak after a step.}\enspace For a circuit initially at rest with α < ω₀, the first capacitor-voltage peak occurs at $t_{p}$ = π/$\omega_{d}$. Fractional overshoot is exp(−α$t_{p}$). Measure the excess above the final value and divide it by the step amplitude.
+
+\begin{equation}\omega_d=\sqrt{\omega_0^2-\alpha^2},\qquad R_{\mathrm{crit}}=2\sqrt{L/C}\end{equation}
+
+\begin{courseexample}With R = 20 Ω, L = 0.1 H and C = 100 µF, α = 100 s\textsuperscript{−1}, ω₀ ≈ 316.2 rad/s and $\omega_{d}$ = 300 rad/s. Following a 5 V step, the first peak occurs at 10.47 ms and fractional overshoot is about 35.1\%. Peak voltage is approximately 6.75 V.\end{courseexample}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\textwidth,height=42mm,keepaspectratio]{05-damping-en.pdf}
+\caption{The same L and C give three step responses as the series resistance changes.}\label{fig:5}\end{figure}
+
+\section{What two peaks reveal about a series RLC circuit}
+
+Disconnect the excitation and observe the free capacitor voltage in an underdamped series RLC circuit. Measure peak heights relative to the final voltage. Successive positive peaks occur at equal phase, one damped period apart. Their amplitude ratio eliminates the initial amplitude and phase. A positive peak followed by a negative trough spans only half a period.
+
+Two successive positive peaks measure 1.80 and 0.90 V and are separated by 20 ms. The exponential envelope falls by a factor of two. Its decay rate is 34.66 per second, while the damped angular frequency is 314.16 rad/s. Recover the undamped angular frequency by taking the square root of the sum of their squares, giving 316.07 rad/s.
+
+\begin{equation}\alpha=\frac{\ln(A_1/A_2)}{T_d},\qquad \omega_d=\frac{2\pi}{T_d},\qquad R=2L\alpha.\end{equation}
+
+With an independently known inductance of 50 mH, the total series resistance is 3.47 Ω and the capacitance is approximately 200 µF. The fitted resistance includes winding and source losses if those terms remain in the discharge loop.
+
+\begin{courseexercise}Keep the same L and C. Find the critical resistance and classify the response for R = 100 Ω.\end{courseexercise}
+
+\begin{courseexercise}A second circuit has the same known inductance. Its positive peaks halve in 10 ms, from 1.20 to 0.60 V. Estimate its series resistance and capacitance.\end{courseexercise}

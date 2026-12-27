@@ -71,7 +71,7 @@ def crossing_time(trace):
 def band(ratio):
     # ±8% normal; deviations of at least 12% get a direction.
     # Trong ±8% là bình thường; từ 12% trở lên ghi rõ chiều lệch.
-    if abs(ratio - 1.0) <= 0.08:
+    if 0.92 <= ratio <= 1.08:
         return "nominal"
     if ratio >= 1.12:
         return "high"

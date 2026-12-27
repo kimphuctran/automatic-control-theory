@@ -1,0 +1,31 @@
+\chapter{Reading results and requesting review}\label{ch:12}
+
+\abstract{The noisy RC experiment produces component diagnoses and requests for review. We distinguish coverage from agreement among issued diagnoses, trace the borderline error and calculate workload under different case mixes and review costs.}
+
+\keywords{review · coverage · diagnostic cost}\index{review@review}\index{coverage@coverage}\index{diagnostic cost@diagnostic cost}
+
+\section{Question and method}
+
+\noindent\textbf{Six test groups.}\enspace Seed 2026 produces 20 units per group. Four groups have component labels: nominal, R increased by 25\%, C increased by 25\%, and R increased by 25\% with C reduced by 20\%. The prescribed action for a voltage gain of 0.85 and a borderline 10\% rise in R is review.
+
+\noindent\textbf{Reproducible results.}\enspace With voltage and initial current, all 80 units in the first four groups receive their scenario label. All 20 gain-error cases and 19 of 20 borderline cases go to review. One borderline unit receives a high-R diagnosis. With voltage alone, all 120 units go to review.
+
+\noindent\textbf{Student report.}\enspace Use --csv results.csv to save each estimate and decision reason. Locate the borderline unit labeled high R and compare its estimated deviation with the threshold. For hardware measurements, thresholds require validation against component tolerances and instrument accuracy.
+
+\begin{equation}81/120=67.5\%,\qquad 80/81\approx98.8\%\end{equation}
+
+\begin{courseexample}Coverage is 67.5\%. Among the issued component diagnoses, 98.8\% agree with the action prescribed for their scenario. These results describe the specified simulation.\end{courseexample}
+
+\section{Translate a review policy into expected workload}
+
+In the seeded laboratory, 81 of 120 circuits receive an automatic component decision. One of those decisions disagrees with the prescribed scenario action, while 39 cases go to review. Assign a cost of one unit to review and ten units to an incorrect automatic decision. A correct automatic decision costs zero. For this calculation assume that review resolves the case correctly and that every review has the same cost.
+
+The experiment deliberately balances six scenarios. Under that mixture the cost is 49 units in total. Universal review would cost 120. These figures describe a teaching simulation. If a plant sees a different mix, reweight the observed outcomes by the proportions for that plant. The transfer assumes that the within-scenario rates remain unchanged.
+
+\begin{equation}\overline c=\frac{N_{\mathrm{rev}}c_{\mathrm{rev}}+N_{\mathrm{wrong}}c_{\mathrm{wrong}}}{N}.\end{equation}
+
+The break-even cost of an automatic error is 81 review units for this sample: 39 plus 81 equals 120. This threshold depends on the way review was costed and on the number of incorrect decisions.
+
+\begin{courseexercise}What information is lost if the report gives only 80/81?\end{courseexercise}
+
+\begin{courseexercise}Suppose the first four component scenarios together make up 50\% of production, gain errors 20\%, and borderline cases 30\%. Reuse the laboratory frequencies within each group. What workload and cost would this imply?\end{courseexercise}

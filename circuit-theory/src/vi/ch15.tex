@@ -1,0 +1,35 @@
+\chapter{Từ căn cứ trên một mạch đến quyết định cập nhật quy tắc}\label{ch:15}
+
+\abstract{Căn cứ ra quyết định cho một mạch cụ thể và kết luận về hiệu năng trên các mạch tương lai dựa vào hai loại bằng chứng. Chương này kết nối thí nghiệm mạch cầu với Human-Centered Learning Mechanics (HCLM) và xây dựng một đề cương đánh giá tiến cứu cho quy tắc chẩn đoán mới. Các con số minh họa thiết kế nghiên cứu. Thử nghiệm này chưa được thực hiện.}
+
+\keywords{HCLM · chấp thuận sai · đánh giá tiến cứu}\index{HCLM@HCLM}\index{chap thuan sai@chấp thuận sai}\index{danh gia tien cuu@đánh giá tiến cứu}
+
+\section{Xác định phần được phép thay đổi}
+
+Trong bản thảo HCLM, Tran (2026, phiên bản 4) mô tả việc học như một quá trình có điều khiển. Phân tích xét tiến bộ ở nhiệm vụ, thông tin trong biểu diễn, ràng buộc lên bước cập nhật và giới hạn rủi ro được quy định từ bên ngoài. Bản thảo khảo sát điều kiện để bước cập nhật có thể quan sát và thực hiện được. Với chẩn đoán mạch, ta đặt câu hỏi tương ứng: cần bằng chứng gì để thay quy tắc cho phép can thiệp? \citep{hclm,hclmbook}
+
+Giả sử quy tắc mới dùng ít hơn một đầu dò khi các đầu dò còn lại được đánh giá là đủ. Trên một mạch, căn cứ mô hình vẫn đòi hỏi mọi trạng thái phù hợp sau khi mắc nhánh song song thỏa giới hạn. Trên các mạch tương lai, phòng thí nghiệm còn phải đánh giá tần suất quy tắc cho phép can thiệp nhưng phép đo tham chiếu độc lập cho thấy vi phạm. Phép tính thứ nhất xét bất định bên trong mô hình. Phép tính thứ hai xét cả quy trình đo và ra quyết định.
+
+\section{Thiết kế đánh giá song song}
+
+Chốt trước quy tắc hiện hành, quy tắc đề xuất, cấu hình đầu dò và các ngưỡng. Lấy các mạch độc lập từ quần thể đã mô tả. Xét cả chế độ hiệu chuẩn danh định và một chế độ sai lệch hiệu chuẩn được ấn định trước. Chạy hai quy tắc trên cùng mạch mà không để kết quả của chúng tác động lên các phép đo tiếp theo. Dành một kênh độc lập để đo đại lượng vận hành. Mỗi khi quy tắc đề xuất cho phép can thiệp, lấy kết quả tham chiếu trên bộ gá thử có kiểm soát và quy định trước cách xử lý độ bất định tại biên.
+
+Tách dữ liệu phát triển khỏi dữ liệu đánh giá, giữ mọi số đọc của cùng một mạch trong cùng một tập. Nhiều mạch chung lô hiệu chuẩn có thể phụ thuộc thống kê. Khi đó cần lấy các lô độc lập hoặc phân tích theo lô. Ghi mã mạch, chế độ vận hành, danh sách đầu dò, các cận, quyết định, kết quả tham chiếu và lý do chuyển kiểm tra.
+
+\section{Định nghĩa sự kiện và mẫu số}
+
+Sự kiện bất lợi là cho phép mắc nhánh khi mức thay đổi điện trở vận hành theo phép đo tham chiếu đạt hoặc vượt 2,5\%. Mẫu số của rủi ro này là mọi mạch độc lập được đưa vào thử trong chế độ đang xét. Đồng thời báo cáo tỷ lệ cho phép, tỷ lệ chuyển kiểm tra, số đầu dò và tỷ lệ kết quả bất lợi trong nhóm được phép. Nếu chuyển mọi mạch đi kiểm tra, quy tắc có thể có số lần cho phép sai bằng không nhưng vẫn không đạt yêu cầu về tỷ lệ xử lý.
+
+Trong thiết kế minh họa, giới hạn xác suất cho phép sai là 5\% cho mỗi chế độ. Với một chế độ và không có sự kiện trong 60 phép thử độc lập, cận trên nhị thức chính xác một phía ở mức tin cậy 95\% là 1 − $0{,}05^{1/60}$ = 4,87\%. Giá trị này thu được khi giải $(1-p)^{60}$ = 0,05. Giới hạn 2,5\% áp dụng cho biến đổi điện trở của một mạch. Giới hạn 5\% áp dụng cho tần suất sự kiện trong quần thể mạch.
+
+\begin{equation}U_g(0,n)=1-\alpha_g^{1/n},\qquad \alpha_g=0.025.\end{equation}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\textwidth,height=42mm,keepaspectratio]{zero-events-vi.pdf}
+\caption{Thiết kế nghiên cứu đề xuất. Với 0 biến cố bất lợi, các cận tin cậy trên ứng với một chế độ hoặc phân bổ Bonferroni cho hai chế độ.}\label{fig:zero}\end{figure}
+
+\section{Quy định cách phê duyệt}
+
+Trước khi thử, giảng viên hoặc kỹ sư phụ trách chỉ định người có quyền phê duyệt, ấn định tỷ lệ xử lý tối thiểu cho từng chế độ và cách xử lý khi bằng chứng chưa đủ. Giữ lại quy tắc trước đó để có thể dùng lại. Biên bản cần ghi phiên bản quy tắc, nhóm được bảo vệ, ngưỡng đã chốt, số đếm quan sát được, kết quả kiểm tra các trạng thái phù hợp và người chịu trách nhiệm quyết định. Khi quần thể hoặc thiết bị thay đổi đáng kể, phải xét lại giả thiết và thu thập bằng chứng mới.
+
+\begin{courseexercise}Nhóm cần độ tin cậy đồng thời ít nhất 95\% cho hai giới hạn 5\% theo chế độ. Nếu cả hai đều không ghi nhận lần cho phép sai, 60 mạch độc lập mỗi chế độ có đủ theo cách phân bổ Bonferroni không? Tìm cỡ mẫu bằng nhau nhỏ nhất đạt yêu cầu rủi ro.\end{courseexercise}

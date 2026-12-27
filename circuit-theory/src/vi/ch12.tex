@@ -1,0 +1,31 @@
+\chapter{Đọc kết quả và quyết định đo lại}\label{ch:12}
+
+\abstract{Thực nghiệm RC có nhiễu đưa ra kết luận về linh kiện hoặc yêu cầu kiểm tra lại. Chương này phân biệt tỷ lệ đưa ra kết luận với tỷ lệ phù hợp trong số kết luận đã đưa ra, truy nguyên trường hợp sai sát ngưỡng và tính khối lượng kiểm tra khi cơ cấu mạch hay chi phí thay đổi.}
+
+\keywords{xem xét lại · tỷ lệ đưa ra kết luận · chi phí chẩn đoán}\index{xem xet lai@xem xét lại}\index{ty le dua ra ket luan@tỷ lệ đưa ra kết luận}\index{chi phi chan doan@chi phí chẩn đoán}
+
+\section{Câu hỏi và phương pháp}
+
+\noindent\textbf{Sáu nhóm thử.}\enspace Hạt giống 2026 sinh 20 mạch mỗi nhóm. Bốn nhóm có nhãn linh kiện là danh định, R tăng 25\%, C tăng 25\%, và R tăng 25\% kèm C giảm 20\%. Hai nhóm cần xem xét là kênh đo áp có hệ số 0,85 và R tăng ở vùng biên 10\%.
+
+\noindent\textbf{Kết quả chạy lại.}\enspace Với điện áp và dòng ban đầu, cả 80 mạch trong bốn nhóm đầu nhận đúng nhãn. Cả 20 lỗi hệ số đo và 19/20 mạch vùng biên được chuyển xem xét. Một mạch vùng biên bị báo R tăng. Khi chỉ có điện áp, hệ thống chuyển xem xét cả 120 mạch.
+
+\noindent\textbf{Báo cáo của sinh viên.}\enspace Dùng tùy chọn --csv results.csv để lưu từng phép đo và lý do quyết định. Tìm mạch vùng biên bị báo R tăng, đọc sai lệch ước lượng và đối chiếu ngưỡng. Khi thử trên phần cứng, cần xác định lại ngưỡng theo dung sai và độ chính xác thiết bị.
+
+\begin{equation}81/120=67{,}5\%,\qquad 80/81\approx98{,}8\%\end{equation}
+
+\begin{courseexample}67,5\% là tỷ lệ trường hợp có kết luận linh kiện. Trong số đó, 98,8\% phù hợp với hành động quy định trước cho kịch bản. Đây là kết quả mô phỏng theo cấu hình đã nêu.\end{courseexample}
+
+\section{Từ quy tắc chuyển xem xét đến khối lượng công việc}
+
+Trong 120 mạch thử, 81 mạch nhận kết luận tự động, trong đó một kết luận sai so với hành động quy định. Có 39 mạch chuyển xem xét. Mỗi lần xem xét tốn một đơn vị chi phí, mỗi kết luận sai tốn mười đơn vị, kết luận đúng có chi phí bằng không. Giả sử xem xét luôn giải quyết đúng và có chi phí như nhau ở mọi mạch.
+
+Thực nghiệm cân bằng sáu kịch bản, cho tổng chi phí 49 đơn vị. Xem xét cả 120 mạch tốn 120 đơn vị. Nếu tỷ trọng các nhóm trong nhà máy thay đổi, hãy tính lại theo tỷ trọng tại đó, với giả thiết tỷ lệ kết quả trong từng nhóm vẫn như cũ.
+
+\begin{equation}\overline c=\frac{N_{\mathrm{rev}}c_{\mathrm{rev}}+N_{\mathrm{wrong}}c_{\mathrm{wrong}}}{N}.\end{equation}
+
+Với mẫu này, mức hòa vốn của một quyết định tự động sai là 81 lần xem xét: 39 cộng 81 bằng 120. Mốc này phụ thuộc chi phí xem xét và số quyết định sai.
+
+\begin{courseexercise}Nếu chỉ báo cáo 80/81 thì bỏ sót thông tin gì?\end{courseexercise}
+
+\begin{courseexercise}Giả sử bốn nhóm linh kiện đầu chiếm tổng cộng 50\% sản lượng, lỗi khuếch đại chiếm 20\%, nhóm sát ngưỡng chiếm 30\%. Dùng lại tần suất trong từng nhóm của thực nghiệm. Dự kiến khối lượng xem xét và chi phí bằng bao nhiêu?\end{courseexercise}

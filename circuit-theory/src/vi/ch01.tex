@@ -1,0 +1,35 @@
+\chapter{Chiều tham chiếu và định luật Kirchhoff}\label{ch:1}
+
+\abstract{Quy ước dấu cho phép tính nhất quán dòng điện, sụt áp và công suất. Một mạch nối tiếp minh họa cách kiểm tra cân bằng công suất. Khi đo đồng thời các dòng nhánh, độ chính xác của ba ampe kế xác định ngưỡng chấp nhận cho phần dư của phương trình Kirchhoff.}
+
+\keywords{định luật Kirchhoff · quy ước dấu thụ động · phần dư}\index{dinh luat Kirchhoff@định luật Kirchhoff}\index{quy uoc dau thu dong@quy ước dấu thụ động}\index{phan du@phần dư}
+
+\section{Mô hình và giả thiết}
+
+\noindent\textbf{Đánh dấu trước khi tính.}\enspace Điện áp $u_{\mathrm{AB}}$ là điện thế tại A trừ điện thế tại B. Mũi tên dòng điện chỉ chiều tham chiếu. Nếu lời giải cho i âm, dòng thực chạy ngược mũi tên. Với quy ước thụ động, dòng đi vào đầu mang dấu cộng. Khi đó p = ui dương nghĩa là phần tử hấp thụ công suất. \citep{mit}
+
+\noindent\textbf{Viết hai định luật.}\enspace Tại một nút, tổng đại số các dòng bằng không (KCL). Theo một vòng kín, tổng đại số các biến thiên điện áp bằng không (KVL). Khi đi qua điện trở theo chiều dòng điện, điện thế giảm Ri. Một dây dẫn lý tưởng nối các điểm cùng điện thế.
+
+\noindent\textbf{Kiểm tra độc lập.}\enspace Ghi đơn vị cho từng đại lượng. Kiểm tra tổng công suất của tất cả phần tử, kể cả nguồn. Với điện trở dương, Ri² phải không âm dù chọn chiều dòng nào.
+
+\begin{equation}u_{AB}=v_A-v_B,\quad \sum_k i_k=0,\quad\sum_k\Delta v_k=0,\quad p_R=Ri^2\end{equation}
+
+\begin{courseexample}Nguồn 12 V cấp hai điện trở 2 kΩ và 4 kΩ nối tiếp. KVL cho 12 − (2 + 4)i = 0 khi i tính bằng mA. Suy ra i = 2 mA, hai sụt áp là 4 V và 8 V. Hai điện trở nhận 8 mW và 16 mW. Nguồn cấp 24 mW nên tổng công suất bằng 0.\end{courseexample}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\textwidth,height=42mm,keepaspectratio]{01-series.pdf}
+\caption{Theo chiều dòng điện, sụt áp lần lượt là 4 V và 8 V.}\label{fig:1}\end{figure}
+
+\section{Ba ampe kế có thể giải thích độ mất cân bằng đến đâu?}
+
+Đặt một ampe kế ở nhánh cấp của mạch phân dòng và một ampe kế ở mỗi nhánh hồi. Đọc đồng thời cả ba khi mạch đã xác lập. Giả sử điện trở chèn của từng ampe kế đã được tính vào mô hình. Ba dòng điện thực phải tuân theo định luật dòng Kirchhoff. Quy ước dòng vào mang dấu dương, hai dòng ra mang dấu âm.
+
+Ba số đọc lần lượt là 2,98; 1,04 và 1,91 mA. Sai lệch của mỗi số đọc so với giá trị thực tối đa 0,02 mA, kể cả sai số làm tròn. Phần dư có dấu bằng +0,03 mA. Khi xét trường hợp xấu nhất, ba sai số đều có thể làm tăng phần dư. Do đó có thể cộng ba cận tuyệt đối mà không cần giả thiết độc lập.
+
+\begin{equation}|I_{\mathrm{in}}-I_1-I_2|\ \leq\ \epsilon_{\mathrm{in}}+\epsilon_1+\epsilon_2.\end{equation}
+
+Bộ số liệu phù hợp với cân bằng dòng. Chẳng hạn, ba dòng thực 2,97; 1,05 và 1,92 mA vừa nằm trong từng khoảng sai số vừa cân bằng chính xác. Chưa đủ căn cứ xác định ampe kế nào bị lệch chuẩn.
+
+\begin{courseexercise}Hai điện trở 3 kΩ và 6 kΩ mắc song song vào nguồn 9 V. Tìm dòng nguồn và kiểm tra công suất.\end{courseexercise}
+
+\begin{courseexercise}Trong lần đọc thứ hai, hai số đầu giữ nguyên, nhánh cuối cho 1,81 mA. Các cận sai số có còn giải thích được độ lệch?\end{courseexercise}

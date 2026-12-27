@@ -95,6 +95,14 @@ th,td{text-align:right;padding:.25rem .4rem;border-bottom:1px solid var(--line)}
 <details id="details"><summary data-k="table">Read the plotted values</summary>
 <table><thead><tr><th scope="col" data-k="time">Time (ms)</th><th scope="col" data-k="sv">Selected (V)</th><th scope="col" data-k="rv">Reference (V)</th></tr></thead><tbody id="samples"></tbody></table>
 </details>
+<section class="explanation" id="two-tests" aria-labelledby="two-title">
+<h2 id="two-title" data-k="secondTitle">A second test with a known series resistance</h2>
+<p data-k="secondIntro">Discharge the capacitor. Repeat the step after inserting a known resistance in series. Compare the two time constants.</p>
+<div class="field" style="max-width:28rem;margin-top:.7rem"><label for="added" data-k="extraR">Added resistance</label>
+<select id="added"><option value="0">0 Ω</option><option value="100">100 Ω</option><option value="500" selected>500 Ω</option><option value="1000">1 kΩ</option></select></div>
+<p id="seriesTimes"></p><p id="seriesConclusion" aria-live="polite"></p>
+<p data-k="twoAssumptions">Use the same capacitor, a reproducible initial state and a known added resistance. An unknown fixed source resistance is included in the inferred original series resistance.</p>
+</section>
 <p class="note" data-k="note">This ideal simulation assumes an instantaneous step, a discharged capacitor and noiseless sensors. The companion Python exercise adds component tolerances and measurement noise and checks the fit before reporting a component diagnosis.</p>
 <noscript><p>Enable JavaScript for the simulation. Bật JavaScript để chạy mô phỏng.</p></noscript>
 </main>
@@ -130,6 +138,8 @@ const words = {
   identified:"Với dòng đo {i} mA, R = 3 V / I(0+) cho {r} Ω. Từ C = τ/R suy ra {c} µF. Dòng điện ban đầu của mạch chuẩn là 3,00 mA."
  }
 };
+Object.assign(words.en,{"secondTitle": "A second test with a known series resistance", "secondIntro": "Discharge the capacitor. Repeat the step after inserting a known resistance in series. Compare the two time constants.", "extraR": "Added resistance", "twoAssumptions": "Use the same capacitor, a reproducible initial state and a known added resistance. An unknown fixed source resistance is included in the inferred original series resistance.", "twoTimes": "Original τ₀ = {t0} ms. Second test τ₁ = {t1} ms. Difference = {dt} ms.", "twoSuccess": "Here C = (τ₁ − τ₀)/ΔR gives {c} µF and R = τ₀/C gives {r} Ω. If each time estimate can err by up to 1 ms, the worst absolute error in C from timing alone is {e} µF.", "twoSame": "Repeating the identical experiment gives the same RC product. A second copy of this noiseless observation supplies no independent equation."});
+Object.assign(words.vi,{"secondTitle": "Phép thử thứ hai với điện trở nối tiếp đã biết", "secondIntro": "Xả tụ rồi lặp lại bước điện áp sau khi mắc thêm một điện trở nối tiếp đã biết. So sánh hai hằng số thời gian.", "extraR": "Điện trở mắc thêm", "twoAssumptions": "Dùng cùng một tụ, cùng điều kiện ban đầu và biết chính xác điện trở mắc thêm. Nếu nguồn có điện trở trong cố định chưa biết, kết quả R sẽ bao gồm cả điện trở trong đó.", "twoTimes": "Phép thử ban đầu τ₀ = {t0} ms. Phép thử thứ hai τ₁ = {t1} ms. Hiệu = {dt} ms.", "twoSuccess": "Từ C = (τ₁ − τ₀)/ΔR suy ra {c} µF; từ R = τ₀/C suy ra {r} Ω. Nếu sai số của mỗi hằng số thời gian tối đa 1 ms, riêng sai số thời gian có thể gây sai số tuyệt đối của C đến {e} µF.", "twoSame": "Lặp phép thử với nguyên cấu hình chỉ thu được cùng tích RC. Trong mô hình không nhiễu này, số đọc lặp không cung cấp phương trình độc lập."});
 const el = id => document.getElementById(id);
 const presets = {higherR:[1250,100],higherC:[1000,125],compensated:[1250,80],nominal:[1000,100]};
 let lang = new URLSearchParams(location.search).get("lang") === "vi" ? "vi" : "en";
@@ -173,6 +183,14 @@ function chart(tau) {
 function refresh() {
  const r=Number(el("r").value), c=Number(el("c").value), tau=r*c/1000, current=3000/r;
  const dict=words[lang], revealed=el("reveal").checked;
+ const added=Number(el("added").value), second=(r+added)*c/1000, difference=second-tau;
+ el("seriesTimes").textContent=fill(dict.twoTimes,{t0:number(tau),t1:number(second),dt:number(difference)});
+ if(added>0){
+  const inferredC=1000*difference/added;
+  el("seriesConclusion").textContent=fill(dict.twoSuccess,{c:number(inferredC),r:number(1000*tau/inferredC),e:number(2000/added)});
+ }else{
+  el("seriesConclusion").textContent=dict.twoSame;
+ }
  el("rval").textContent=number(r)+" Ω"; el("cval").textContent=number(c)+" µF";
  el("r").setAttribute("aria-valuetext",el("rval").textContent);
  el("c").setAttribute("aria-valuetext",el("cval").textContent);
@@ -216,7 +234,7 @@ for (const key of ["en","vi"]) el(key).addEventListener("click",event=>{
 });
 addEventListener("popstate",()=>language(new URLSearchParams(location.search).get("lang")==="vi" ? "vi":"en"));
 el("preset").addEventListener("change",()=>{const pair=presets[el("preset").value];if(pair){el("r").value=pair[0];el("c").value=pair[1];refresh();}});
-for(const key of ["r","c","reveal"])el(key).addEventListener("input",refresh);
+for(const key of ["r","c","reveal","added"])el(key).addEventListener("input",refresh);
 language(lang);
 addEventListener("resize",()=>chart(Number(el("r").value)*Number(el("c").value)/1000));
 </script>

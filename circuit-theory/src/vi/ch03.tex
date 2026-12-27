@@ -1,0 +1,35 @@
+\chapter{Chồng chất và mạch tương đương hai cực}\label{ch:3}
+
+\abstract{Từ phía tải, một nguồn tuyến tính được mô tả bằng điện áp hở mạch và điện trở tương đương. Phép thử hở mạch và thí nghiệm dùng hai tải cho hai cách xác định mạch Thévenin. Điện áp khi mắc tải cung cấp phép kiểm tra độc lập.}
+
+\keywords{mạch tương đương Thévenin · mạch tương đương Norton · đáp ứng tải}\index{mach tuong duong Thevenin@mạch tương đương Thévenin}\index{mach tuong duong Norton@mạch tương đương Norton}\index{dap ung tai@đáp ứng tải}
+
+\section{Mô hình và giả thiết}
+
+\noindent\textbf{Chồng chất các nguồn.}\enspace Trong mạng tuyến tính, tính riêng đóng góp của từng nguồn độc lập vào cùng một điện áp hoặc dòng, rồi cộng có dấu. Đặt nguồn áp độc lập còn lại bằng 0 bằng cách nối tắt, nguồn dòng bằng 0 bằng cách hở mạch. Giữ các nguồn phụ thuộc hoạt động. Chỉ tính công suất sau khi cộng dòng hoặc áp.
+
+\noindent\textbf{Nhìn từ hai cực tải.}\enspace Tháo tải để tìm điện áp hở mạch $V_{\mathrm{th}}$. Đặt các nguồn độc lập bằng 0 rồi tìm điện trở nhìn vào $R_{\mathrm{th}}$. Nếu có nguồn phụ thuộc, áp một nguồn thử và lấy tỉ số áp trên dòng đi vào mạng. Mạch Norton tương ứng có nguồn dòng $I_{N}$ = $V_{\mathrm{th}}$/$R_{\mathrm{th}}$ song song $R_{\mathrm{th}}$.
+
+\noindent\textbf{Kiểm tra bằng hai giới hạn.}\enspace Khi điện trở tải rất lớn, điện áp tải tiến tới $V_{\mathrm{th}}$. Khi tải tiến tới ngắn mạch, dòng tải tiến tới $I_{N}$. Đây là hai phép kiểm tra nhanh cho dấu và đơn vị.
+
+\begin{equation}V_L=\frac{V_{\mathrm{th}}R_L}{R_{\mathrm{th}}+R_L},\qquad I_L=\frac{V_{\mathrm{th}}}{R_{\mathrm{th}}+R_L}\end{equation}
+
+\begin{courseexample}Nguồn 12 V cấp bộ chia gồm 2 kΩ phía trên và 4 kΩ phía dưới. Tải mắc giữa nút giữa và đất. $V_{\mathrm{th}}$ = 8 V, $R_{\mathrm{th}}$ = 2 \ensuremath{\parallel} 4 = 4/3 kΩ, $I_{N}$ = 6 mA. Với tải 4 kΩ, $I_{L}$ = 1,5 mA và $V_{L}$ = 6 V. Có thể kiểm tra bằng cách thay hai điện trở 4 kΩ song song bằng 2 kΩ.\end{courseexample}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\textwidth,height=42mm,keepaspectratio]{03-thevenin.pdf}
+\caption{Tháo tải giữa a và b để tính điện áp hở mạch.}\label{fig:3}\end{figure}
+
+\section{Nhận dạng nguồn khi hai cực vẫn đang mang tải}
+
+Một số nguồn phải duy trì tải trong quá trình thử. Với mạng một chiều tuyến tính, bất biến theo thời gian, có thể tìm điện áp và điện trở Thévenin từ hai tải thuần trở đã biết. Lần lượt mắc từng tải vào cùng hai cực và chờ xác lập. Giả sử vôn kế lấy dòng không đáng kể và nguồn giữ nguyên giữa hai lần đo.
+
+Với tải 2 kΩ đo được 6 V, dòng tải là 3 mA. Với tải 5 kΩ đo được 7,5 V, dòng là 1,5 mA. Hai điểm làm việc nằm trên đường thẳng biểu diễn điện áp cực theo dòng tải. Lấy đối của độ dốc để tìm điện trở trong. Giao điểm của đường thẳng với trục điện áp cho điện áp hở mạch.
+
+\begin{equation}R_{\mathrm{th}}=\frac{V_1-V_2}{I_2-I_1},\qquad V_{\mathrm{th}}=V_1+R_{\mathrm{th}}I_1.\end{equation}
+
+Nếu hai dòng tải gần bằng nhau, một sai số điện áp nhỏ có thể làm sai nhiều độ dốc. Việc chọn tải quyết định lượng thông tin thu được. Tải thứ ba, chưa dùng khi ước lượng, cho phép kiểm tra độc lập mô hình.
+
+\begin{courseexercise}Ở mạch bài 2, tách hai nguồn độc lập. Mỗi nguồn đóng góp bao nhiêu vào điện áp nút?\end{courseexercise}
+
+\begin{courseexercise}Dự báo điện áp với tải 8 kΩ. Nếu đo được 7,6 V và sai số gộp của phép dự báo và phép đo tối đa 0,1 V thì kết quả có đạt yêu cầu?\end{courseexercise}

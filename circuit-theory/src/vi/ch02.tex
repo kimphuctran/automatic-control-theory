@@ -1,0 +1,35 @@
+\chapter{Phương pháp điện thế nút và dòng mắt lưới}\label{ch:2}
+
+\abstract{Một mạng có hai nguồn được giải theo hai cách, bằng điện thế nút và bằng hai dòng mắt lưới. Với mạng thứ hai, ta xây dựng lại ma trận điện dẫn khi vôn kế làm tải tại một nút, từ đó phân biệt mạch đã bị tác động với sai số tính toán.}
+
+\keywords{điện thế nút · dòng mắt lưới · tải do dụng cụ đo}\index{dien the nut@điện thế nút}\index{dong mat luoi@dòng mắt lưới}\index{tai do dung cu do@tải do dụng cụ đo}
+
+\section{Mô hình và giả thiết}
+
+\noindent\textbf{Chọn một nút chuẩn.}\enspace Đặt dây dưới cùng ở 0 V. Nút cần tìm có điện thế V, nối tới +12 V qua 2 kΩ, tới +6 V qua 3 kΩ và tới đất qua 6 kΩ. Chọn cả ba dòng đi ra khỏi nút. Với điện trở tính bằng kΩ, mỗi thương điện áp chia điện trở cho dòng tính bằng mA.
+
+\noindent\textbf{Lập phương trình nút.}\enspace Viết từng nhánh dưới dạng (V − điện thế đầu kia)/R. Nguồn áp lý tưởng nối đất đã xác định điện thế ở đầu còn lại. Nếu nguồn áp nằm giữa hai nút chưa biết, viết KCL cho siêu nút và thêm phương trình điện áp nguồn.
+
+\noindent\textbf{Đổi sang dòng mắt lưới.}\enspace Đặt nguồn 12 V bên trái, nguồn 6 V bên phải và 6 kΩ ở giữa. Chọn I₁, I₂ cùng chiều kim đồng hồ. Dòng đi xuống nhánh chung bằng I₁ − I₂. Các phương trình KVL là 8I₁ − 6I₂ = 12 và −6I₁ + 9I₂ = −6.
+
+\begin{equation}\frac{V-12}{2}+\frac{V-6}{3}+\frac V6=0\end{equation}
+
+\begin{courseexample}Nhân phương trình nút với 6, ta có 3(V − 12) + 2(V − 6) + V = 0, nên V = 8 V. Nhánh 12 V cấp 2 mA. Hai nhánh còn lại nhận 2/3 và 4/3 mA. Nghiệm mắt lưới I₁ = 2 mA, I₂ = 2/3 mA cũng cho V = 6(2 − 2/3) = 8 V.\end{courseexample}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\textwidth,height=42mm,keepaspectratio]{02-node.pdf}
+\caption{Hai nguồn dùng chung nút chuẩn. Nhánh 6 kΩ nằm giữa hai mắt lưới.}\label{fig:2}\end{figure}
+
+\section{Đọc ma trận điện dẫn từ sơ đồ mạch}
+
+Nguồn lý tưởng 10 V cấp cho nút A qua điện trở 2 kΩ. Từ A xuống đất có 2 kΩ. Nhánh A–B và nhánh B xuống đất cùng có 1 kΩ. Dùng đơn vị V, mS và mA. Hệ số đường chéo trong ma trận nút bằng tổng điện dẫn nối với nút; hệ số ngoài đường chéo bằng điện dẫn đổi dấu của nhánh nối hai nút chưa biết.
+
+Nút B không có dòng bơm riêng nên điện thế phải nằm giữa đất và A. Khi chưa nối vôn kế, điện áp tại A bằng 3,333 V, tại B bằng 1,667 V. Mắc vôn kế điện trở trong 1 kΩ từ B xuống đất. Chỉ hệ số đường chéo tại B đổi từ 2 lên 3 mS.
+
+\begin{equation}\begin{bmatrix}2&-1\\-1&2\end{bmatrix}\!\begin{bmatrix}V_A\\V_B\end{bmatrix}=\begin{bmatrix}5\\0\end{bmatrix}.\end{equation}
+
+Vôn kế chỉ 1,000 V, đồng thời điện áp nút A giảm còn 3,000 V. Tải đo ở một nút làm thay đổi cả hai điện thế. Phương trình chẩn đoán phải tính đến máy đo.
+
+\begin{courseexercise}Tháo hẳn nhánh 3 kΩ nối tới nguồn 6 V. Điện áp nút và dòng lấy từ nguồn 12 V bằng bao nhiêu?\end{courseexercise}
+
+\begin{courseexercise}Hai điện áp đo được có phân biệt được một vôn kế 1 kΩ song song với điện trở tốt 1 kΩ và một điện trở duy nhất 0,5 kΩ đo bằng vôn kế lý tưởng không?\end{courseexercise}

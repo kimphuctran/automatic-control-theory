@@ -1,0 +1,35 @@
+\chapter{Phasors and AC power}\label{ch:6}
+
+\abstract{RMS phasors turn a sinusoidal circuit into an impedance calculation. Complex power separates the active and reactive components. A timing offset between measurement channels illustrates how a small phase error can produce a substantial active-power error.}
+
+\keywords{phasor · reactive power · timing error}\index{phasor@phasor}\index{reactive power@reactive power}\index{timing error@timing error}
+
+\section{Circuit model and assumptions}
+
+\noindent\textbf{Fix the amplitude convention.}\enspace Write u(t) = √2 U cos(ωt + θ), where U is the root-mean-square (RMS) value. Its phasor is U\ensuremath{\angle}θ. Peak amplitude equals √2 times the RMS value. Use the same frequency and amplitude convention for all voltages and currents entering a calculation.
+
+\noindent\textbf{Replace elements by impedances.}\enspace With the cosine convention and j² = −1, $Z_{R}$ = R, $Z_{L}$ = jωL and $Z_{C}$ = 1/(jωC). Add impedances in series and admittances 1/Z in parallel. Divide the voltage phasor by impedance to obtain current, including its phase angle.
+
+\noindent\textbf{Read the power triangle.}\enspace Under the passive convention, S = U I* = P + jQ for RMS phasors. The star denotes complex conjugation. P is in W, Q in var, and |S| in VA. Power factor is P/|S|. An inductive load has positive Q and current lagging voltage.
+
+\begin{equation}\underline S=\underline U\,\underline I^{*},\qquad P=UI\cos\varphi,\quad Q=UI\sin\varphi\end{equation}
+
+\begin{courseexample}Apply 100\ensuremath{\angle}0° V RMS to Z = 8 + j6 Ω. With |Z| = 10 Ω and impedance angle 36.87°, current is 10\ensuremath{\angle}−36.87° A. The load absorbs 800 W and 600 var. Apparent power is 1,000 VA and power factor is 0.8 lagging. Verify P = I²R = 10² × 8 = 800 W.\end{courseexample}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\textwidth,height=42mm,keepaspectratio]{06-power.pdf}
+\caption{Active and reactive powers are the two legs of the complex power triangle.}\label{fig:6}\end{figure}
+
+\section{Why channel timing matters in a power measurement}
+
+A two-channel instrument estimates active power from the product of simultaneous voltage and current samples. For pure sinusoids its result is the product of the RMS amplitudes and the cosine of their phase difference. If the current channel is delayed relative to the voltage channel, the apparent lag increases. Even perfectly calibrated amplitudes can then give an inaccurate active-power reading.
+
+Take a 50 Hz load with 24 V RMS, 1 A RMS and a true current lag of 80°. The load absorbs 4.168 W and draws about 23.64 var. A delay of 100 µs in the current channel adds 1.80° to the measured phase. The indicated active power falls to 3.423 W, although apparent power remains 24 VA.
+
+\begin{equation}\delta\varphi=2\pi f\,\delta t,\qquad P_{\mathrm{meas}}=UI\cos(\varphi+\delta\varphi).\end{equation}
+
+A low power factor makes a small phase error important: moving a phase already near 90° changes its small cosine substantially in relative terms. A reference load or a shared calibration signal allows the timing mismatch to be checked.
+
+\begin{courseexercise}Place an ideal capacitor in parallel with this load at 50 Hz. What capacitance makes total reactive power zero?\end{courseexercise}
+
+\begin{courseexercise}At 60 Hz the same RMS amplitudes and true phase apply. If the current channel delay is 50 µs, what does the instrument indicate?\end{courseexercise}

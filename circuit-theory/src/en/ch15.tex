@@ -1,0 +1,35 @@
+\chapter{From a circuit certificate to a governed update}\label{ch:15}
+
+\abstract{A certificate for one circuit and a performance claim for future circuits use different evidence. This chapter connects the bridge experiment to Human-Centered Learning Mechanics (HCLM) and develops a prospective teaching protocol for evaluating an update to a diagnostic rule. The numerical example is a study design. Its trial outcomes have not been observed.}
+
+\keywords{HCLM · adverse authorization · prospective validation}\index{HCLM@HCLM}\index{adverse authorization@adverse authorization}\index{prospective validation@prospective validation}
+
+\section{Specify what may change}
+
+In the HCLM preprint, Tran (2026, version 4) treats learning as a controlled process. Task progress, information in the representation, restrictions on the update and externally specified risk limits enter the analysis. The paper investigates the conditions under which an update is observable and feasible. Here we borrow its question for circuit diagnosis: what evidence would justify changing the rule that authorizes an action? \citep{hclm,hclmbook}
+
+Suppose a proposed update uses one fewer probe when a rule judges that the remaining probes suffice. For a particular unit, the model certificate still requires every compatible post-shunt state to satisfy the specified bound. Across future units, the lab must also evaluate how often the rule authorizes a shunt whose independently measured service change violates the bound. The first calculation quantifies uncertainty within a model. The second examines the behaviour of the whole acquisition and decision procedure.
+
+\section{Design a shadow evaluation}
+
+Freeze the existing rule, proposed rule, probe settings and cutoffs before testing. Sample independent units from a stated population. Include both nominal calibration and a predeclared stressed calibration regime. Run both rules on each unit without allowing their outputs to affect subsequent measurements. Reserve a separate reference channel for the service quantity. For every proposed authorization, obtain a reference outcome for the prescribed intervention in a controlled test fixture, and register how reference uncertainty is resolved at the limit.
+
+Use separate records for development and evaluation, keeping readings from a single unit together. Shared calibration batches can correlate units and invalidate a calculation that counts each as independent. Where this dependence is present, plan independent batches or adopt a batch-level analysis. Record a unit identifier, operating regime, probe list, bounds, action, reference result and reason for review.
+
+\section{Define the decision and the denominator}
+
+Define an adverse event as authorizing a shunt when its reference service change is at least 2.5\%. Use all independently enrolled units in the regime as the denominator for this risk. Also report authorization coverage, the fraction referred for review, the number of probes and the rate of adverse outcomes among authorizations. A rule that sends everyone for review can have zero adverse authorizations and still fail the team’s coverage requirement.
+
+In a worked design, let the maximum allowable adverse-authorization probability be 5\% per regime. For one regime and zero events in 60 independent trials, the one-sided 95\% exact binomial upper limit is 1 − $0.05^{1/60}$ = 4.87\%. This follows by solving $(1-p)^{60}$ = 0.05 for p. The value 2.5\% is a bound on a resistance change in one circuit. The value 5\% is a bound on a frequency across circuits.
+
+\begin{equation}U_g(0,n)=1-\alpha_g^{1/n},\qquad \alpha_g=0.025.\end{equation}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\textwidth,height=42mm,keepaspectratio]{zero-events-en.pdf}
+\caption{Proposed study design. For zero adverse events, the plotted upper confidence limits use one regime or a Bonferroni allocation for two regimes.}\label{fig:zero}\end{figure}
+
+\section{Make the adoption decision reproducible}
+
+Before the trial, an instructor or test engineer designates who may approve the revision, sets a minimum coverage in each regime and specifies what to do if the audit is inconclusive. Keep the previous rule available. A review record should identify the exact rule version, the protected groups, planned thresholds, observed counts, compatible-state checks and the name of the decision owner. If the population or instruments change materially, revisit the assumptions and collect new evidence.
+
+\begin{courseexercise}The team wants at least 95\% simultaneous confidence for two regime-specific 5\% limits. If no adverse authorizations occur in either regime, do 60 independent units per regime suffice under a Bonferroni allocation? Find the smallest equal group size that meets the risk criterion.\end{courseexercise}

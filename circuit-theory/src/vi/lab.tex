@@ -1,0 +1,29 @@
+\chapter{Tái lập các thực nghiệm}\label{app:lab}
+
+\abstract{Chạy thí nghiệm RC lý tưởng với hai phép thử, phân tích dữ liệu có nhiễu và tái lập các cận cho mạch cầu. Mỗi nhiệm vụ chỉ rõ đầu vào giữ cố định và đầu ra cần đối chiếu.}
+
+\section{Đáp ứng RC và nhiễu đo}
+
+\noindent\textbf{1. Dự đoán trước khi mô phỏng.}\enspace Với 1 kΩ và 100 µF, đánh dấu điện áp tại 100 ms sau bước 3 V. Tăng R 25\% và giảm C 20\%. Vẽ hai đường điện áp và dự đoán dòng ban đầu trước khi mở kết quả đo.
+
+\noindent\textbf{2. Kiểm tra giá trị thông tin của phép đo.}\enspace Chồng hai đường điện áp trên trình duyệt. Tích RC bằng nhau nên cả hai mạch có hằng số thời gian 100 ms và điện áp khoảng 1,896 V tại thời điểm đó. Dòng ban đầu bằng 3,00 mA và 2,40 mA. Nêu giả thiết về nguồn, điện áp ban đầu của tụ và cảm biến để phân biệt được hai mạch.
+
+\noindent\textbf{3. Truy nguyên sai số.}\enspace Chạy mã Python với --csv results.csv. Ở mạch số 7 thuộc nhóm sát ngưỡng, dòng đo là 2,67554 mA. Điện trở ước lượng đạt 1121,27 Ω (+12,13\%), trong khi giá trị thật mô phỏng là 1106,67 Ω (+10,67\%). Giải thích vì sao ngưỡng 12\% dẫn đến quyết định sai. Thảo luận chi phí của một lần đo lại.
+
+\noindent\textbf{Sản phẩm nộp.}\enspace Một sơ đồ có chú thích, bảng dự đoán hai dòng, một phép tính chứng minh tính không nhận dạng được và phân tích ngắn về quyết định sai. Báo cáo riêng tỷ lệ đưa ra kết luận 81/120 và tỷ lệ phù hợp trong số kết luận đã đưa ra 80/81.
+
+\begin{verbatim}
+python3 lab/rc_diagnosis.py --csv results.csv
+\end{verbatim}
+
+\section{Tái lập bản ghi 29}
+
+Chạy lệnh sau từ thư mục gốc của học phần. Năm số đọc và các điện dẫn danh định của nhánh là đầu vào. Chương trình giải phương trình điện thế nút và tính các cận cho những trạng thái vật lý phù hợp. Hãy đọc tên cột trước khi đối chiếu đầu ra với Bảng~\ref{tab:bridge}.
+
+\begin{verbatim}
+python3 lab/bridge_record29.py
+\end{verbatim}
+
+Ghi bộ đầu dò, các điện trở còn khả dĩ, cận dưới và cận trên trước can thiệp, mức thay đổi xấu nhất sau can thiệp và điện dẫn tới hạn. Giải thích vì sao làm tròn ngưỡng nghiêm ngặt có thể làm đổi kết luận ngay tại biên.
+
+\noindent\href{https://kimphuctran.github.io/automatic-control-theory/circuit-theory/lab/?lang=vi}{\underline{Thực hành RC}}\quad\href{https://kimphuctran.github.io/resistive-network-certificates/}{\underline{Thực hành mạch cầu}}

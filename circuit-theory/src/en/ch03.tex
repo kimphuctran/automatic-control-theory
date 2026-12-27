@@ -1,0 +1,35 @@
+\chapter{Superposition and two-terminal equivalents}\label{ch:3}
+
+\abstract{A load sees a source through its driving-point voltage and resistance. The open-circuit test and a two-load experiment give complementary ways of identifying a Thévenin equivalent. The loaded terminal voltage provides an independent check.}
+
+\keywords{Thévenin equivalent · Norton equivalent · load response}\index{Thevenin equivalent@Thévenin equivalent}\index{Norton equivalent@Norton equivalent}\index{load response@load response}
+
+\section{Circuit model and assumptions}
+
+\noindent\textbf{Superpose the sources.}\enspace In a linear network, calculate each independent source’s contribution to the same voltage or current, then add with signs. Set an independent voltage source to zero with a short, or a current source to zero with an open circuit. Keep dependent sources active. Compute power after combining the voltages or currents.
+
+\noindent\textbf{Look back from the load terminals.}\enspace Remove the load to find the open-circuit voltage $V_{\mathrm{th}}$. Set independent sources to zero and find the resistance $R_{\mathrm{th}}$ looking into the terminals. With dependent sources, apply a test source and divide voltage by current entering the network. The Norton equivalent has $I_{N}$ = $V_{\mathrm{th}}$/$R_{\mathrm{th}}$ in parallel with $R_{\mathrm{th}}$.
+
+\noindent\textbf{Check two limiting cases.}\enspace For a very large load resistance, terminal voltage tends to $V_{\mathrm{th}}$. As the load approaches a short, load current tends to $I_{N}$. Both limits offer quick sign and unit checks.
+
+\begin{equation}V_L=\frac{V_{\mathrm{th}}R_L}{R_{\mathrm{th}}+R_L},\qquad I_L=\frac{V_{\mathrm{th}}}{R_{\mathrm{th}}+R_L}\end{equation}
+
+\begin{courseexample}A 12 V divider has 2 kΩ above and 4 kΩ below its output. Connect the load from output to ground. $V_{\mathrm{th}}$ = 8 V, $R_{\mathrm{th}}$ = 2 \ensuremath{\parallel} 4 = 4/3 kΩ and $I_{N}$ = 6 mA. A 4 kΩ load draws 1.5 mA at 6 V. Check this by reducing the two parallel 4 kΩ resistors to 2 kΩ.\end{courseexample}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\textwidth,height=42mm,keepaspectratio]{03-thevenin.pdf}
+\caption{Remove the load between a and b to calculate the open-circuit voltage.}\label{fig:3}\end{figure}
+
+\section{Identify a source without opening its terminals}
+
+Some sources must remain under load during a test. For a linear, time-invariant DC network, two known resistive loads can identify its Thévenin voltage and resistance without an open-circuit measurement. Connect one load at a time across the same two terminals and wait for steady state. Assume the voltmeter draws negligible current and the source does not change between tests.
+
+A 2 kΩ load produces 6 V, so its current is 3 mA. A 5 kΩ load produces 7.5 V, so its current is 1.5 mA. In a voltage-versus-current plot both operating points lie on a straight line. The negative slope gives the internal resistance. The extrapolated voltage at zero current gives the open-circuit voltage.
+
+\begin{equation}R_{\mathrm{th}}=\frac{V_1-V_2}{I_2-I_1},\qquad V_{\mathrm{th}}=V_1+R_{\mathrm{th}}I_1.\end{equation}
+
+When the two currents nearly coincide, small voltage errors produce a large slope error. The choice of loads controls how informative the experiment is. A third, unused load offers an independent check of the fitted model.
+
+\begin{courseexercise}In the circuit from lesson 2, what does each independent source contribute to the node voltage?\end{courseexercise}
+
+\begin{courseexercise}Predict the voltage with an 8 kΩ load. Suppose the measured value is 7.6 V and the combined prediction and reading error is bounded by 0.1 V. Does the third record pass the check?\end{courseexercise}

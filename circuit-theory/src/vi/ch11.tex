@@ -1,0 +1,35 @@
+\chapter{Thực hành chẩn đoán RC}\label{ch:11}
+
+\abstract{Mô phỏng RC có thể tái lập kết hợp các mẫu điện áp có nhiễu với phép đo dòng độc lập. Ngưỡng phần dư và các khoảng dung sai linh kiện tạo thành quy tắc có thể kiểm tra. Cửa sổ thời gian hữu hạn cho thấy cách chọn điện áp tham chiếu có thể làm lệch ước lượng hằng số thời gian.}
+
+\keywords{phần dư · hệ số khuếch đại · ước lượng tham số}\index{phan du@phần dư}\index{he so khuech dai@hệ số khuếch đại}\index{uoc luong tham so@ước lượng tham số}
+
+\section{Câu hỏi và phương pháp}
+
+\noindent\textbf{Sinh phép đo.}\enspace Mạch danh định có R = 1 kΩ, C = 100 µF và nguồn bước 3 V. Tạo 121 mẫu điện áp cách nhau 5 ms, cùng một mẫu dòng ban đầu độc lập. Mỗi linh kiện dao động đều ±1\% quanh giá trị của kịch bản. Nhiễu Gauss có độ lệch chuẩn 6 mV và 15 µA.
+
+\noindent\textbf{Ước lượng và kiểm tra phần dư.}\enspace Nội suy tuyến tính thời điểm điện áp vượt 3(1 − e\textsuperscript{−1}) V lần đầu để ước lượng τ. Dựng lại toàn bộ đường điện áp lý tưởng. Yêu cầu xem xét nếu thiếu giao điểm hoặc sai số căn trung bình bình phương vượt 20 mV.
+
+\noindent\textbf{Áp dụng luật đọc được.}\enspace Ước lượng R từ dòng ban đầu và C từ τ/R. Sai lệch so với danh định đến 8\% được coi là bình thường. Từ 12\% trở lên, ghi linh kiện và chiều lệch. Khoảng giữa hai ngưỡng được chuyển xem xét.
+
+\begin{equation}R=V_s/I(0^+),\qquad C=\tau/R\end{equation}
+
+\begin{courseexample}Ở mạch đầu tiên của nhóm tăng R, dòng đo là 2,3764 mA và τ ước lượng là 124,08 ms. Kết quả là 1262,4 Ω, 98,29 µF và sai số điện áp 5,21 mV. Luật báo R tăng.\end{courseexample}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\textwidth,height=42mm,keepaspectratio]{08-lab-vi.pdf}
+\caption{Đo điện áp tụ theo thời gian và đo độc lập dòng ban đầu.}\label{fig:11}\end{figure}
+
+\section{Bản ghi hữu hạn có thể che khuất lỗi hệ số khuếch đại}
+
+Chương trình dùng nguồn 3 V làm mốc tìm thời điểm vượt 63,2\%, rồi kiểm tra toàn bộ dạng sóng. Xét cách chia từng mẫu cho mẫu cuối. Nếu hệ số khuếch đại của cảm biến không đổi và độ lệch không đáng kể, hệ số này triệt tiêu trong tỷ số. Hệ thống chỉ lưu đường đã chuẩn hóa sẽ mất bằng chứng trực tiếp về lỗi khuếch đại.
+
+Bản ghi hữu hạn còn gây thêm sai lệch. Giả sử mẫu cuối ở thời điểm bằng ba hằng số thời gian thực. Điện áp tụ khi đó mới đạt khoảng 95,02\% mức xác lập. Mốc 63,2\% của mẫu cuối sẽ được vượt sớm hơn một hằng số thời gian, ngay cả khi cảm biến lý tưởng và không nhiễu. Chuẩn hóa đã hạ thấp mức tham chiếu.
+
+\begin{equation}\frac{\widehat\tau}{\tau}=-\ln\!\left[1-(1-e^{-1})(1-e^{-3})\right].\end{equation}
+
+Cần lưu giá trị cuối chưa chuẩn hóa, mức nguồn và các đặc trưng đã chuẩn hóa. Muốn phân biệt mức cuối thấp do đáp ứng chậm hay do hệ số khuếch đại nhỏ, phải có thêm thông tin về thời gian xác lập hoặc hiệu chuẩn.
+
+\begin{courseexercise}Vì sao phải kiểm tra phần dư trước khi kết luận về tụ?\end{courseexercise}
+
+\begin{courseexercise}Với hằng số thời gian thực 100 ms, bản ghi kết thúc ở 600 ms. Tìm mẫu cuối nếu hệ số khuếch đại bằng 1 hoặc 0,85. Giả sử độ lệch và điện áp ban đầu đều bằng không.\end{courseexercise}

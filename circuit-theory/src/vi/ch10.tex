@@ -1,0 +1,49 @@
+\chapter{Hai linh kiện, một dạng sóng}\label{ch:10}
+
+\abstract{Điện áp nạp tụ cho phép xác định tích RC. Đo dòng ban đầu hoặc thử lần hai với điện trở mắc thêm đã biết đều có thể tách R khỏi C. Phép tính với hai lần thử cho thấy độ lớn biến đổi được áp vào mạch ảnh hưởng thế nào tới độ bất định.}
+
+\keywords{tính nhận dạng · thiết kế phép thử · kích thích}\index{tinh nhan dang@tính nhận dạng}\index{thiet ke phep thu@thiết kế phép thử}\index{kich thich@kích thích}
+
+\section{Mô hình và giả thiết}
+
+\noindent\textbf{Những gì phép đo điện áp cho biết.}\enspace Đóng nguồn bước 3 V vào mạch RC nối tiếp có tụ đã xả. Điện áp trên tụ chỉ phụ thuộc tích RC. Với mọi hệ số a > 0, cặp (aR, C/a) cho cùng đáp ứng tại mọi thời điểm.
+
+\noindent\textbf{Chọn phép đo có thông tin mới.}\enspace Tại thời điểm ngay sau bước nhảy, dòng ban đầu bằng 3/R khi nguồn lý tưởng và điện áp ban đầu trên tụ bằng 0. Từ dòng này suy ra R. Kết hợp với hằng số thời gian để suy ra C.
+
+\noindent\textbf{Thiết kế phép thử.}\enspace Tadeusiewicz và Hałgas (2017) nghiên cứu cách bố trí phép thử DC và AC để chẩn đoán nhiều lỗi tham số. Với mạch RC ở đây, đo thêm tần số cắt vẫn chỉ cho thông tin về tích RC. \citep{probes}
+
+\begin{equation}\tau=RC,\qquad I(0^+)=V_s/R,\qquad C=\tau I(0^+)/V_s\end{equation}
+
+\begin{courseexample}Cặp 1,25 kΩ và 100 µF có cùng τ = 125 ms như cặp 1 kΩ và 125 µF. Nguồn 3 V tạo dòng ban đầu tương ứng 2,40 mA và 3,00 mA.\end{courseexample}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\textwidth,height=42mm,keepaspectratio]{09-equivalent-vi.pdf}
+\caption{Hai đường điện áp trùng nhau. Dòng ban đầu lần lượt bằng 3,00 mA và 2,40 mA.}\label{fig:10}\end{figure}
+
+\section{Nhận dạng cả hai linh kiện bằng cấu hình kích thích thứ hai}
+
+Một đáp ứng điện áp ở một cấu hình RC chỉ cho tích của điện trở và điện dung. Có thể dùng lại kênh điện áp với hai cấu hình mạch khác nhau. Trước hết đo hằng số thời gian của mạch ban đầu. Sau đó mắc thêm một điện trở nối tiếp đã biết, đưa tụ về điện áp ban đầu rồi lặp lại bước kích thích.
+
+Giả sử R và C ban đầu ổn định, nguồn lý tưởng và dung sai điện trở thêm vào không đáng kể. Lấy hiệu hai hằng số thời gian. Điện trở ban đầu bị khử, để lại tích của điện trở đã biết với C. Khi đã tìm được C, phép đo đầu cho R. Đổi cấu hình cho thêm một phương trình độc lập.
+
+\begin{equation}C=\frac{\tau_1-\tau_0}{\Delta R},\qquad R=\frac{\tau_0}{C}.\end{equation}
+
+Mắc thêm 500 Ω và đo được 96 ms, 136 ms. Kết quả là 80 µF và 1,20 kΩ. Nếu mỗi phép đo thời gian có sai số tối đa 1 ms, hiệu hai lần đo có thể sai 2 ms. Điện dung nằm trong khoảng 76–84 µF.
+
+\section{Phân bổ sai số thời gian cho phép thử thứ hai}
+
+Trong một biến thể trên trình duyệt, giữ điện trở thử 500 Ω và đặt mạch ban đầu là 1,25 kΩ và 80 µF. Hai hằng số thời gian trở thành 100 và 140 ms. Mỗi đường trong hình sau biểu diễn mọi cặp linh kiện phù hợp với một trong hai hằng số thời gian đã đo.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\textwidth,height=42mm,keepaspectratio]{two-tests-vi.pdf}
+\caption{Hai đường biểu diễn hai phép đo độc lập giao nhau tại một cặp giá trị linh kiện.}\label{fig:two-tests}\end{figure}
+
+Giả sử mỗi hằng số thời gian đo được sai khác tối đa 1 ms so với giá trị thực. Trong phép trừ, hai sai số có thể trái dấu. Sai số tuyệt đối của điện dung vì thế bị chặn bởi 2 ms chia cho điện trở mắc thêm. Tăng điện trở thử giúp hạ cận sai số nhưng kéo dài thời gian để điện áp trong lần thử thứ hai tiến đến giá trị xác lập.
+
+\begin{equation}|\widehat C-C|\leq(\epsilon_{\tau_0}+\epsilon_{\tau_1})/\Delta R.\end{equation}
+
+Với 500 Ω, sai số thời gian gây sai số điện dung tối đa 4 µF. Với 1 kΩ, cận giảm còn 2 µF, nhưng năm hằng số thời gian ở lần thử thứ hai cần 0,90 s thay cho 0,70 s. Hai cận dựa trên giả thiết biết điện trở mắc thêm và tụ giữ nguyên điện dung. Điện trở trong cố định chưa biết của nguồn sẽ nằm trong kết quả ước lượng điện trở nối tiếp ban đầu.
+
+\begin{courseexercise}Nếu τ = 100 ms và I(0+) = 2,40 mA, hãy tìm hai linh kiện.\end{courseexercise}
+
+\begin{courseexercise}Chỉ mắc thêm 100 Ω và đo được 96 ms, 104 ms. Giữ nguyên các cận sai số thời gian. Độ không chắc chắn thay đổi thế nào?\end{courseexercise}

@@ -1,0 +1,35 @@
+\chapter{Pha-đơ và công suất xoay chiều}\label{ch:6}
+
+\abstract{Pha-đơ hiệu dụng đưa bài toán mạch hình sin về phép tính với tổng trở. Công suất phức cho ta thành phần tác dụng và phản kháng. Ví dụ về độ trễ giữa hai kênh đo cho thấy sai số pha nhỏ có thể dẫn tới sai số đáng kể khi đo công suất tác dụng.}
+
+\keywords{pha-đơ · công suất phản kháng · sai số thời gian}\index{pha-do@pha-đơ}\index{cong suat phan khang@công suất phản kháng}\index{sai so thoi gian@sai số thời gian}
+
+\section{Mô hình và giả thiết}
+
+\noindent\textbf{Cố định quy ước biên độ.}\enspace Viết u(t) = √2 U cos(ωt + θ) với U là giá trị hiệu dụng (RMS). Pha-đơ tương ứng là U\ensuremath{\angle}θ. Biên độ đỉnh bằng √2 lần giá trị hiệu dụng. Dùng cùng tần số và cùng quy ước cho mọi điện áp, dòng điện trong phép tính.
+
+\noindent\textbf{Thay phần tử bằng tổng trở.}\enspace Với quy ước cosin và j² = −1, $Z_{R}$ = R, $Z_{L}$ = jωL, $Z_{C}$ = 1/(jωC). Cộng tổng trở khi nối tiếp, cộng dẫn nạp 1/Z khi song song. Lấy điện áp pha-đơ chia tổng trở để được dòng, kể cả góc pha.
+
+\noindent\textbf{Đọc tam giác công suất.}\enspace Theo quy ước thụ động, S = U I* = P + jQ với các pha-đơ hiệu dụng. Dấu sao là liên hợp phức. P đo bằng W, Q bằng var, |S| bằng VA. Hệ số công suất bằng P/|S|. Tải cảm có Q dương và dòng trễ điện áp.
+
+\begin{equation}\underline S=\underline U\,\underline I^{*},\qquad P=UI\cos\varphi,\quad Q=UI\sin\varphi\end{equation}
+
+\begin{courseexample}Đặt 100\ensuremath{\angle}0° V hiệu dụng vào tải Z = 8 + j6 Ω. Vì |Z| = 10 Ω và góc pha 36,87°, dòng bằng 10\ensuremath{\angle}−36,87° A. Tải nhận 800 W và 600 var. Công suất biểu kiến 1 000 VA, hệ số công suất 0,8 trễ. Kiểm tra P = I²R = 10² × 8 = 800 W.\end{courseexample}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\textwidth,height=42mm,keepaspectratio]{06-power.pdf}
+\caption{Công suất tác dụng và phản kháng là hai cạnh góc vuông của tam giác công suất.}\label{fig:6}\end{figure}
+
+\section{Vì sao lệch thời gian giữa hai kênh làm sai số đo công suất?}
+
+Thiết bị hai kênh ước lượng công suất tác dụng bằng trung bình tích các mẫu điện áp và dòng điện lấy cùng thời điểm. Với hai tín hiệu hình sin, kết quả bằng tích hai giá trị hiệu dụng với cosin độ lệch pha. Nếu kênh dòng bị trễ so với kênh áp, góc trễ biểu kiến tăng. Khi đó biên độ đúng vẫn có thể cho số đo công suất sai.
+
+Xét tải 50 Hz có điện áp 24 V hiệu dụng, dòng 1 A hiệu dụng và dòng thực trễ pha 80°. Tải tiêu thụ 4,168 W và cần khoảng 23,64 var. Nếu kênh dòng trễ 100 µs, góc trễ đo được tăng 1,80°. Công suất tác dụng hiển thị giảm còn 3,423 W dù công suất biểu kiến vẫn là 24 VA.
+
+\begin{equation}\delta\varphi=2\pi f\,\delta t,\qquad P_{\mathrm{meas}}=UI\cos(\varphi+\delta\varphi).\end{equation}
+
+Khi hệ số công suất nhỏ, góc đã gần 90° nên thay đổi góc nhỏ làm cosin thay đổi đáng kể theo tỷ lệ. Có thể kiểm tra độ lệch thời gian bằng tải chuẩn hoặc tín hiệu chuẩn đưa vào hai kênh.
+
+\begin{courseexercise}Mắc tụ lý tưởng song song với tải trên tại 50 Hz. Cần điện dung bao nhiêu để công suất phản kháng tổng bằng 0?\end{courseexercise}
+
+\begin{courseexercise}Ở 60 Hz, các biên độ hiệu dụng và góc pha thực vẫn như cũ. Nếu kênh dòng trễ 50 µs, thiết bị sẽ chỉ bao nhiêu?\end{courseexercise}

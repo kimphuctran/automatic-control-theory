@@ -1,0 +1,49 @@
+\chapter{Two components, one waveform}\label{ch:10}
+
+\abstract{The voltage of a charging capacitor identifies the product RC. Either an initial-current measurement or a second trial with known added resistance can distinguish R from C. The two-trial calculation also shows why the size of the perturbation affects uncertainty.}
+
+\keywords{identifiability · test design · excitation}\index{identifiability@identifiability}\index{test design@test design}\index{excitation@excitation}
+
+\section{Circuit model and assumptions}
+
+\noindent\textbf{What the voltage measurement reveals.}\enspace Apply a 3 V step to a series RC circuit with an initially discharged capacitor. The capacitor voltage depends on the product RC. For every positive scale factor a, the pair (aR, C/a) gives exactly the same response at every time point.
+
+\noindent\textbf{Choose a measurement that adds information.}\enspace Immediately after the step, the initial current is 3/R under the ideal-source and zero-initial-voltage assumptions. The current therefore identifies R. Combining R with the time constant identifies C.
+
+\noindent\textbf{Design the test.}\enspace Tadeusiewicz and Hałgas (2017) studied how to arrange DC and AC diagnostic tests for multiple parametric faults. In this example a cutoff measurement adds another observation of the same RC product. \citep{probes}
+
+\begin{equation}\tau=RC,\qquad I(0^+)=V_s/R,\qquad C=\tau I(0^+)/V_s\end{equation}
+
+\begin{courseexample}The pair 1.25 kΩ and 100 µF has the same 125 ms time constant as 1 kΩ and 125 µF. Their initial currents under a 3 V step are 2.40 mA and 3.00 mA, respectively.\end{courseexample}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\textwidth,height=42mm,keepaspectratio]{09-equivalent-en.pdf}
+\caption{Both voltage curves coincide. Their initial currents are 3.00 mA and 2.40 mA.}\label{fig:10}\end{figure}
+
+\section{Identify both components with a second excitation configuration}
+
+A voltage transient from one RC configuration determines only the product of resistance and capacitance. A second channel is one solution. An alternative uses the same voltage channel twice and changes the known circuit configuration between runs. First measure the time constant of the original series circuit. Then insert a known resistor in series and repeat the step after resetting the capacitor to its initial voltage.
+
+Assume the original R and C remain stable, the source is ideal, and the added resistor has negligible tolerance. Subtract the time constants. The unknown original resistance cancels, leaving the known added resistance multiplied by C. The first measurement then gives R. This design changes the relation between the unknowns and the observed voltage curves.
+
+\begin{equation}C=\frac{\tau_1-\tau_0}{\Delta R},\qquad R=\frac{\tau_0}{C}.\end{equation}
+
+Take a 500 Ω addition and time constants of 96 ms and 136 ms. The result is 80 µF and 1.20 kΩ. If each time measurement has a worst-case error of 1 ms, the difference can err by up to 2 ms, so the capacitance lies between 76 and 84 µF.
+
+\section{A timing budget for the second test}
+
+In the browser variant, keep the same 500 Ω test resistor and set the original circuit to 1.25 kΩ and 80 µF. The two time constants become 100 and 140 ms. Each curve in the following figure describes all component pairs consistent with one of those two measured times.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\textwidth,height=42mm,keepaspectratio]{two-tests-en.pdf}
+\caption{The two independent observation curves meet at a single pair of component values.}\label{fig:two-tests}\end{figure}
+
+Let each measured time differ from its true time by at most 1 ms. The two errors can have opposite signs in the subtraction. Consequently the absolute capacitance error is at most 2 ms divided by the added resistance. A larger test resistor improves this bound, but the second trial takes longer to approach its final voltage.
+
+\begin{equation}|\widehat C-C|\leq(\epsilon_{\tau_0}+\epsilon_{\tau_1})/\Delta R.\end{equation}
+
+With 500 Ω, timing alone contributes at most 4 µF of error. With 1 kΩ it contributes at most 2 µF, but five time constants in the second trial now take 0.90 s instead of 0.70 s. These bounds assume a known added resistance and unchanged capacitance. A fixed unknown source resistance stays in the inferred original series resistance.
+
+\begin{courseexercise}Given τ = 100 ms and I(0+) = 2.40 mA, determine both components.\end{courseexercise}
+
+\begin{courseexercise}Repeat the calculation for an added resistor of only 100 Ω and observed time constants of 96 and 104 ms. Keep the same timing error bounds. How does the uncertainty change?\end{courseexercise}

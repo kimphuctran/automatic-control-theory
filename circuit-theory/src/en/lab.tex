@@ -1,0 +1,29 @@
+\chapter{Reproducing the experiments}\label{app:lab}
+
+\abstract{Run the ideal two-test RC experiment, inspect the noisy audit and reconstruct the bridge bounds. Each task specifies what inputs are fixed and which output should match.}
+
+\section{RC waveform and measurement noise}
+
+\noindent\textbf{1. Predict before simulating.}\enspace For the nominal 1 kΩ and 100 µF, mark the 3 V step response at 100 ms. Now increase R by 25\% and decrease C by 20\%. Sketch both voltage curves and predict their initial currents before revealing the reading.
+
+\noindent\textbf{2. Interrogate the measurement.}\enspace Use the browser to overlay both curves. Their identical product gives 100 ms and about 1.896 V at that instant. The currents are 3.00 mA and 2.40 mA. State the assumptions about the source, capacitor initial voltage and sensor that make the distinction possible.
+
+\noindent\textbf{3. Audit the error.}\enspace Run the Python script with --csv results.csv. In borderline unit 7 the measured current is 2.67554 mA. The fitted R is 1121.27 Ω (+12.13\%), while the simulated true R is 1106.67 Ω (+10.67\%). Explain why a threshold of 12\% gives the wrong action. Discuss the cost of a repeat reading.
+
+\noindent\textbf{What to submit.}\enspace One labelled circuit, a two-row prediction table, one calculation showing non-identifiability and a short account of the erroneous decision. Report 81/120 coverage separately from 80/81 agreement among issued diagnoses.
+
+\begin{verbatim}
+python3 lab/rc_diagnosis.py --csv results.csv
+\end{verbatim}
+
+\section{Reconstruct record 29}
+
+Run the following command from the top of the course directory. The five stored readings and the nominal branch conductances are inputs. The program solves the grounded nodal equations and computes bounds for the compatible physical states. Read its column names before comparing its output with Table~\ref{tab:bridge}.
+
+\begin{verbatim}
+python3 lab/bridge_record29.py
+\end{verbatim}
+
+Save the probe set, surviving resistors, lower and upper pre-intervention bounds, worst post-intervention change and critical shunt. State why rounding a strict threshold can reverse a conclusion at the boundary.
+
+\noindent\href{https://kimphuctran.github.io/automatic-control-theory/circuit-theory/lab/?lang=en}{\underline{RC browser lab}}\quad\href{https://kimphuctran.github.io/resistive-network-certificates/}{\underline{Bridge browser lab}}

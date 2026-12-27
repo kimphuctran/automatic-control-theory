@@ -1,0 +1,31 @@
+\chapter{Sensitivity and diagnostic rules}\label{ch:8}
+
+\abstract{The 2014–2015 readings distinguish a classifier’s saliency, relevance propagation and rule-based analog diagnosis. The circuit example derives how a physical parameter affects a cutoff and uses the step equation to choose an informative sampling time.}
+
+\keywords{sensitivity · saliency · fuzzy rules}\index{sensitivity@sensitivity}\index{saliency@saliency}\index{fuzzy rules@fuzzy rules}
+
+\section{Question and method}
+
+\noindent\textbf{2014 · Which inputs affect a score?.}\enspace Simonyan, Vedaldi and Zisserman differentiated a class score with respect to image pixels to produce a saliency map. The ICLR workshop presentation took place in 2014 after a 2013 preprint. The analogous question for a waveform concerns the sensitivity of the score to individual time samples. \citep{saliency}
+
+\noindent\textbf{2015 · How is a score distributed?.}\enspace Bach and colleagues propagated relevance through image classifiers using LRP. In a waveform application, a sample with high relevance could reflect sensor bias. An engineer needs a check on the measurement channel before assigning a component fault. \citep{lrp}
+
+\noindent\textbf{2015 · An application to analog circuits.}\enspace Grzechca combined circuit topology, sensitivity functions and fuzzy rules to locate parametric faults and infer the direction of change. For an RC filter, students can derive the physical cutoff sensitivity directly. \citep{grzechca}
+
+\begin{equation}f_c=\frac{1}{2\pi RC},\qquad \frac{\partial\ln f_c}{\partial\ln R}=-1\end{equation}
+
+\begin{courseexample}Hold C fixed and increase R by 10\%. The new cutoff is 1/1.10 = 0.9091 times the original, a 9.09\% decrease. The small-change linear approximation predicts a 10\% decrease.\end{courseexample}
+
+\section{Choose a sample time using physical sensitivity}
+
+Before asking a model to highlight informative samples, derive a physical reference. Apply an ideal 3 V step to an initially discharged RC circuit. Consider the sensitivity of the measured capacitor voltage to a fractional change in the time constant. Use the same physical time for both circuits: rescaling the observation time along with the time constant would compare different measurements.
+
+Let x be elapsed time divided by the nominal time constant. Differentiating the charging voltage with respect to the natural logarithm of the time constant gives a negative sensitivity. Its magnitude is proportional to x multiplied by the exponential of minus x. This quantity reaches its maximum at x = 1. The result assumes the same voltage-noise variance at every selectable sample time and a known step amplitude.
+
+\begin{equation}\frac{\partial v}{\partial\ln\tau}=-V_s x e^{-x},\qquad x=t/\tau.\end{equation}
+
+At one tenth, one and five time constants the magnitudes are 0.271, 1.104 and 0.101 V. The steady plateau is useful for checking the source or sensor gain, even though its sensitivity to the time constant is small.
+
+\begin{courseexercise}Does a measured 9.09\% decrease in cutoff establish that R has risen?\end{courseexercise}
+
+\begin{courseexercise}Increase the time constant by 10\% and retain the sample time equal to the original time constant. Compare a first-order estimate with the exact change in voltage.\end{courseexercise}

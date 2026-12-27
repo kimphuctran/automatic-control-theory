@@ -63,3 +63,15 @@ footer{padding-block:20px 34px;border-top:1px solid var(--rule);display:flex;gap
 @media(max-width:760px){.hero,.studygrid,.toc{grid-template-columns:1fr}.hero{gap:20px}.herofigure{max-width:570px}body>nav{align-items:flex-start}.navlinks{gap:6px 12px;justify-content:flex-end}.navlinks a.area{display:none}.lessonbody{padding:0 4px}body{font-size:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{body{background:white;color:black;font-size:10.8pt}body>nav,.actions,.resources,footer,.skip{display:none}.hero,.toc,.studygrid{display:block}.hero{padding-block:0}.herofigure{max-width:14cm;margin:.5rem 0}main{padding:0}.block{padding:.7rem 0}h1{font-size:30pt}h2{font-size:20pt}.research{padding-left:.6rem}figure,tr,h2,h3{break-inside:avoid}a{color:inherit}.lesson>summary::before{display:none}}
+.partlabel{margin-bottom:.2em;color:var(--rust);font-weight:700}
+.extension{margin-top:1.55rem;padding-top:1rem;border-top:1px solid var(--rule)}
+.extension>h4:first-child{font-size:1.21rem;line-height:1.27;margin-top:0;color:var(--ink)}
+.exercise{margin:.85em 0;padding-left:.85em;border-left:2px solid var(--rule)}
+.chapternav{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:.95rem;margin-top:1.45rem;border-top:1px solid var(--rule);padding-top:.6rem}
+@media print{.chapternav{display:none}.exercise{break-inside:avoid}.partlabel{break-after:avoid}}
+
+.partintro{max-width:79ch;margin:.4rem 0 1.05rem}
+
+.glossary dt{font-weight:bold;margin-top:.7rem}.glossary dd{margin:.16rem 0 0}.terms{columns:2;column-gap:3rem;padding-left:1.2rem}.terms li{break-inside:avoid}
+pre{font:1rem/1.53 var(--serif);overflow-x:auto;background:var(--wash);padding:.8rem}pre code{font:inherit}
+@media(max-width:760px){.terms{columns:1}}

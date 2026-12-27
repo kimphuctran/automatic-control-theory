@@ -1,0 +1,35 @@
+\chapter{Quá độ bậc nhất của mạch RC và RL}\label{ch:4}
+
+\abstract{Tính liên tục của trạng thái tích trữ năng lượng cùng điện trở sau chuyển mạch xác định đáp ứng bậc nhất của mạch RC hoặc RL. Từ cùng định luật hàm mũ có thể ước lượng hằng số thời gian bằng hai mẫu đo, với điều kiện biết mức xác lập và đo được độ lệch đủ lớn so với mức này.}
+
+\keywords{hằng số thời gian · trạng thái ban đầu · đáp ứng bước}\index{hang so thoi gian@hằng số thời gian}\index{trang thai ban dau@trạng thái ban đầu}\index{dap ung buoc@đáp ứng bước}
+
+\section{Mô hình và giả thiết}
+
+\noindent\textbf{Xác định đại lượng liên tục.}\enspace Từ $i_{C}$ = C duC/dt và $u_{L}$ = L diL/dt, điện áp tụ và dòng cuộn cảm liên tục qua thời điểm chuyển mạch nếu dòng tụ và áp cuộn cảm hữu hạn. Hãy phân tích cấu hình trước khi đóng khóa để xác định giá trị ban đầu.
+
+\noindent\textbf{Tìm trạng thái cuối và hằng số thời gian.}\enspace Ở xác lập một chiều, tụ lý tưởng hở mạch và cuộn cảm lý tưởng ngắn mạch. Trong cấu hình sau chuyển mạch, đặt các nguồn độc lập bằng 0 để tìm điện trở tương đương $R_{\mathrm{eq}}$ nhìn từ phần tử tích năng. Với một tụ, τ = $R_{\mathrm{eq}}$ C. Với một cuộn cảm, τ = L/$R_{\mathrm{eq}}$.
+
+\noindent\textbf{Đọc một đường cong thực nghiệm.}\enspace Sau một τ, đại lượng đã đi được khoảng 63,2\% khoảng cách từ đầu đến cuối. Sau năm τ, sai lệch còn khoảng 0,67\% độ biến thiên tổng. Hai mốc này giúp kiểm tra trục thời gian và ước lượng τ từ dữ liệu.
+
+\begin{equation}x(t)=x_\infty+(x_0-x_\infty)e^{-t/\tau},\qquad t\ge0\end{equation}
+
+\begin{courseexample}Áp bước 5 V qua 10 kΩ tới tụ 100 µF ban đầu chưa tích điện. τ = 1 s nên $u_{C}$(1 s) = 5(1 − e\textsuperscript{−1}) ≈ 3,16 V. Dòng ban đầu là 0,5 mA, còn tại 1 s là (5 − 3,16)/10 ≈ 0,184 mA.\end{courseexample}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\textwidth,height=42mm,keepaspectratio]{04-step-vi.pdf}
+\caption{Sau một hằng số thời gian, điện áp tụ đạt 63,2\% mức tăng cuối cùng.}\label{fig:4}\end{figure}
+
+\section{Ước lượng hằng số thời gian từ hai mẫu}
+
+Máy đo có thể bắt đầu ghi sau khi đóng khóa. Giả sử đã biết điện áp cuối của tụ nhờ một phép đo độc lập ở trạng thái xác lập. Với mạch RC bậc nhất, hiệu giữa điện áp cuối và điện áp tức thời giảm theo hàm mũ. Tỷ số của hai hiệu khử được biên độ ban đầu chưa biết và không cần biết thời điểm đóng khóa tuyệt đối.
+
+Xét tụ ban đầu ở 2 V, nạp về mức 8 V với hằng số thời gian 20 ms. Tại 10 và 30 ms, điện áp xấp xỉ 4,361 và 6,661 V. Khoảng cách tới mức cuối là 3,639 và 1,339 V. Tỷ số của chúng gần bằng cơ số của logarit tự nhiên. Hai mẫu cách nhau 20 ms nên cho lại hằng số thời gian gần 20 ms.
+
+\begin{equation}\tau=\frac{t_2-t_1}{\ln\!\big[(v_\infty-v_1)/(v_\infty-v_2)\big]}.\end{equation}
+
+Hai hiệu phải cùng dấu và đủ lớn so với sai số đo. Chọn cả hai mẫu quá muộn làm phép tính nhạy với nhiễu: sai số 20 mV bằng 0,67\% của 3 V nhưng bằng 6,7\% của 0,30 V. Nếu mức xác lập sai, cả hai hiệu cùng bị lệch.
+
+\begin{courseexercise}Nguồn bước 10 V cấp mạch nối tiếp 200 Ω và 100 mH, dòng ban đầu bằng 0. Tìm $i_{L}$ tại một τ.\end{courseexercise}
+
+\begin{courseexercise}Tụ đang phóng về một điện áp chuẩn khác không. Khoảng cách điện áp tới mức chuẩn giảm một nửa trong 10 ms. Hằng số thời gian bằng bao nhiêu?\end{courseexercise}

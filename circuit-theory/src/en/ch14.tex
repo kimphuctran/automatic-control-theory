@@ -1,0 +1,45 @@
+\chapter{Choosing probes for a five-resistor bridge}\label{ch:14}
+
+\abstract{The service port of a resistive network can exceed its tolerance while two different resistor faults remain consistent with the measurements. We reconstruct record 29 from the public study by Kim Duc Tran and Kim Phuc Tran (2026), then use the same compatible states to ask two questions. Should the bridge be inspected? Can the proposed shunt meet the service specification?}
+
+\keywords{bridge circuit · compatible states · shunt}\index{bridge circuit@bridge circuit}\index{compatible states@compatible states}\index{shunt@shunt}
+
+\section{Define the ports and the observations}
+
+Number the bridge nodes 0 to 3, with node 3 grounded. The five resistor branches connect the node pairs (0,1), (0,2), (1,3), (2,3) and (1,2), in that order. Probe Pj measures the equivalent resistance between the endpoints of branch Rj with the rest of the circuit connected. The service quantity is the equivalent resistance between nodes 0 and 3. It remains hidden from the diagnostic rule. \citep{bridge}
+
+Record 29 of the seed-41 simulation gives relative changes of 0.4702\%, 0.0906\%, 7.6147\%, 11.1027\% and 1.3823\% at the five probe ports. A good reading is within 0.3 percentage points of its model prediction. Up to one retained reading may have arbitrary error. A single resistor may lose up to 65\% of its nominal conductance. These assumptions define which explanations can be considered.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\textwidth,height=42mm,keepaspectratio]{bridge-topology.pdf}
+\caption{Branch and probe numbers in the archived model. Service resistance is measured between nodes 0 and 3.}\label{fig:topology}\end{figure}
+
+\section{Turn Kirchhoff’s law into an inverse test}
+
+To predict one probe, inject 1 A at one endpoint and remove it at the other in the mathematical model. Solve the three grounded nodal equations. The voltage difference in volts is numerically the effective resistance in ohms. Repeat for the healthy circuit to convert the prediction to a relative change. For each candidate fault branch, increase its fractional conductance loss and retain the interval consistent with each good reading.
+
+Allow for one erroneous reading by omitting each selected probe in turn and intersecting the intervals from the remaining probes. Keep all nonempty intersections. Different possible omissions can give disjoint intervals, so averaging their endpoints would introduce unsupported states. For a fixed branch, effective resistance at a given port is nondecreasing as that branch loses conductance. Endpoint evaluations therefore suffice to bound the service change.
+
+\section{Two probe sets support the same inspection}
+
+With P1, P3 and P4 the admissible branches are R3 and R4. Across their compatible severities, the pre-intervention service change ranges from 3.2960\% to 8.4143\%. With P3, P4 and P5 the same two branches survive, but the upper endpoint falls to 4.8761\%. All states in each set exceed 2.5\%. The evidence for inspection is robust to the ambiguity over both branch and severity.
+
+\begin{table}[htbp]\caption{Record 29. Relative changes in service resistance (\%). The first two bounds concern the faulty circuit before intervention. The last column follows a 100 mS shunt across R3.}\label{tab:bridge}\centering\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Probes & Pre, min. & Pre, max. & Post, max.\\\midrule
+P1, P3, P4 & 3.2960 & 8.4143 & 4.9564\\
+P3, P4, P5 & 3.2960 & 4.8761 & 1.7197\\
+All five & 3.2960 & 4.8761 & 1.7197\\
+\bottomrule\end{tabular}\end{table}
+
+\section{Test an action on every surviving state}
+
+Place an ideal 100 mS shunt across R3 in the model and recompute service resistance relative to the original healthy value. The worst change with P1, P3 and P4 is 4.9564\%. With P3, P4 and P5 it is 1.7197\%. Only the second set puts every compatible post-intervention change strictly below 2.5\%. In this record all five probes give the same bounds as P3, P4 and P5.
+
+The offline laboratory bridge\_record29.py uses the archived readings and nominal conductances, solves the nodal equations and compares its results with the archived table. It also recomputes the critical shunt conductances, about 180.05 and 74.03 mS. They are infima for a strict specification. Keep the unrounded post-shunt result when deciding at a boundary. Power dissipation, thermal rating and uncertain contacts would require additional models.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\textwidth,height=42mm,keepaspectratio]{bridge-margin-en.pdf}
+\caption{Worst compatible post-intervention change and the 2.5\% service limit.}\label{fig:margin}\end{figure}
+
+\begin{courseexercise}Suppose only P1, P3 and P4 are available. Can the engineer report that adding 100 mS will fail on the actual unit? Why does adding P5 change what can be asserted?\end{courseexercise}

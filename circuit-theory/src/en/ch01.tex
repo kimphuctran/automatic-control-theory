@@ -1,0 +1,35 @@
+\chapter{Reference directions and Kirchhoff’s laws}\label{ch:1}
+
+\abstract{Signed reference directions put currents, voltage drops and power in one accounting system. A series circuit checks the power balance. Simultaneous branch measurements then show how the accuracy of three ammeters sets a tolerance for a measured Kirchhoff residual.}
+
+\keywords{Kirchhoff laws · passive sign convention · residual}\index{Kirchhoff laws@Kirchhoff laws}\index{passive sign convention@passive sign convention}\index{residual@residual}
+
+\section{Circuit model and assumptions}
+
+\noindent\textbf{Label the circuit first.}\enspace Voltage $u_{\mathrm{AB}}$ is the potential at A minus the potential at B. A current arrow sets a reference direction. A negative answer means the current flows against the arrow. Under the passive sign convention, current enters the terminal labelled positive. A positive value of p = ui then means the element absorbs power. \citep{mit}
+
+\noindent\textbf{Write the two balance equations.}\enspace The algebraic sum of currents at a node is zero (KCL). The algebraic sum of potential changes around a closed path is zero (KVL). Crossing a resistor in the direction of current gives a drop Ri. Points joined by ideal wire have the same potential.
+
+\noindent\textbf{Check the result independently.}\enspace Keep a unit on every quantity. Add the signed power of every element, including the source. A positive resistance dissipates Ri² regardless of which direction you gave its current arrow.
+
+\begin{equation}u_{AB}=v_A-v_B,\quad \sum_k i_k=0,\quad\sum_k\Delta v_k=0,\quad p_R=Ri^2\end{equation}
+
+\begin{courseexample}A 12 V source drives 2 kΩ and 4 kΩ in series. KVL gives 12 − (2 + 4)i = 0 with i in mA. The current is 2 mA and the drops are 4 V and 8 V. The resistors absorb 8 mW and 16 mW. The source delivers 24 mW, giving zero net power.\end{courseexample}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\textwidth,height=42mm,keepaspectratio]{01-series.pdf}
+\caption{Following the current clockwise gives voltage drops of 4 V and 8 V.}\label{fig:1}\end{figure}
+
+\section{How much imbalance can three meters explain?}
+
+Put one ammeter in the supply branch of a current divider and one in each return branch. Measure the branches simultaneously in steady state. Assume their insertion resistances are already included in the circuit model. The same three physical currents must then satisfy Kirchhoff’s current law. Give the incoming current a positive sign and both outgoing currents negative signs.
+
+Suppose the readings are 2.98, 1.04 and 1.91 mA. Each reading differs from its true value by at most 0.02 mA, including any rounding. The signed residual is +0.03 mA. For a worst-case check, the three error contributions can all have the same residual sign. Adding their absolute bounds gives a tolerance that does not require independence.
+
+\begin{equation}|I_{\mathrm{in}}-I_1-I_2|\ \leq\ \epsilon_{\mathrm{in}}+\epsilon_1+\epsilon_2.\end{equation}
+
+This record is compatible with current balance. For example, true currents of 2.97, 1.05 and 1.92 mA satisfy every bound and balance exactly. This establishes consistency; it does not identify a calibration offset.
+
+\begin{courseexercise}Connect 3 kΩ and 6 kΩ in parallel across 9 V. Find the source current and check the power balance.\end{courseexercise}
+
+\begin{courseexercise}A second record gives the same first two readings but 1.81 mA for the last branch. Can the three instrument bounds still explain the discrepancy?\end{courseexercise}

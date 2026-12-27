@@ -1,0 +1,85 @@
+\Extrachap{Solutions}
+
+\section*{\hyperref[ch:1]{Chapter 1 \normalfont · Reference directions and Kirchhoff’s laws}}
+
+\noindent\textbf{1.1}\enspace The branches draw 3 mA and 1.5 mA. The source delivers 4.5 mA. Its 40.5 mW equals 27 + 13.5 mW dissipated.
+
+\noindent\textbf{1.2}\enspace The residual becomes +0.13 mA. Even after allocating all 0.06 mA of admissible error, 0.07 mA remains unexplained. Check the wiring, time alignment and meter specifications before attributing the discrepancy to a particular branch.
+
+\section*{\hyperref[ch:2]{Chapter 2 \normalfont · Node-voltage and mesh-current analysis}}
+
+\noindent\textbf{2.1}\enspace The remaining 2 kΩ and 6 kΩ form a divider. The current is 12/8 = 1.5 mA and the node voltage is 9 V.
+
+\noindent\textbf{2.2}\enspace Both cases give the same total 2 mS from B to ground. Their nodal equations and both voltages coincide. Record the actual probe resistance or repeat the test with a known different probe to distinguish these explanations.
+
+\section*{\hyperref[ch:3]{Chapter 3 \normalfont · Superposition and two-terminal equivalents}}
+
+\noindent\textbf{3.1}\enspace The 12 V source alone gives 6 V. The 6 V source alone gives 2 V. Their sum is 8 V. The series resistor of each source stays in circuit when that source is set to zero.
+
+\noindent\textbf{3.2}\enspace The model predicts 9 × 8/(8 + 1) = 8.0 V at 1.0 mA. The 0.4 V discrepancy exceeds the bound. Repeat the measurement and examine source drift or nonlinear behaviour before relying on the two-point fit.
+
+\section*{\hyperref[ch:4]{Chapter 4 \normalfont · First-order RC and RL transients}}
+
+\noindent\textbf{4.1}\enspace τ = 0.1/200 = 0.5 ms. The final current is 50 mA. After 0.5 ms, $i_{L}$ ≈ 0.632 × 50 = 31.6 mA.
+
+\noindent\textbf{4.2}\enspace For a single exponential, the gap ratio is two. The time constant is 10/ln(2) = 14.43 ms. A second interval with the same halving time tests the single-exponential assumption.
+
+\section*{\hyperref[ch:5]{Chapter 5 \normalfont · RLC circuits and damping regimes}}
+
+\noindent\textbf{5.1}\enspace $R_{\mathrm{crit}}$ = 2√(0.1/0.0001) ≈ 63.25 Ω. At 100 Ω, α = 500 s\textsuperscript{−1} > ω₀, so the circuit is overdamped.
+
+\noindent\textbf{5.2}\enspace The decay rate is 69.31 per second and the damped angular frequency is 628.32 rad/s. These give 6.93 Ω and about 50.1 µF using C = 1/(L times the square of the undamped angular frequency).
+
+\section*{\hyperref[ch:6]{Chapter 6 \normalfont · Phasors and AC power}}
+
+\noindent\textbf{6.1}\enspace The capacitor must draw −600 var. Since $Q_{C}$ = −ωCU², C = 600/(2π × 50 × 100²) ≈ 191 µF. Source current then becomes 800/100 = 8 A.
+
+\noindent\textbf{6.2}\enspace The extra lag is 1.08°. The instrument indicates 24 cos(81.08°) = 3.72 W, about 10.7\% below the true value. Subtract the independently calibrated phase delay before estimating active power.
+
+\section*{\hyperref[ch:7]{Chapter 7 \normalfont · Transfer functions, Bode plots and measurement loading}}
+
+\noindent\textbf{7.1}\enspace The divider gives a gain of 0.5. The resistance seen by C is 1 kΩ \ensuremath{\parallel} 1 kΩ = 500 Ω. The cutoff rises to about 3.183 kHz.
+
+\noindent\textbf{7.2}\enspace The product 9.901 kΩ × 1.01 nF is exactly 10 µs before rounding, so cutoff returns to 15.92 kHz. The DC gain remains 0.9901. The resistance and capacitance effects cancel in the pole while the divider still attenuates the signal.
+
+\section*{\hyperref[ch:8]{Chapter 8 \normalfont · Sensitivity and diagnostic rules}}
+
+\noindent\textbf{8.1}\enspace The data are ambiguous. A 10\% rise in C alone gives the same cutoff. Add an independent measurement.
+
+\noindent\textbf{8.2}\enspace Using 0.10 as the first-order fractional perturbation gives −0.110 V. Direct substitution yields 3[1 − exp(−1/1.1)] − 3[1 − exp(−1)] = −0.105 V. Both signs indicate slower charging.
+
+\section*{\hyperref[ch:9]{Chapter 9 \normalfont · Explaining individual predictions}}
+
+\noindent\textbf{9.1}\enspace A contribution to a prediction gives no such intervention effect. Establish the effect with a physical intervention model or a controlled substitution.
+
+\noindent\textbf{9.2}\enspace Both give 110 ms and identical rise times. The independent initial current is about 2.727 mA after the R change and 3.000 mA after the C change. That current supplies an additional observable.
+
+\section*{\hyperref[ch:10]{Chapter 10 \normalfont · Two components, one waveform}}
+
+\noindent\textbf{10.1}\enspace R = 3/0.00240 = 1.25 kΩ. C = 0.100/1250 = 80 µF. The two deviations cancel in the voltage trace, mimicking the nominal 1 kΩ, 100 µF circuit.
+
+\noindent\textbf{10.2}\enspace The point estimates remain 80 µF and 1.20 kΩ. The 8 ms difference now lies between 6 and 10 ms, giving 60–100 µF. A smaller perturbation makes the identification more sensitive to timing error.
+
+\section*{\hyperref[ch:11]{Chapter 11 \normalfont · RC diagnostic laboratory}}
+
+\noindent\textbf{11.1}\enspace A voltage-channel gain error can shift the threshold crossing. A large residual indicates that the measurement model needs review.
+
+\noindent\textbf{11.2}\enspace The ideal endpoint is 3[1 − exp(−6)] = 2.9926 V. With gain 0.85 it is 2.5437 V. Both normalized traces are identical, while the raw endpoints differ by about 0.449 V.
+
+\section*{\hyperref[ch:12]{Chapter 12 \normalfont · Reading results and requesting review}}
+
+\noindent\textbf{12.1}\enspace It omits the 39 units referred for review, or 32.5\% of the total. Their measurement time matters when planning an inspection.
+
+\noindent\textbf{12.2}\enspace All of the first group receive correct automatic decisions; all gain errors go to review. Among borderline cases 19/20 go to review and 1/20 receive the wrong decision. The projected review share is 48.5\%, the incorrect automatic share 1.5\%, and the cost per circuit 0.485 + 10 × 0.015 = 0.635.
+
+\section*{\hyperref[ch:13]{Chapter 13 \normalfont · From an instrument reading to a research question}}
+
+\noindent\textbf{13.1}\enspace The predicted standard deviation is √(36 + 64/16) = 6.32 mV. Within-session repetition alone approaches 6 mV from above. A traceable reference or independently calibrated acquisition channel can address the shared offset. Its own uncertainty and any common reference must enter the revised model.
+
+\section*{\hyperref[ch:14]{Chapter 14 \normalfont · Choosing probes for a five-resistor bridge}}
+
+\noindent\textbf{14.1}\enspace A compatible state exceeds the limit, so these three readings cannot guarantee success. They do not establish which state occurred. Retaining P5 as well leaves a subset of the states compatible with P3, P4 and P5 under the same one-error allowance. Their 1.7197\% upper bound therefore also covers the four-probe set. Additional information narrows the admissible severities even though the uncertain resistor identity may persist.
+
+\section*{\hyperref[ch:15]{Chapter 15 \normalfont · From a circuit certificate to a governed update}}
+
+\noindent\textbf{15.1}\enspace Allocate a one-sided error probability of 0.025 to each regime. With 60 units the upper bound is 1 − $0.025^{1/60}$ = 5.96\%. At 72 units it is 4.9944\%, and 71 units give a bound above 5\%. Thus 72 independent units with zero events per regime suffice for this prespecified risk check. Coverage and reference completeness must also satisfy the agreed criteria.

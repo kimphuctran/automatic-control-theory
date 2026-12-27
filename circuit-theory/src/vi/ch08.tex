@@ -1,0 +1,31 @@
+\chapter{Độ nhạy và luật chẩn đoán}\label{ch:8}
+
+\abstract{Các công trình 2014–2015 giúp phân biệt độ nhạy của bộ phân loại, lan truyền mức đóng góp và chẩn đoán mạch tương tự bằng luật. Ví dụ mạch suy ra ảnh hưởng của tham số vật lý đến tần số cắt rồi dùng phương trình đáp ứng bước để chọn thời điểm lấy mẫu có ích.}
+
+\keywords{độ nhạy · bản đồ độ nhạy · luật mờ}\index{do nhay@độ nhạy}\index{ban do do nhay@bản đồ độ nhạy}\index{luat mo@luật mờ}
+
+\section{Câu hỏi và phương pháp}
+
+\noindent\textbf{2014 · Tín hiệu nào ảnh hưởng đến điểm dự đoán?.}\enspace Simonyan, Vedaldi và Zisserman dùng đạo hàm của điểm phân lớp theo từng điểm ảnh để lập bản đồ độ nhạy. Bài được trình bày tại hội thảo ICLR 2014 sau bản thảo năm 2013. Với dạng sóng, có thể đặt câu hỏi tương tự cho từng thời điểm lấy mẫu. \citep{saliency}
+
+\noindent\textbf{2015 · Phân bổ điểm dự đoán.}\enspace Bach và cộng sự truyền ngược mức đóng góp qua các lớp của bộ phân loại ảnh bằng LRP. Một mẫu có đóng góp lớn cho điểm số vẫn có thể phản ánh sai lệch của cảm biến. Cần kiểm tra kênh đo trước khi quy lỗi cho linh kiện. \citep{lrp}
+
+\noindent\textbf{2015 · Một công trình về mạch tương tự.}\enspace Grzechca kết hợp sơ đồ mạch, hàm độ nhạy và luật mờ để định vị lỗi tham số, xác định chiều tăng hoặc giảm. Với bộ lọc RC, sinh viên có thể tự tính độ nhạy của tần số cắt. \citep{grzechca}
+
+\begin{equation}f_c=\frac{1}{2\pi RC},\qquad \frac{\partial\ln f_c}{\partial\ln R}=-1\end{equation}
+
+\begin{courseexample}Giữ C cố định và tăng R thêm 10\%. Tần số cắt mới bằng 1/1,10 = 0,9091 lần tần số cũ, tức giảm 9,09\%. Xấp xỉ tuyến tính dự đoán giảm 10\%.\end{courseexample}
+
+\section{Chọn thời điểm lấy mẫu theo độ nhạy vật lý}
+
+Trước khi yêu cầu mô hình đánh dấu mẫu giàu thông tin, hãy lập một mốc so sánh từ phương trình mạch. Đặt bước áp lý tưởng 3 V lên mạch RC có tụ ban đầu chưa nạp. Xét độ nhạy của điện áp tụ khi hằng số thời gian thay đổi theo tỷ lệ. Giữ cùng thời điểm vật lý khi so sánh; nếu đổi cả thời điểm lấy mẫu, hai giá trị sẽ ứng với hai phép đo khác nhau.
+
+Gọi x là thời gian đã trôi chia cho hằng số thời gian danh định. Đạo hàm điện áp nạp theo logarit tự nhiên của hằng số thời gian có dấu âm. Độ lớn tỷ lệ với x nhân hàm mũ của âm x và đạt cực đại tại x = 1. Kết quả giả sử biết biên độ nguồn và phương sai nhiễu điện áp giống nhau ở mọi thời điểm có thể chọn.
+
+\begin{equation}\frac{\partial v}{\partial\ln\tau}=-V_s x e^{-x},\qquad x=t/\tau.\end{equation}
+
+Ở một phần mười, một và năm hằng số thời gian, độ lớn lần lượt là 0,271; 1,104 và 0,101 V. Vùng xác lập ít nhạy với hằng số thời gian nhưng vẫn hữu ích để kiểm tra nguồn hoặc độ lợi cảm biến.
+
+\begin{courseexercise}Chỉ biết tần số cắt giảm 9,09\%, có thể kết luận R tăng không?\end{courseexercise}
+
+\begin{courseexercise}Tăng hằng số thời gian 10\%, vẫn lấy mẫu tại thời điểm bằng hằng số thời gian ban đầu. So sánh xấp xỉ bậc nhất và biến thiên điện áp chính xác.\end{courseexercise}

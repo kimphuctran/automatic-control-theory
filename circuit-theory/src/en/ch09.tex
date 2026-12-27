@@ -1,0 +1,31 @@
+\chapter{Explaining individual predictions}\label{ch:9}
+
+\abstract{LIME, SHAP and randomization checks address different aspects of an explanation. A constructed pair of scores agrees on every ideal first-order waveform while allocating different contributions. The constraint on physically attainable inputs explains the ambiguity.}
+
+\keywords{local explanation · attribution · baseline}\index{local explanation@local explanation}\index{attribution@attribution}\index{baseline@baseline}
+
+\section{Question and method}
+
+\noindent\textbf{2016 · LIME fits a local approximation.}\enspace Ribeiro, Singh and Guestrin fitted a simple model around a prediction, weighting nearby perturbations more heavily. Their examples used text and images. For an RC waveform, vary R and C and simulate the resulting trace so that the local samples obey the circuit equations. \citep{lime}
+
+\noindent\textbf{2017 · SHAP allocates a difference.}\enspace Lundberg and Lee attributed the difference between a prediction and a baseline to its features. Specify the output scale and reference population. Correlated quantities such as rise time and time constant can carry overlapping information. \citep{shap}
+
+\noindent\textbf{2018 · Test the explanation itself.}\enspace Adebayo and colleagues compared saliency maps before and after randomizing model weights or retraining with shuffled labels. Some methods still produced similar maps. A waveform exercise can repeat these comparisons on the same input trace. \citep{sanity}
+
+\begin{equation}f(x)=\phi_0+\phi_1+\phi_2\end{equation}
+
+\begin{courseexample}In a teaching example on a linear score scale, a baseline of 0.30 and contributions of +0.18 and −0.04 produce a score of 0.44. The first arithmetic check is that the contributions add up.\end{courseexample}
+
+\section{Two explanations can fit the same waveforms}
+
+A monitoring system records the time constant and the 10–90\% rise time of a noiseless first-order response. The rise time is the time between crossing 10\% and 90\% of the final change. Solving the exponential equation at these levels gives a rise time equal to the time constant multiplied by ln(9). The two recorded quantities carry the same physical information.
+
+Define x as the fractional change in the time constant from nominal and y as the fractional change in rise time. On every ideal waveform, x equals y. Suppose a local diagnostic score is 0.20 + 0.30x + 0.20y. An alternative score is 0.20 + 0.50x. They agree on all physically possible pairs in this experiment, while their coefficients assign the change to different features.
+
+\begin{equation}f_1(x,y)=0.2+0.3x+0.2y,\qquad f_2(x,y)=0.2+0.5x.\end{equation}
+
+A perturbation that varies rise time alone can distinguish these formulas in software. It does not describe this circuit family. For a local explanation, document which perturbations can actually be produced on the bench.
+
+\begin{courseexercise}Does a contribution of +0.18 establish that replacing the capacitor will lower the score by exactly 0.18?\end{courseexercise}
+
+\begin{courseexercise}A nominal 1 kΩ, 100 µF circuit receives a 3 V step. Compare increasing R by 10\% with increasing C by 10\%. Which reading distinguishes these two interventions?\end{courseexercise}

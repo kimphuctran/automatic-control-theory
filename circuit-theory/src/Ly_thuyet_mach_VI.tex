@@ -1,464 +1,93 @@
-\documentclass[openany,nospthms]{SNmono}
-\usepackage[paperwidth=170mm,paperheight=244mm,textwidth=124mm,textheight=191mm,centering,headheight=14pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage[no-math]{fontspec}
-\setmainfont{Liberation Serif}\setsansfont{Liberation Sans}
-\usepackage{amsmath,amssymb,graphicx,array,booktabs,xcolor}
-\usepackage[unicode,hidelinks,bookmarksopen=true]{hyperref}
-\definecolor{ink}{HTML}{173942}\definecolor{teal}{HTML}{006660}
-\definecolor{rulegray}{HTML}{AEC4C1}
-\pagestyle{plain}\raggedbottom
-\setlength{\parindent}{0pt}\setlength{\parskip}{3.3pt}\setlength{\emergencystretch}{2em}
-\newcommand{\head}[1]{{\fontsize{17}{20}\selectfont\bfseries\color{ink}#1\par}\vspace{2pt}}
-\newcommand{\kicker}[1]{{\small\bfseries\color{teal}#1\par}\vspace{3pt}}
-\newcommand{\topic}[1]{\par\vspace{2pt}\noindent\textbf{#1}\enspace}
-\newcommand{\eqn}[1]{\par\vspace{2pt}\begin{center}\color{teal}\ensuremath{\displaystyle #1}\end{center}\vspace{1pt}}
-\newcommand{\entry}[2]{\par\noindent\hyperref[#1]{#2}\hfill\pageref{#1}}
-\newcommand{\chaptermarkid}[2]{\clearpage\phantomsection\label{#1}\pdfbookmark[1]{#2}{bm#1}}
-\urlstyle{same}
+\documentclass[graybox,envcountchap,natbib,openany]{SNmono}
 
+\input{book-common}
 
-\hypersetup{pdftitle={Lý thuyết mạch},pdfauthor={Kim Phuc Tran},pdfsubject={Từ định luật Kirchhoff đến chẩn đoán mạch có thể giải thích}}
+\newcommand{\CourseEdition}{Ấn bản giảng dạy của tác giả · Tháng 12 năm 2026}
+
+\hypersetup{pdftitle={Lý thuyết mạch},pdfsubject={Từ định luật Kirchhoff đến chẩn đoán mạch có thể giải thích},pdflang={vi}}
+
+\AtBeginDocument{\def\contentsname{Mục lục}\def\partname{Phần}\def\chaptername{Chương}\def\figurename{Hình}\def\tablename{Bảng}\def\abstractname{Tóm tắt}\def\keywordname{\textbf{Từ khóa}}\def\indexname{Chỉ mục}\def\bibname{Tài liệu tham khảo}\def\refname{Tài liệu tham khảo}\def\appendixname{Phụ lục}}
+
+\spnewtheorem{courseexample}{Ví dụ}[chapter]{\bfseries}{\rmfamily}
+
+\spnewtheorem{courseexercise}{Bài tập}[chapter]{\bfseries}{\rmfamily}
 
 \begin{document}
 
-\thispagestyle{empty}
+\hypersetup{pageanchor=false}
 
-{\Large Kim Phuc Tran\par}\vspace{13mm}
+\author{Kim Phuc Tran}
 
-\kicker{Bài giảng kỹ thuật}\vspace{3mm}
+\title{Lý thuyết mạch}
 
-{\fontsize{30}{35}\selectfont\bfseries\color{ink}Lý thuyết mạch\par}\vspace{4mm}
+\subtitle{Từ định luật Kirchhoff đến chẩn đoán mạch có thể giải thích}
 
-{\fontsize{15}{19}\selectfont Từ định luật Kirchhoff đến chẩn đoán mạch có thể giải thích\par}\vspace{13mm}
+\date{Từ học phần giảng dạy tại Trường Đại học Phan Châu Trinh}
 
-\includegraphics[width=\linewidth]{figures/08-lab-vi.pdf}\par\vspace{2mm}
+\maketitle
 
-{\small\color{teal}Dạng sóng điện áp và giá trị dòng ban đầu cho biết những tính chất khác nhau của cùng một mạch.\par}\vfill
+\frontmatter\setcounter{page}{1}\hypersetup{pageanchor=true}
 
-{\large\bfseries Trường Đại học Phan Châu Trinh\par}
+\input{vi/front}
 
-Ấn bản tiếng Việt dành cho sinh viên · Tháng 12 năm 2026
+\tableofcontents
 
-\clearpage\phantomsection\pdfbookmark[1]{Hướng dẫn học}{bmguide}\kicker{Định hướng học phần}\head{Hướng dẫn học}
+\input{vi/notation}
 
-Máy hiện sóng cho thấy tụ nạp đúng như dự kiến. Liệu cả điện trở và tụ điện vẫn có thể lệch khỏi dung sai? Hãy dùng định luật Kirchhoff để trả lời, chọn thêm một phép đo rồi thử quy tắc chẩn đoán trên dữ liệu có nhiễu.
+\mainmatter
 
-\topic{Lịch sử giảng dạy và ấn bản.}Bài giảng được biên soạn từ học phần Lý thuyết mạch mà Kim Phuc Tran đã giảng dạy tại Trường Đại học Phan Châu Trinh. Ấn bản tháng 12 năm 2026 ôn lại kiến thức nền tảng và khảo sát nghiên cứu công bố từ 2014 đến 2018 về trí tuệ nhân tạo có thể giải thích (XAI) và chẩn đoán mạch tương tự. Các ví dụ tính toán, mô phỏng trên trình duyệt và thực nghiệm Python với dữ liệu tổng hợp được xây dựng cho ấn bản 2026. Phần lịch sử nêu rõ ứng dụng trong từng công trình gốc và câu hỏi có thể đặt ra khi chuyển sang bài toán mạch.
+\BookPart{Mạng điện trở và phép đo}{Một số đọc cho ta biết gì về mạch trước khi gắn thiết bị đo? Các định luật Kirchhoff cung cấp phương trình cân bằng. Phương pháp điện thế nút cho phép đưa cả dụng cụ đo vào mô hình. Phép đo ở hai cực dùng để tìm nguồn Thévenin cũng là xuất phát điểm để sàng lọc các lỗi khả dĩ.\par\bigskip\noindent\textbf{Nhiệm vụ học tập.} Giải mạch khi chưa gắn dụng cụ, gắn thiết bị đo rồi giải thích đại lượng nào đã thay đổi.}
 
-\topic{Chuẩn bị.}Kiến thức cần có gồm đại số, đạo hàm, phương trình vi phân bậc nhất và số phức. Có thể dùng máy tính cầm tay để kiểm tra kết quả. Mô phỏng trình duyệt chạy trực tiếp. Thực nghiệm có nhiễu dùng Python từ phiên bản 3.10.
+\input{vi/ch01}
 
-\vspace{5pt}\par\textbf{Kết quả học tập}
+\input{vi/ch02}
 
-\par\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{1.}Lập phương trình nút và vòng có dấu, sau đó kiểm tra bằng cân bằng công suất.
+\input{vi/ch03}
 
-\par\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{2.}Dự báo ảnh hưởng của tải hữu hạn lên điện áp đo hoặc tần số cắt.
+\BookPart{Động học trong miền thời gian và tần số}{Đáp ứng quá độ mang thông tin về năng lượng tích trữ; phép thử hình sin mang thông tin về độ lệch pha. Muốn diễn giải được số đo, cần biết nguồn, tải, kênh lấy mẫu và quy ước thời gian. Bốn chương nối phương trình vi phân với kết quả có thể kiểm tra trên máy hiện sóng.\par\bigskip\noindent\textbf{Nhiệm vụ học tập.} Ước lượng một tham số theo hai cách: từ mô hình và từ một đặc trưng của đáp ứng.}
 
-\par\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{3.}Xác định đại lượng nào suy được từ đáp ứng quá độ và thiết kế phép đo bổ sung.
+\input{vi/ch04}
 
-\par\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{4.}Báo cáo tỷ lệ mạch nhận được kết luận và truy nguyên một kết luận sai từ dữ liệu.
+\input{vi/ch05}
 
-\vspace{5pt}\par\textbf{Cách sử dụng học liệu}
+\input{vi/ch06}
 
-Giải từng bài tập trước khi xem đáp án ở cuối sách. Hai bản dùng cùng số bài để tiện đối chiếu. Trang học phần có slide, mô phỏng trình duyệt, mã Python, dữ liệu CSV và bộ nguồn có thể biên tập.
+\input{vi/ch07}
 
-\par\href{https://kimphuctran.github.io/automatic-control-theory/circuit-theory/vi/}{\color{teal}\underline{Mở trang học phần}}
+\BookPart{Khả năng giải thích và thí nghiệm chẩn đoán}{Một mô hình có thể giải thích vì sao dự đoán thay đổi trong khi nhiều nguyên nhân vật lý vẫn phù hợp với số đo. Các công trình giai đoạn 2014–2018 giới thiệu độ nhạy, phân bổ đóng góp và cách kiểm tra lời giải thích. Thí nghiệm RC tiếp đó cho ta cách nhận biết các nguyên nhân khó phân biệt và xây dựng quy tắc có lựa chọn đo lại.\par\bigskip\noindent\textbf{Nhiệm vụ học tập.} Trước khi kết luận linh kiện nào hỏng, hãy thử dựng hai mạch khác nhau cho cùng số đo.}
 
-\chaptermarkid{contents}{Mục lục}
+\input{vi/ch08}
 
-\head{Mục lục}
+\input{vi/ch09}
 
-\vspace{7pt}\par{\color{teal}\bfseries Mạch điện trở}
+\input{vi/ch10}
 
-\entry{le1}{01\quad Chiều tham chiếu và định luật Kirchhoff}
+\input{vi/ch11}
 
-\entry{le2}{02\quad Phương pháp điện thế nút và dòng mắt lưới}
+\input{vi/ch12}
 
-\entry{le3}{03\quad Chồng chất và mạch tương đương hai cực}
+\BookPart{Từ thiết bị đo đến quyết định có kiểm chứng}{Nghiên cứu thiết bị và sai số đo của tác giả là điểm xuất phát lịch sử cho ba chương cuối. Một mạch cầu có vị trí lỗi chưa rõ cho phép phân biệt quyết định kiểm tra với quyết định can thiệp. Khi chính quy tắc chẩn đoán có thể thay đổi, câu hỏi tiếp theo là kỹ sư cần bằng chứng nào để chấp thuận bản cập nhật.\par\bigskip\noindent\textbf{Nhiệm vụ học tập.} Phân biệt kết luận cho một mạch đã đo với tuyên bố về các quyết định trong tương lai trên cả quần thể.}
 
-\vspace{7pt}\par{\color{teal}\bfseries Đáp ứng thời gian và tần số}
+\input{vi/ch13}
 
-\entry{le4}{04\quad Quá độ bậc nhất của mạch RC và RL}
+\input{vi/ch14}
 
-\entry{le5}{05\quad Mạch RLC và các chế độ tắt dần}
+\input{vi/ch15}
 
-\entry{le6}{06\quad Pha-đơ và công suất xoay chiều}
+\appendix
 
-\entry{le7}{07\quad Hàm truyền, đồ thị Bode và ảnh hưởng của tải đo}
+\input{vi/lab}
 
-\vspace{7pt}\par{\color{teal}\bfseries Giải thích dự đoán, 2014–2018}
+\backmatter
 
-\entry{le8}{08\quad Độ nhạy và luật chẩn đoán}
+\input{vi/answers}
 
-\entry{le9}{09\quad Giải thích từng dự đoán}
+\input{vi/glossary}
 
-\vspace{7pt}\par{\color{teal}\bfseries Thực hành chẩn đoán, 2026}
+\bibliographystyle{spbasic}
 
-\entry{le10}{10\quad Hai linh kiện, một dạng sóng}
+\bibliography{references}
 
-\entry{le11}{11\quad Thực hành chẩn đoán RC}
-
-\entry{le12}{12\quad Đọc kết quả và quyết định đo lại}
-
-\vspace{6pt}\entry{history}{Từ giảng dạy mạch điện đến nghiên cứu}
-
-\entry{bridge}{Mạch cầu năm điện trở}
-
-\entry{sheet}{Sau thực nghiệm}
-
-\entry{solutions}{Đáp án bài tập}
-
-\entry{refs}{Tài liệu tham khảo và đọc thêm}
-
-\chaptermarkid{le1}{01 Chiều tham chiếu và định luật Kirchhoff}
-
-\kicker{Bài 01\enspace /\enspace Mạch điện trở}
-
-\head{Chiều tham chiếu và định luật Kirchhoff}
-
-Sau bài học, bạn có thể chọn chiều dòng điện, viết phương trình của một mạch kín và kiểm tra kết quả bằng cân bằng công suất.
-
-\begin{center}\includegraphics[width=.90\linewidth,height=31mm,keepaspectratio]{figures/01-series.pdf}\par\vspace{1pt}{\fontsize{8.5}{10.5}\selectfont Theo chiều dòng điện, sụt áp lần lượt là 4 V và 8 V.\par}\end{center}
-
-\topic{Đánh dấu trước khi tính.}Điện áp $u_{\mathrm{AB}}$ là điện thế tại A trừ điện thế tại B. Mũi tên dòng điện chỉ chiều tham chiếu. Nếu lời giải cho i âm, dòng thực chạy ngược mũi tên. Với quy ước thụ động, dòng đi vào đầu mang dấu cộng. Khi đó p = ui dương nghĩa là phần tử hấp thụ công suất.
-
-\topic{Viết hai định luật.}Tại một nút, tổng đại số các dòng bằng không (KCL). Theo một vòng kín, tổng đại số các biến thiên điện áp bằng không (KVL). Khi đi qua điện trở theo chiều dòng điện, điện thế giảm Ri. Một dây dẫn lý tưởng nối các điểm cùng điện thế.
-
-\topic{Kiểm tra độc lập.}Ghi đơn vị cho từng đại lượng. Kiểm tra tổng công suất của tất cả phần tử, kể cả nguồn. Với điện trở dương, Ri² phải không âm dù chọn chiều dòng nào.
-
-\eqn{u_{AB}=v_A-v_B,\quad \sum_k i_k=0,\quad\sum_k\Delta v_k=0,\quad p_R=Ri^2}
-
-\topic{Ví dụ có lời giải.}Nguồn 12 V cấp hai điện trở 2 kΩ và 4 kΩ nối tiếp. KVL cho 12 − (2 + 4)i = 0 khi i tính bằng mA. Suy ra i = 2 mA, hai sụt áp là 4 V và 8 V. Hai điện trở nhận 8 mW và 16 mW. Nguồn cấp 24 mW nên tổng công suất bằng 0.
-
-\topic{Bài tập.}Hai điện trở 3 kΩ và 6 kΩ mắc song song vào nguồn 9 V. Tìm dòng nguồn và kiểm tra công suất.
-
-\chaptermarkid{le2}{02 Phương pháp điện thế nút và dòng mắt lưới}
-
-\kicker{Bài 02\enspace /\enspace Mạch điện trở}
-
-\head{Phương pháp điện thế nút và dòng mắt lưới}
-
-Cùng một điện áp nút có thể tìm bằng KCL hoặc từ hiệu hai dòng mắt lưới. Hãy giải theo cả hai cách để đối chiếu dấu.
-
-\begin{center}\includegraphics[width=.90\linewidth,height=31mm,keepaspectratio]{figures/02-node.pdf}\par\vspace{1pt}{\fontsize{8.5}{10.5}\selectfont Hai nguồn dùng chung nút chuẩn. Nhánh 6 kΩ nằm giữa hai mắt lưới.\par}\end{center}
-
-\topic{Chọn một nút chuẩn.}Đặt dây dưới cùng ở 0 V. Nút cần tìm có điện thế V, nối tới +12 V qua 2 kΩ, tới +6 V qua 3 kΩ và tới đất qua 6 kΩ. Chọn cả ba dòng đi ra khỏi nút. Với điện trở tính bằng kΩ, mỗi thương điện áp chia điện trở cho dòng tính bằng mA.
-
-\topic{Lập phương trình nút.}Viết từng nhánh dưới dạng (V − điện thế đầu kia)/R. Nguồn áp lý tưởng nối đất đã xác định điện thế ở đầu còn lại. Nếu nguồn áp nằm giữa hai nút chưa biết, viết KCL cho siêu nút và thêm phương trình điện áp nguồn.
-
-\topic{Đổi sang dòng mắt lưới.}Đặt nguồn 12 V bên trái, nguồn 6 V bên phải và 6 kΩ ở giữa. Chọn I₁, I₂ cùng chiều kim đồng hồ. Dòng đi xuống nhánh chung bằng I₁ − I₂. Các phương trình KVL là 8I₁ − 6I₂ = 12 và −6I₁ + 9I₂ = −6.
-
-\eqn{\frac{V-12}{2}+\frac{V-6}{3}+\frac V6=0}
-
-\topic{Ví dụ có lời giải.}Nhân phương trình nút với 6, ta có 3(V − 12) + 2(V − 6) + V = 0, nên V = 8 V. Nhánh 12 V cấp 2 mA. Hai nhánh còn lại nhận 2/3 và 4/3 mA. Nghiệm mắt lưới I₁ = 2 mA, I₂ = 2/3 mA cũng cho V = 6(2 − 2/3) = 8 V.
-
-\topic{Bài tập.}Tháo hẳn nhánh 3 kΩ nối tới nguồn 6 V. Điện áp nút và dòng lấy từ nguồn 12 V bằng bao nhiêu?
-
-\chaptermarkid{le3}{03 Chồng chất và mạch tương đương hai cực}
-
-\kicker{Bài 03\enspace /\enspace Mạch điện trở}
-
-\head{Chồng chất và mạch tương đương hai cực}
-
-Một vôn kế có thể cho thấy điện áp gần đúng khi mạch hở, trong khi tải thực kéo điện áp xuống. Mạch Thévenin định lượng được độ sụt này.
-
-\begin{center}\includegraphics[width=.90\linewidth,height=31mm,keepaspectratio]{figures/03-thevenin.pdf}\par\vspace{1pt}{\fontsize{8.5}{10.5}\selectfont Tháo tải giữa a và b để tính điện áp hở mạch.\par}\end{center}
-
-\topic{Chồng chất các nguồn.}Trong mạng tuyến tính, tính riêng đóng góp của từng nguồn độc lập vào cùng một điện áp hoặc dòng, rồi cộng có dấu. Đặt nguồn áp độc lập còn lại bằng 0 bằng cách nối tắt, nguồn dòng bằng 0 bằng cách hở mạch. Giữ các nguồn phụ thuộc hoạt động. Chỉ tính công suất sau khi cộng dòng hoặc áp.
-
-\topic{Nhìn từ hai cực tải.}Tháo tải để tìm điện áp hở mạch $V_{\mathrm{th}}$. Đặt các nguồn độc lập bằng 0 rồi tìm điện trở nhìn vào $R_{\mathrm{th}}$. Nếu có nguồn phụ thuộc, áp một nguồn thử và lấy tỉ số áp trên dòng đi vào mạng. Mạch Norton tương ứng có nguồn dòng $I_{N}$ = $V_{\mathrm{th}}$/$R_{\mathrm{th}}$ song song $R_{\mathrm{th}}$.
-
-\topic{Kiểm tra bằng hai giới hạn.}Khi điện trở tải rất lớn, điện áp tải tiến tới $V_{\mathrm{th}}$. Khi tải tiến tới ngắn mạch, dòng tải tiến tới $I_{N}$. Đây là hai phép kiểm tra nhanh cho dấu và đơn vị.
-
-\eqn{V_L=\frac{V_{\mathrm{th}}R_L}{R_{\mathrm{th}}+R_L},\qquad I_L=\frac{V_{\mathrm{th}}}{R_{\mathrm{th}}+R_L}}
-
-\topic{Ví dụ có lời giải.}Nguồn 12 V cấp bộ chia gồm 2 kΩ phía trên và 4 kΩ phía dưới. Tải mắc giữa nút giữa và đất. $V_{\mathrm{th}}$ = 8 V, $R_{\mathrm{th}}$ = 2 \ensuremath{\parallel} 4 = 4/3 kΩ, $I_{N}$ = 6 mA. Với tải 4 kΩ, $I_{L}$ = 1,5 mA và $V_{L}$ = 6 V. Có thể kiểm tra bằng cách thay hai điện trở 4 kΩ song song bằng 2 kΩ.
-
-\topic{Bài tập.}Ở mạch bài 2, tách hai nguồn độc lập. Mỗi nguồn đóng góp bao nhiêu vào điện áp nút?
-
-\chaptermarkid{le4}{04 Quá độ bậc nhất của mạch RC và RL}
-
-\kicker{Bài 04\enspace /\enspace Đáp ứng thời gian và tần số}
-
-\head{Quá độ bậc nhất của mạch RC và RL}
-
-Thay vì giải lại phương trình vi phân mỗi lần đóng khóa, hãy tìm trạng thái đầu, trạng thái cuối và hằng số thời gian của mạch sau chuyển mạch.
-
-\begin{center}\includegraphics[width=.90\linewidth,height=31mm,keepaspectratio]{figures/04-step-vi.pdf}\par\vspace{1pt}{\fontsize{8.5}{10.5}\selectfont Sau một hằng số thời gian, điện áp tụ đạt 63,2\% mức tăng cuối cùng.\par}\end{center}
-
-\topic{Xác định đại lượng liên tục.}Từ $i_{C}$ = C duC/dt và $u_{L}$ = L diL/dt, điện áp tụ và dòng cuộn cảm liên tục qua thời điểm chuyển mạch nếu dòng tụ và áp cuộn cảm hữu hạn. Hãy phân tích cấu hình trước khi đóng khóa để xác định giá trị ban đầu.
-
-\topic{Tìm trạng thái cuối và hằng số thời gian.}Ở xác lập một chiều, tụ lý tưởng hở mạch và cuộn cảm lý tưởng ngắn mạch. Trong cấu hình sau chuyển mạch, đặt các nguồn độc lập bằng 0 để tìm điện trở tương đương $R_{\mathrm{eq}}$ nhìn từ phần tử tích năng. Với một tụ, τ = $R_{\mathrm{eq}}$ C. Với một cuộn cảm, τ = L/$R_{\mathrm{eq}}$.
-
-\topic{Đọc một đường cong thực nghiệm.}Sau một τ, đại lượng đã đi được khoảng 63,2\% khoảng cách từ đầu đến cuối. Sau năm τ, sai lệch còn khoảng 0,67\% độ biến thiên tổng. Hai mốc này giúp kiểm tra trục thời gian và ước lượng τ từ dữ liệu.
-
-\eqn{x(t)=x_\infty+(x_0-x_\infty)e^{-t/\tau},\qquad t\ge0}
-
-\topic{Ví dụ có lời giải.}Áp bước 5 V qua 10 kΩ tới tụ 100 µF ban đầu chưa tích điện. τ = 1 s nên $u_{C}$(1 s) = 5(1 − e\textsuperscript{−1}) ≈ 3,16 V. Dòng ban đầu là 0,5 mA, còn tại 1 s là (5 − 3,16)/10 ≈ 0,184 mA.
-
-\topic{Bài tập.}Nguồn bước 10 V cấp mạch nối tiếp 200 Ω và 100 mH, dòng ban đầu bằng 0. Tìm $i_{L}$ tại một τ.
-
-\chaptermarkid{le5}{05 Mạch RLC và các chế độ tắt dần}
-
-\kicker{Bài 05\enspace /\enspace Đáp ứng thời gian và tần số}
-
-\head{Mạch RLC và các chế độ tắt dần}
-
-Nếu tín hiệu vượt giá trị cuối rồi dao động, mô hình một hằng số thời gian sẽ bỏ sót động học. Mạch RLC nối tiếp cho phép dự báo thời điểm và biên độ đỉnh đầu.
-
-\begin{center}\includegraphics[width=.90\linewidth,height=31mm,keepaspectratio]{figures/05-damping-vi.pdf}\par\vspace{1pt}{\fontsize{8.5}{10.5}\selectfont Giữ nguyên L và C, thay điện trở nối tiếp để quan sát ba dạng đáp ứng bước.\par}\end{center}
-
-\topic{Chọn biến ra và điều kiện đầu.}Lấy điện áp tụ v làm đầu ra của mạch R, L, C nối tiếp. Thay i = C dv/dt vào KVL để được LC v″ + RC v′ + v = u. Hai trạng thái đầu là điện áp tụ và dòng cuộn cảm. Khi cả hai bằng 0 thì v(0) = v′(0) = 0.
-
-\topic{Phân loại hai nghiệm.}Đặt α = R/(2L) và ω₀ = 1/√(LC). Nếu α < ω₀, hai nghiệm phức liên hợp gây dao động tắt dần với tần số góc $\omega_{d}$. Khi α = ω₀, hệ tắt dần tới hạn. Nếu α > ω₀, đáp ứng tự do gồm hai hàm mũ thực suy giảm.
-
-\topic{Đọc đỉnh đầu sau bước vào.}Khi mạch ban đầu không tích năng và α < ω₀, đỉnh đầu của điện áp tụ xuất hiện tại $t_{p}$ = π/$\omega_{d}$. Độ vượt tương đối bằng exp(−α$t_{p}$). Phải đo độ vượt so với giá trị cuối và chuẩn hóa theo biên độ bước.
-
-\eqn{\omega_d=\sqrt{\omega_0^2-\alpha^2},\qquad R_{\mathrm{crit}}=2\sqrt{L/C}}
-
-\topic{Ví dụ có lời giải.}Cho R = 20 Ω, L = 0,1 H, C = 100 µF. Ta có α = 100 s\textsuperscript{−1}, ω₀ ≈ 316,2 rad/s và $\omega_{d}$ = 300 rad/s. Sau bước 5 V, đỉnh đầu ở 10,47 ms, độ vượt khoảng 35,1\%. Điện áp đỉnh xấp xỉ 6,75 V.
-
-\topic{Bài tập.}Giữ nguyên L và C. Tìm điện trở tới hạn. Nếu đặt R = 100 Ω thì đáp ứng thuộc chế độ nào?
-
-\chaptermarkid{le6}{06 Pha-đơ và công suất xoay chiều}
-
-\kicker{Bài 06\enspace /\enspace Đáp ứng thời gian và tần số}
-
-\head{Pha-đơ và công suất xoay chiều}
-
-Một tải có thể lấy dòng lớn dù chỉ biến một phần công suất biểu kiến thành nhiệt. Pha-đơ giúp tách công suất tác dụng và phản kháng ở xác lập hình sin.
-
-\begin{center}\includegraphics[width=.90\linewidth,height=31mm,keepaspectratio]{figures/06-power.pdf}\par\vspace{1pt}{\fontsize{8.5}{10.5}\selectfont Công suất tác dụng và phản kháng là hai cạnh góc vuông của tam giác công suất.\par}\end{center}
-
-\topic{Cố định quy ước biên độ.}Viết u(t) = √2 U cos(ωt + θ) với U là giá trị hiệu dụng (RMS). Pha-đơ tương ứng là U\ensuremath{\angle}θ. Biên độ đỉnh bằng √2 lần giá trị hiệu dụng. Dùng cùng tần số và cùng quy ước cho mọi điện áp, dòng điện trong phép tính.
-
-\topic{Thay phần tử bằng tổng trở.}Với quy ước cosin và j² = −1, $Z_{R}$ = R, $Z_{L}$ = jωL, $Z_{C}$ = 1/(jωC). Cộng tổng trở khi nối tiếp, cộng dẫn nạp 1/Z khi song song. Lấy điện áp pha-đơ chia tổng trở để được dòng, kể cả góc pha.
-
-\topic{Đọc tam giác công suất.}Theo quy ước thụ động, S = U I* = P + jQ với các pha-đơ hiệu dụng. Dấu sao là liên hợp phức. P đo bằng W, Q bằng var, |S| bằng VA. Hệ số công suất bằng P/|S|. Tải cảm có Q dương và dòng trễ điện áp.
-
-\eqn{\underline S=\underline U\,\underline I^{*},\qquad P=UI\cos\varphi,\quad Q=UI\sin\varphi}
-
-\topic{Ví dụ có lời giải.}Đặt 100\ensuremath{\angle}0° V hiệu dụng vào tải Z = 8 + j6 Ω. Vì |Z| = 10 Ω và góc pha 36,87°, dòng bằng 10\ensuremath{\angle}−36,87° A. Tải nhận 800 W và 600 var. Công suất biểu kiến 1 000 VA, hệ số công suất 0,8 trễ. Kiểm tra P = I²R = 10² × 8 = 800 W.
-
-\topic{Bài tập.}Mắc tụ lý tưởng song song với tải trên tại 50 Hz. Cần điện dung bao nhiêu để công suất phản kháng tổng bằng 0?
-
-\chaptermarkid{le7}{07 Hàm truyền, đồ thị Bode và ảnh hưởng của tải đo}
-
-\kicker{Bài 07\enspace /\enspace Đáp ứng thời gian và tần số}
-
-\head{Hàm truyền, đồ thị Bode và ảnh hưởng của tải đo}
-
-Một bộ lọc có thể đúng sơ đồ nhưng sai tần số cắt sau khi nối thiết bị đo. Hãy đưa trở kháng đầu vào của thiết bị vào mô hình để giải thích sai khác.
-
-\begin{center}\includegraphics[width=.90\linewidth,height=31mm,keepaspectratio]{figures/07-filter-vi.pdf}\par\vspace{1pt}{\fontsize{8.5}{10.5}\selectfont Đường độ lợi cắt mức −3,01 dB ở tần số cắt khi không tải.\par}\end{center}
-
-\topic{Từ bộ chia đến hàm truyền.}Nối R từ nguồn áp lý tưởng đến đầu ra, nối C từ đầu ra xuống đất. Với điều kiện đầu bằng 0 và đầu ra hở tải, bộ chia trở kháng cho H(s) = $V_{\mathrm{out}}$/$V_{\mathrm{in}}$ = 1/(1 + sRC). Tần số cực là 1/(RC) rad/s, còn tần số cắt $f_{c}$ = 1/(2πRC) Hz.
-
-\topic{Đọc biên độ và pha.}Thay s bằng j2πf. Tại $f_{c}$, độ lớn bằng 1/√2 lần độ lợi một chiều và pha bằng −45°. Ở tần số đủ cao, mỗi khi tăng tần số mười lần, biên độ giảm xấp xỉ 20 dB. Pha tiến dần đến −90°.
-
-\topic{Đo cả hai kênh.}Đo $V_{\mathrm{in}}$ ngay tại đầu vào mạch và $V_{\mathrm{out}}$ trên tụ cùng lúc. Dùng cùng thang biên độ cho hai số đọc (đỉnh hoặc RMS). Nếu đầu ra trễ Δt, pha bằng −360° f Δt. Ghi điện trở nguồn và đầu vào thiết bị khi so sánh phép đo với mô hình.
-
-\eqn{G_{\rm dB}=20\log_{10}|V_{\rm out}/V_{\rm in}|,\qquad \varphi=-\arctan(f/f_c)}
-
-\topic{Ví dụ có lời giải.}Với R = 1 kΩ và C = 100 nF, $f_{c}$ ≈ 1,592 kHz. Nếu $V_{\mathrm{in}}$ = 1 V hiệu dụng tại $f_{c}$, $V_{\mathrm{out}}$ ≈ 0,707 V và trễ khoảng 78,5 µs, tức một phần tám chu kỳ. Tại 10$f_{c}$, |H| = 1/√101 ≈ 0,0995, tương ứng −20,04 dB.
-
-\topic{Bài tập.}Mắc điện trở đo 1 kΩ song song với tụ. Tìm độ lợi một chiều và tần số cắt tính so với độ lợi mới.
-
-\chaptermarkid{le8}{08 Độ nhạy và luật chẩn đoán}
-
-\kicker{Bài 08\enspace /\enspace Giải thích dự đoán, 2014–2018}
-
-\head{Độ nhạy và luật chẩn đoán}
-
-2014–2015. Khi một tín hiệu thay đổi, hãy phân biệt độ nhạy của bộ phân loại với độ nhạy của một đại lượng vật lý.
-
-\topic{2014 · Tín hiệu nào ảnh hưởng đến điểm dự đoán?.}Simonyan, Vedaldi và Zisserman dùng đạo hàm của điểm phân lớp theo từng điểm ảnh để lập bản đồ độ nhạy. Bài được trình bày tại hội thảo ICLR 2014 sau bản thảo năm 2013. Với dạng sóng, có thể đặt câu hỏi tương tự cho từng thời điểm lấy mẫu.
-
-\topic{2015 · Phân bổ điểm dự đoán.}Bach và cộng sự truyền ngược mức đóng góp qua các lớp của bộ phân loại ảnh bằng LRP. Một mẫu có đóng góp lớn cho điểm số vẫn có thể phản ánh sai lệch của cảm biến. Cần kiểm tra kênh đo trước khi quy lỗi cho linh kiện.
-
-\topic{2015 · Một công trình về mạch tương tự.}Grzechca kết hợp sơ đồ mạch, hàm độ nhạy và luật mờ để định vị lỗi tham số, xác định chiều tăng hoặc giảm. Với bộ lọc RC, sinh viên có thể tự tính độ nhạy của tần số cắt.
-
-\eqn{f_c=\frac{1}{2\pi RC},\qquad \frac{\partial\ln f_c}{\partial\ln R}=-1}
-
-\topic{Ví dụ có lời giải.}Giữ C cố định và tăng R thêm 10\%. Tần số cắt mới bằng 1/1,10 = 0,9091 lần tần số cũ, tức giảm 9,09\%. Xấp xỉ tuyến tính dự đoán giảm 10\%.
-
-\topic{Bài tập.}Chỉ biết tần số cắt giảm 9,09\%, có thể kết luận R tăng không?
-
-\par\smallskip{\small\color{teal}\hyperref[refs]{Nguồn gốc [1–3]}}
-
-\chaptermarkid{le9}{09 Giải thích từng dự đoán}
-
-\kicker{Bài 09\enspace /\enspace Giải thích dự đoán, 2014–2018}
-
-\head{Giải thích từng dự đoán}
-
-2016–2018. Ba công trình đặt ra ba câu hỏi khác nhau cho người phân tích một điểm dự đoán lỗi.
-
-\topic{2016 · LIME xấp xỉ một lân cận.}Ribeiro, Singh và Guestrin khớp mô hình đơn giản quanh một dự đoán, với trọng số lớn hơn cho điểm gần. Bài gốc minh họa bằng văn bản và ảnh. Khi áp dụng cho mạch RC, hãy thay đổi R và C rồi sinh lại dạng sóng để các mẫu tuân theo vật lý.
-
-\topic{2017 · SHAP phân bổ chênh lệch.}Lundberg và Lee phân bổ chênh lệch giữa dự đoán và giá trị nền cho các đặc trưng. Nêu rõ đại lượng đầu ra và tập tham chiếu. Đặc trưng tương quan như thời gian tăng và hằng số thời gian có thể mang thông tin trùng nhau.
-
-\topic{2018 · Kiểm tra bản đồ giải thích.}Adebayo và cộng sự so sánh bản đồ trước và sau khi ngẫu nhiên hóa trọng số hoặc huấn luyện lại với nhãn xáo trộn. Một số phương pháp vẫn cho bản đồ giống nhau. Trong bài tập dạng sóng, hãy lặp phép so sánh trên cùng một đầu vào.
-
-\eqn{f(x)=\phi_0+\phi_1+\phi_2}
-
-\topic{Ví dụ có lời giải.}Ví dụ sư phạm với thang điểm tuyến tính. Điểm tham chiếu 0,30 và hai đóng góp +0,18, −0,04 cho điểm 0,44. Cộng lại là phép kiểm tra tính nhất quán đầu tiên.
-
-\topic{Bài tập.}Giá trị +0,18 có chứng minh thay tụ sẽ làm điểm giảm đúng 0,18 không?
-
-\par\smallskip{\small\color{teal}\hyperref[refs]{Nguồn gốc [4, 5, 7]}}
-
-\chaptermarkid{le10}{10 Hai linh kiện, một dạng sóng}
-
-\kicker{Bài 10\enspace /\enspace Thực hành chẩn đoán, 2026}
-
-\head{Hai linh kiện, một dạng sóng}
-
-Ứng dụng biên soạn cho bản 2026. Nếu hai lỗi tạo ra cùng một dạng sóng lý tưởng, giải thích bằng riêng dạng sóng đó chỉ có thể nêu được một nhóm nguyên nhân.
-
-\begin{center}\includegraphics[width=.90\linewidth,height=31mm,keepaspectratio]{figures/09-equivalent-vi.pdf}\par\vspace{1pt}{\fontsize{8.5}{10.5}\selectfont Hai đường điện áp trùng nhau. Dòng ban đầu lần lượt bằng 3,00 mA và 2,40 mA.\par}\end{center}
-
-\topic{Những gì phép đo điện áp cho biết.}Đóng nguồn bước 3 V vào mạch RC nối tiếp có tụ đã xả. Điện áp trên tụ chỉ phụ thuộc tích RC. Với mọi hệ số a > 0, cặp (aR, C/a) cho cùng đáp ứng tại mọi thời điểm.
-
-\topic{Chọn phép đo có thông tin mới.}Tại thời điểm ngay sau bước nhảy, dòng ban đầu bằng 3/R khi nguồn lý tưởng và điện áp ban đầu trên tụ bằng 0. Từ dòng này suy ra R. Kết hợp với hằng số thời gian để suy ra C.
-
-\topic{Thiết kế phép thử.}Tadeusiewicz và Hałgas (2017) nghiên cứu cách bố trí phép thử DC và AC để chẩn đoán nhiều lỗi tham số. Với mạch RC ở đây, đo thêm tần số cắt vẫn chỉ cho thông tin về tích RC.
-
-\eqn{\tau=RC,\qquad I(0^+)=V_s/R,\qquad C=\tau I(0^+)/V_s}
-
-\topic{Ví dụ có lời giải.}Cặp 1,25 kΩ và 100 µF có cùng τ = 125 ms như cặp 1 kΩ và 125 µF. Nguồn 3 V tạo dòng ban đầu tương ứng 2,40 mA và 3,00 mA.
-
-\topic{Bài tập.}Nếu τ = 100 ms và I(0+) = 2,40 mA, hãy tìm hai linh kiện.
-
-\par\smallskip{\small\color{teal}\hyperref[refs]{Nguồn gốc [6]}}
-
-\chaptermarkid{le11}{11 Thực hành chẩn đoán RC}
-
-\kicker{Bài 11\enspace /\enspace Thực hành chẩn đoán, 2026}
-
-\head{Thực hành chẩn đoán RC}
-
-Bản 2026. Chạy python3 rc\_diagnosis.py với Python 3.10 trở lên. Chương trình tự tạo dữ liệu và dùng thư viện chuẩn.
-
-\begin{center}\includegraphics[width=.90\linewidth,height=31mm,keepaspectratio]{figures/08-lab-vi.pdf}\par\vspace{1pt}{\fontsize{8.5}{10.5}\selectfont Đo điện áp tụ theo thời gian và đo độc lập dòng ban đầu.\par}\end{center}
-
-\topic{Sinh phép đo.}Mạch danh định có R = 1 kΩ, C = 100 µF và nguồn bước 3 V. Tạo 121 mẫu điện áp cách nhau 5 ms, cùng một mẫu dòng ban đầu độc lập. Mỗi linh kiện dao động đều ±1\% quanh giá trị của kịch bản. Nhiễu Gauss có độ lệch chuẩn 6 mV và 15 µA.
-
-\topic{Ước lượng và kiểm tra phần dư.}Nội suy tuyến tính thời điểm điện áp vượt 3(1 − e\textsuperscript{−1}) V lần đầu để ước lượng τ. Dựng lại toàn bộ đường điện áp lý tưởng. Yêu cầu xem xét nếu thiếu giao điểm hoặc sai số căn trung bình bình phương vượt 20 mV.
-
-\topic{Áp dụng luật đọc được.}Ước lượng R từ dòng ban đầu và C từ τ/R. Sai lệch so với danh định đến 8\% được coi là bình thường. Từ 12\% trở lên, ghi linh kiện và chiều lệch. Khoảng giữa hai ngưỡng được chuyển xem xét.
-
-\eqn{R=V_s/I(0^+),\qquad C=\tau/R}
-
-\topic{Ví dụ có lời giải.}Ở mạch đầu tiên của nhóm tăng R, dòng đo là 2,3764 mA và τ ước lượng là 124,08 ms. Kết quả là 1262,4 Ω, 98,29 µF và sai số điện áp 5,21 mV. Luật báo R tăng.
-
-\topic{Bài tập.}Vì sao phải kiểm tra phần dư trước khi kết luận về tụ?
-
-\chaptermarkid{le12}{12 Đọc kết quả và quyết định đo lại}
-
-\kicker{Bài 12\enspace /\enspace Thực hành chẩn đoán, 2026}
-
-\head{Đọc kết quả và quyết định đo lại}
-
-Bản 2026. Kiểm tra riêng số trường hợp được kết luận, số kết luận phù hợp và những trường hợp hệ thống yêu cầu người vận hành đo lại.
-
-\topic{Sáu nhóm thử.}Hạt giống 2026 sinh 20 mạch mỗi nhóm. Bốn nhóm có nhãn linh kiện là danh định, R tăng 25\%, C tăng 25\%, và R tăng 25\% kèm C giảm 20\%. Hai nhóm cần xem xét là kênh đo áp có hệ số 0,85 và R tăng ở vùng biên 10\%.
-
-\topic{Kết quả chạy lại.}Với điện áp và dòng ban đầu, cả 80 mạch trong bốn nhóm đầu nhận đúng nhãn. Cả 20 lỗi hệ số đo và 19/20 mạch vùng biên được chuyển xem xét. Một mạch vùng biên bị báo R tăng. Khi chỉ có điện áp, hệ thống chuyển xem xét cả 120 mạch.
-
-\topic{Báo cáo của sinh viên.}Dùng tùy chọn --csv results.csv để lưu từng phép đo và lý do quyết định. Tìm mạch vùng biên bị báo R tăng, đọc sai lệch ước lượng và đối chiếu ngưỡng. Khi thử trên phần cứng, cần xác định lại ngưỡng theo dung sai và độ chính xác thiết bị.
-
-\eqn{81/120=67{,}5\%,\qquad 80/81\approx98{,}8\%}
-
-\topic{Ví dụ có lời giải.}67,5\% là tỷ lệ trường hợp có kết luận linh kiện. Trong số đó, 98,8\% phù hợp với hành động quy định trước cho kịch bản. Đây là kết quả mô phỏng theo cấu hình đã nêu.
-
-\topic{Bài tập.}Nếu chỉ báo cáo 80/81 thì bỏ sót thông tin gì?
-
-\chaptermarkid{history}{Từ giảng dạy mạch điện đến nghiên cứu}\kicker{Lịch sử giảng dạy và nghiên cứu}\head{Từ giảng dạy mạch điện đến nghiên cứu}
-
-\vspace{5pt}\par\textbf{Giảng dạy kỹ thuật điện, 2009–2013}\par Kim Phuc Tran giảng dạy trong chương trình kỹ thuật điện tại Trường Đại học Phan Châu Trinh. Hồ sơ HDR ghi thời gian công tác từ tháng 12/2009 đến tháng 5/2013. Lý thuyết mạch thuộc giai đoạn giảng dạy này.
-
-\vspace{5pt}\par\textbf{Một đề tài đo lường, 2010–2011}\par Kim Phuc Tran chủ nhiệm đề tài cấp trường thiết kế hệ thống chống trộm cho khuôn viên Đại học Phan Châu Trinh bằng cảm biến hồng ngoại và mạch vi điện tử. Đề tài là bối cảnh thực tế cho câu hỏi mở đầu học phần: cảm biến đang đo đại lượng điện nào?
-
-\vspace{5pt}\par\textbf{Từ phép đo đến lời giải thích, 2014–2018}\par Bài 8–9 khảo sát các phương pháp giải thích dự đoán và việc dùng luật mờ để chẩn đoán mạch tương tự đã công bố trong giai đoạn này. Trong công trình công bố trực tuyến năm 2016 và in năm 2017, Tran, Castagliola và Balakrishnan nghiên cứu ảnh hưởng của sai số đo và phép đo lặp lên biểu đồ kiểm soát trung vị Shewhart. Bài 12 đặt một câu hỏi tương tự cho mạch điện: khi nào cần đo lại? Năm 2017–2018, việc dạy Python và học máy tại Université Bretagne Sud cùng nghiên cứu sau tiến sĩ về Smart Factory 4.0 bổ sung hướng tính toán vào hoạt động giảng dạy kỹ thuật của tác giả.
-
-\vspace{5pt}\par\textbf{Quyết định khi chưa biết chính xác lỗi, tháng 12/2026}\par Kim Duc Tran và Kim Phuc Tran nghiên cứu cách chọn phép đo đủ để ra quyết định dù chưa xác định duy nhất điện trở hỏng. Gói tái lập đề ngày 18/12/2026. Kho công khai cung cấp mã và dữ liệu mô phỏng đi kèm bản thảo. Trang sau phân tích một bản ghi cụ thể.
-
-{\small\href{https://doi.org/10.1002/qre.2087}{\color{teal}Tran, Castagliola, Balakrishnan · DOI 10.1002/qre.2087}}
-
-\vfill{\small Tư liệu lịch sử\par\href{https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf}{\color{teal}Hồ sơ HDR, mục 1.2.1}\quad\href{https://sites.google.com/view/kim-phuc-tran}{\color{teal}Hồ sơ giảng dạy và đề tài của tác giả}}
-
-\chaptermarkid{bridge}{Mạch cầu năm điện trở}\kicker{Tình huống nghiên cứu · Kim Duc Tran và Kim Phuc Tran}\head{Mạch cầu năm điện trở}
-
-Quyết định kiểm tra và quyết định can thiệp trả lời hai câu hỏi khác nhau. Với bản ghi mô phỏng số 29 của mạch cầu, cho phép một đầu dò có số đọc sai. Ở mỗi bộ đầu dò, giữ lại mọi kịch bản lỗi phù hợp với số đọc và giả thiết sai số này. Cả hai bộ dưới đây đều đủ căn cứ để yêu cầu kiểm tra.
-
-\topic{Phương án can thiệp.}Mắc nhánh song song có điện dẫn lý tưởng 100 mS qua R3 tương đương mắc thêm điện trở 10 Ω. Với từng trạng thái còn phù hợp, tính mức thay đổi điện trở vận hành sau khi mắc nhánh, rồi lấy trường hợp xấu nhất. Giới hạn cho phép là 2,5\%.
-
-\begin{center}\begin{tabular}{@{}lrr@{}}\toprule Đầu dò được giữ & Thay đổi xấu nhất & Giới hạn\\\midrule P1, P3, P4 & 4,96\% & 2,5\% \\ P3, P4, P5 & 1,72\% & 2,5\% \\\bottomrule\end{tabular}\end{center}
-
-\topic{Thảo luận.}Bộ đầu dò nào đủ để chấp thuận nhánh mắc thêm? Có thể kết luận gì khi bộ đầu tiên không vượt qua phép kiểm tra?
-
-\topic{Quyết định.}Bộ P3, P4, P5 đủ căn cứ chấp thuận tác động 100 mS: ngay trường hợp xấu nhất cũng thấp hơn giới hạn 0,78 điểm phần trăm. Với P1, P3, P4, trường hợp xấu nhất vượt giới hạn 2,46 điểm phần trăm. Vẫn có căn cứ yêu cầu kiểm tra, nhưng các số đọc này còn cho phép một trạng thái bất lợi. Kết luận áp dụng cho mạch cầu mô phỏng lý tưởng và mô hình sai số đã nêu.
-
-\vfill{\small Kim Duc Tran và Kim Phuc Tran (2026). \emph{Test Selection and Decision Certificates for Resistive Networks With Ambiguous Faults}. Bản thảo nghiên cứu.\par\href{https://github.com/kimphuctran/resistive-network-certificates}{\color{teal}Học liệu tái lập}\quad\href{https://kimphuctran.github.io/resistive-network-certificates/}{\color{teal}Mô phỏng mạch cầu}}
-
-\chaptermarkid{sheet}{Sau thực nghiệm}\kicker{Phiếu thực hành}\head{Sau thực nghiệm}
-
-\topic{1. Dự đoán trước khi mô phỏng.}Với 1 kΩ và 100 µF, đánh dấu điện áp tại 100 ms sau bước 3 V. Tăng R 25\% và giảm C 20\%. Vẽ hai đường điện áp và dự đoán dòng ban đầu trước khi mở kết quả đo.
-
-\topic{2. Kiểm tra giá trị thông tin của phép đo.}Chồng hai đường điện áp trên trình duyệt. Tích RC bằng nhau nên cả hai mạch có hằng số thời gian 100 ms và điện áp khoảng 1,896 V tại thời điểm đó. Dòng ban đầu bằng 3,00 mA và 2,40 mA. Nêu giả thiết về nguồn, điện áp ban đầu của tụ và cảm biến để phân biệt được hai mạch.
-
-\topic{3. Truy nguyên sai số.}Chạy mã Python với --csv results.csv. Ở mạch số 7 thuộc nhóm sát ngưỡng, dòng đo là 2,67554 mA. Điện trở ước lượng đạt 1121,27 Ω (+12,13\%), trong khi giá trị thật mô phỏng là 1106,67 Ω (+10,67\%). Giải thích vì sao ngưỡng 12\% dẫn đến quyết định sai. Thảo luận chi phí của một lần đo lại.
-
-\topic{Sản phẩm nộp.}Một sơ đồ có chú thích, bảng dự đoán hai dòng, một phép tính chứng minh tính không nhận dạng được và phân tích ngắn về quyết định sai. Báo cáo riêng tỷ lệ đưa ra kết luận 81/120 và tỷ lệ phù hợp trong số kết luận đã đưa ra 80/81.
-
-\vfill\href{https://kimphuctran.github.io/automatic-control-theory/circuit-theory/lab/?lang=vi}{\color{teal}\underline{Mở mô phỏng RC}}
-
-\chaptermarkid{solutions}{Đáp án bài tập 1–6}\kicker{Hướng dẫn giải}\head{Đáp án bài tập 1–6}
-
-\vspace{4pt}\par\textbf{\hyperref[le1]{01\quad Chiều tham chiếu và định luật Kirchhoff}}\par Hai nhánh nhận 3 mA và 1,5 mA. Nguồn cấp 4,5 mA. Công suất cấp 40,5 mW bằng 27 + 13,5 mW.
-
-\vspace{4pt}\par\textbf{\hyperref[le2]{02\quad Phương pháp điện thế nút và dòng mắt lưới}}\par Còn bộ chia 2 kΩ và 6 kΩ. Dòng bằng 12/8 = 1,5 mA và điện áp nút bằng 9 V.
-
-\vspace{4pt}\par\textbf{\hyperref[le3]{03\quad Chồng chất và mạch tương đương hai cực}}\par Riêng nguồn 12 V cho 6 V. Riêng nguồn 6 V cho 2 V. Tổng bằng 8 V. Điện trở nối tới mỗi nguồn vẫn nằm trong mạch khi đặt nguồn đó bằng 0.
-
-\vspace{4pt}\par\textbf{\hyperref[le4]{04\quad Quá độ bậc nhất của mạch RC và RL}}\par τ = 0,1/200 = 0,5 ms. Dòng cuối 50 mA. Sau 0,5 ms, $i_{L}$ ≈ 0,632 × 50 = 31,6 mA.
-
-\vspace{4pt}\par\textbf{\hyperref[le5]{05\quad Mạch RLC và các chế độ tắt dần}}\par $R_{\mathrm{crit}}$ = 2√(0,1/0,0001) ≈ 63,25 Ω. Với 100 Ω, α = 500 s\textsuperscript{−1} > ω₀, nên hệ quá tắt dần.
-
-\vspace{4pt}\par\textbf{\hyperref[le6]{06\quad Pha-đơ và công suất xoay chiều}}\par Tụ cần cung cấp −600 var. Vì $Q_{C}$ = −ωCU², C = 600/(2π × 50 × 100²) ≈ 191 µF. Dòng nguồn khi đó là 800/100 = 8 A.
-
-\chaptermarkid{solutionsB}{Đáp án bài tập 7–12}\kicker{Hướng dẫn giải}\head{Đáp án bài tập 7–12}
-
-\vspace{4pt}\par\textbf{\hyperref[le7]{07\quad Hàm truyền, đồ thị Bode và ảnh hưởng của tải đo}}\par Bộ chia cho độ lợi 0,5. Điện trở nhìn từ tụ là 1 kΩ \ensuremath{\parallel} 1 kΩ = 500 Ω. Tần số cắt tăng lên khoảng 3,183 kHz.
-
-\vspace{4pt}\par\textbf{\hyperref[le8]{08\quad Độ nhạy và luật chẩn đoán}}\par Chưa đủ dữ kiện. Tăng riêng C thêm 10\% cũng cho cùng kết quả. Hãy bổ sung phép đo độc lập.
-
-\vspace{4pt}\par\textbf{\hyperref[le9]{09\quad Giải thích từng dự đoán}}\par Không thể suy ra hiệu quả can thiệp từ đóng góp vào điểm. Cần mô hình can thiệp hoặc thử nghiệm thay tụ có kiểm soát.
-
-\vspace{4pt}\par\textbf{\hyperref[le10]{10\quad Hai linh kiện, một dạng sóng}}\par R = 3/0,00240 = 1,25 kΩ. C = 0,100/1250 = 80 µF. Hai độ lệch bù nhau nên đường điện áp giống mạch danh định 1 kΩ, 100 µF.
-
-\vspace{4pt}\par\textbf{\hyperref[le11]{11\quad Thực hành chẩn đoán RC}}\par Một kênh đo áp sai hệ số khuếch đại có thể dịch thời điểm vượt ngưỡng. Phần dư lớn cho biết mô hình đo cần được kiểm tra lại.
-
-\vspace{4pt}\par\textbf{\hyperref[le12]{12\quad Đọc kết quả và quyết định đo lại}}\par Bỏ sót 39 mạch được chuyển xem xét, tức 32,5\% tổng số. Khi lập kế hoạch kiểm tra, cần tính cả thời gian đo lại những mạch này.
-
-\chaptermarkid{refs}{Tài liệu tham khảo và đọc thêm}\kicker{Thư mục}\head{Tài liệu tham khảo và đọc thêm}
-
-\vspace{3pt}\par\hangindent=1.65em\hangafter=1\makebox[1.65em][l]{[1]}K. Simonyan, A. Vedaldi, A. Zisserman (2014). \href{https://www.robots.ox.ac.uk/~vgg/publications/2014/Simonyan14a/}{\color{teal}Deep Inside Convolutional Networks: Visualising Image Classification Models and Saliency Maps}.
-
-\vspace{3pt}\par\hangindent=1.65em\hangafter=1\makebox[1.65em][l]{[2]}S. Bach, A. Binder, G. Montavon, F. Klauschen, K.-R. Müller, W. Samek (2015). \href{https://doi.org/10.1371/journal.pone.0130140}{\color{teal}On Pixel-Wise Explanations for Non-Linear Classifier Decisions by Layer-Wise Relevance Propagation}.
-
-\vspace{3pt}\par\hangindent=1.65em\hangafter=1\makebox[1.65em][l]{[3]}D. E. Grzechca (2015). \href{https://doi.org/10.1515/eletel-2015-0010}{\color{teal}Construction of an Expert System Based on Fuzzy Logic for Diagnosis of Analog Electronic Circuits}.
-
-\vspace{3pt}\par\hangindent=1.65em\hangafter=1\makebox[1.65em][l]{[4]}M. T. Ribeiro, S. Singh, C. Guestrin (2016). \href{https://doi.org/10.1145/2939672.2939778}{\color{teal}“Why Should I Trust You?”: Explaining the Predictions of Any Classifier}.
-
-\vspace{3pt}\par\hangindent=1.65em\hangafter=1\makebox[1.65em][l]{[5]}S. M. Lundberg, S.-I. Lee (2017). \href{https://papers.nips.cc/paper_files/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html}{\color{teal}A Unified Approach to Interpreting Model Predictions}.
-
-\vspace{3pt}\par\hangindent=1.65em\hangafter=1\makebox[1.65em][l]{[6]}M. Tadeusiewicz, S. Hałgas (2017). \href{https://doi.org/10.1007/s10836-017-5650-4}{\color{teal}A Systematic Method for Arranging Diagnostic Tests in Linear Analog DC and AC Circuits}.
-
-\vspace{3pt}\par\hangindent=1.65em\hangafter=1\makebox[1.65em][l]{[7]}J. Adebayo, J. Gilmer, M. Muelly, I. Goodfellow, M. Hardt, B. Kim (2018). \href{https://proceedings.neurips.cc/paper_files/paper/2018/hash/294a8ed24b1ad22ec2e7efea049b8737-Abstract.html}{\color{teal}Sanity Checks for Saliency Maps}.
-
-\vspace{3pt}\par\hangindent=1.65em\hangafter=1\makebox[1.65em][l]{[8]}A. Agarwal, J. Lang · MIT OpenCourseWare (2007). \href{https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/}{\color{teal}Circuits and Electronics (6.002)}.
-
-\vfill\textbf{Học liệu}\par\href{https://kimphuctran.github.io/automatic-control-theory/circuit-theory/vi/}{\underline{Trang học phần song ngữ}}\quad\href{https://github.com/kimphuctran/automatic-control-theory/tree/master/circuit-theory}{\underline{GitHub}}
+\printindex
 
 \end{document}
