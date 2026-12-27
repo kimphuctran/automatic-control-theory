@@ -24,13 +24,17 @@ I prepared my first lecture notes for *Lý thuyết điều khiển tự động
 
 I taught this course from 2009 through 2012. A question from classical control still runs through the book. How can we tell whether an apparently good response will remain stable when we change the gain, the load or the sampling period?
 
+**2014–2018 · Editing and completion**
+
+Between 2014 and 2018 I edited and completed the core teaching materials.
+
 **2018–2024 · From control to scientific computing**
 
 I joined ENSAIT at Université de Lille in 2018. My engineering teaching connects Python and machine learning with production and inventory decisions. At Lille I began teaching *Machine Learning with Python* for the MADIS doctoral school in 2023 and *Using Python for Research* for ENGSYS in 2024.
 
-**December 2026 · Online publication**
+**December 2026 · Final editing, selected updates and public release**
 
-I developed the foundations of this course from 2009 to August 2018. I published the core notes online in December 2026 after a few minor editorial corrections.
+I gave the text a final editorial polish, updated selected examples to reflect current knowledge and released the student editions publicly in December 2026. The contemporary Python experiments, AI applications and HCLM research chapters accompany this edition.
 
 Both student editions contain 30 chapters and 120 exercises. The code and the 30 notebooks are shared.
 

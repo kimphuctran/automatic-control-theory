@@ -24,13 +24,17 @@ In 2009 schreef ik mijn eerste cursusnotities voor *Lý thuyết điều khiển
 
 Ik gaf dit vak van 2009 tot en met 2012. Een vraag uit de klassieke regeltechniek loopt nog steeds door het boek. Hoe weten we of een systeem dat goed lijkt te reageren stabiel blijft wanneer de versterking, de belasting of de bemonsteringsperiode verandert?
 
+**2014–2018 · Redactie en voltooiing**
+
+Tussen 2014 en 2018 heb ik het kernmateriaal voor dit vak geredigeerd en voltooid.
+
 **2018–2024 · Van regeltechniek naar wetenschappelijk rekenen**
 
 In 2018 ging ik aan de slag bij ENSAIT aan de Université de Lille. In de ingenieursopleiding gebruiken studenten Python en machinaal leren om beslissingen over productie en voorraden te nemen. In Lille geef ik sinds 2023 *Machine Learning with Python* aan de doctoraatsschool MADIS en sinds 2024 *Using Python for Research* aan ENGSYS.
 
-**December 2026 · Online publicatie**
+**December 2026 · Eindredactie, gerichte actualisering en openbare uitgave**
 
-Van 2009 tot en met augustus 2018 ontwikkelde ik de grondslagen van dit vak. In december 2026 publiceerde ik de oorspronkelijke collegestof online na enkele kleine redactionele correcties.
+In december 2026 heb ik de eindredactie verzorgd, enkele voorbeelden bijgewerkt op basis van de huidige kennis en de twee studentenedities openbaar gemaakt. De Pythonexperimenten, AI-toepassingen en onderzoekshoofdstukken over HCLM horen bij deze editie.
 
 Beide edities tellen 30 hoofdstukken en 120 opgaven. Ze gebruiken dezelfde code en 30 Jupyter-notebooks.
 

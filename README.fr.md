@@ -24,13 +24,17 @@ En 2009, alors que j’enseignais à l’université Phan Chau Trinh, dans la pr
 
 J’ai assuré ce cours de 2009 à 2012. Une question d’automatique classique traverse encore le manuel. Comment savoir si un système dont la réponse paraît satisfaisante restera stable lorsque le gain, la charge ou la période d’échantillonnage change ?
 
+**2014–2018 · Révision et achèvement du cours**
+
+Entre 2014 et 2018, j’ai révisé et achevé les supports pédagogiques fondamentaux du cours.
+
 **2018–2024 · De l’automatique au calcul scientifique**
 
 En 2018, j’ai rejoint l’ENSAIT à l’Université de Lille. Dans mes cours en cycle ingénieur, les élèves utilisent Python et l’apprentissage automatique pour prendre des décisions de production et de gestion des stocks. À Lille, j’enseigne *Machine Learning with Python* à l’école doctorale MADIS depuis 2023 et *Using Python for Research* à l’école doctorale ENGSYS depuis 2024.
 
-**Décembre 2026 · Publication en ligne**
+**Décembre 2026 · Dernière révision, mises à jour ciblées et diffusion publique**
 
-J’ai développé les fondements de ce cours de 2009 à août 2018. J’ai publié les notes de base en ligne en décembre 2026 après quelques corrections éditoriales mineures.
+En décembre 2026, j’ai apporté les dernières retouches éditoriales, actualisé certains exemples à la lumière des connaissances actuelles et rendu publiques les deux éditions destinées aux étudiants. Les expériences en Python, les applications de l’IA et les chapitres de recherche sur HCLM relèvent de cette édition.
 
 Les deux éditions comportent 30 chapitres et 120 exercices. Elles partagent les mêmes programmes et 30 carnets Jupyter.
 

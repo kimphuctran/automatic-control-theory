@@ -24,13 +24,17 @@ Năm 2009, khi là giảng viên Trường Đại học Phan Châu Trinh tại Q
 
 Tôi giảng dạy học phần này từ năm 2009 đến hết năm 2012. Một câu hỏi của lý thuyết điều khiển cổ điển vẫn xuyên suốt giáo trình. Làm thế nào để biết một hệ đang đáp ứng tốt có còn ổn định khi thay đổi hệ số khuếch đại, tải hoặc chu kỳ lấy mẫu?
 
+**2014–2018 · Biên tập và hoàn thiện**
+
+Trong giai đoạn 2014–2018, tôi biên tập và hoàn thiện học liệu cốt lõi của học phần.
+
 **2018–2024 · Từ điều khiển tự động đến tính toán khoa học**
 
 Năm 2018, tôi bắt đầu công tác tại ENSAIT, Đại học Lille. Trong chương trình kỹ sư, sinh viên sử dụng Python và học máy để ra quyết định về sản xuất và tồn kho. Tại Lille, tôi giảng dạy *Machine Learning with Python* cho nghiên cứu sinh của trường đào tạo tiến sĩ MADIS từ năm 2023 và *Using Python for Research* cho nghiên cứu sinh của ENGSYS từ năm 2024.
 
-**Tháng 12/2026 · Xuất bản trực tuyến**
+**Tháng 12/2026 · Hiệu đính lần cuối, cập nhật chọn lọc và công bố**
 
-Tôi phát triển phần kiến thức nền tảng của học phần này từ năm 2009 đến tháng 8 năm 2018. Tháng 12 năm 2026, tôi xuất bản trực tuyến phần bài giảng cốt lõi sau một số hiệu đính nhỏ.
+Tháng 12 năm 2026, tôi rà soát và trau chuốt bản thảo lần cuối, cập nhật một số ví dụ theo tri thức hiện nay và công bố rộng rãi hai bản dành cho sinh viên. Các thí nghiệm Python, ứng dụng AI và chuyên đề nghiên cứu HCLM phản ánh những phát triển sau thời kỳ giảng dạy ban đầu.
 
 Cả hai bản dành cho sinh viên đều gồm 30 chương và 120 bài tập, dùng chung mã Python và 30 sổ tay Jupyter.
 
