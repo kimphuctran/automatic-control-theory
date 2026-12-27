@@ -101,8 +101,8 @@ h3{font:500 1.8rem/1.15 var(--serif);letter-spacing:-.018em;border-bottom:1px so
 <h1 lang="en">Automatic<br>Control Theory</h1>
 <p id="lead"></p>
 <div id="edition"><p id="editiontext">Student textbooks</p>
-<div class="bookactions" id="bookEN"><a id="openbook" href="textbook/Automatic_Control_Theory_Student.pdf">English · PDF · 177 pages</a><a id="savebook" download href="textbook/Automatic_Control_Theory_Student.pdf">Download</a></div>
-<div class="bookactions" id="bookVI"><a id="openvi" href="textbook/Ly_thuyet_dieu_khien_tu_dong.pdf">Vietnamese · PDF · 185 pages</a><a id="savevi" download href="textbook/Ly_thuyet_dieu_khien_tu_dong.pdf">Download</a></div>
+<div class="bookactions" id="bookEN"><a id="openbook" href="https://cdn.jsdelivr.net/gh/kimphuctran/automatic-control-theory@master/textbook/Automatic_Control_Theory_Student.pdf">English · PDF · 177 pages</a><a id="savebook" download href="https://github.com/kimphuctran/automatic-control-theory/raw/refs/heads/master/textbook/Automatic_Control_Theory_Student.pdf">Download</a></div>
+<div class="bookactions" id="bookVI"><a id="openvi" href="https://cdn.jsdelivr.net/gh/kimphuctran/automatic-control-theory@master/textbook/Ly_thuyet_dieu_khien_tu_dong.pdf">Vietnamese · PDF · 185 pages</a><a id="savevi" download href="https://github.com/kimphuctran/automatic-control-theory/raw/refs/heads/master/textbook/Ly_thuyet_dieu_khien_tu_dong.pdf">Download</a></div>
 </div>
 <div class="tools">
 <a id="stability" class="primary" href="stability.html?lang=en"><span id="interactive"></span><svg aria-hidden="true" width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 8H16M10 2L16 8L10 14"/></svg></a>
@@ -208,6 +208,14 @@ const pdfWords={"en": ["Read the textbook", "Download PDF", "English student edi
 const firstPages=[8, 12, 17, 21, 26, 31, 37, 41, 46, 50, 55, 60, 66, 71, 75, 80, 84, 88, 92, 97, 102, 107, 112, 117, 122, 128, 135, 142, 149, 155];
 const books={"en": ["English", "Vietnamese", "pages", "Download", "Student textbooks", "Both student editions contain 30 chapters and 120 exercises. The code and the 30 notebooks are shared."], "fr": ["Anglais", "Vietnamien", "pages", "Télécharger", "Manuels pour les étudiants", "Les deux éditions comportent 30 chapitres et 120 exercices. Elles partagent les mêmes programmes et 30 carnets Jupyter."], "nl": ["Engels", "Vietnamees", "pagina’s", "Downloaden", "Studieboeken", "Beide edities tellen 30 hoofdstukken en 120 opgaven. Ze gebruiken dezelfde code en 30 Jupyter-notebooks."], "vi": ["Tiếng Anh", "Tiếng Việt", "trang", "Tải về", "Giáo trình dành cho sinh viên", "Cả hai bản dành cho sinh viên đều gồm 30 chương và 120 bài tập, dùng chung mã Python và 30 sổ tay Jupyter."]};
 const firstVI=[8, 13, 18, 23, 29, 34, 40, 45, 50, 55, 61, 66, 72, 77, 81, 86, 90, 94, 99, 104, 109, 114, 119, 124, 129, 135, 142, 149, 156, 162];
+const localCourse = location.protocol === 'file:';
+const readerBase = localCourse ? 'textbook/' : 'https://cdn.jsdelivr.net/gh/kimphuctran/automatic-control-theory@master/textbook/';
+if (localCourse) {
+  for (const link of document.querySelectorAll('.bookactions a')) {
+    const filename = new URL(link.href).pathname.split('/').pop();
+    link.setAttribute('href', 'textbook/' + filename);
+  }
+}
 function catalogue(){
  const words=labels[lang],q=fold(el('query').value.trim());
  let result='',count=0;
@@ -217,7 +225,7 @@ function catalogue(){
    for(let i=bounds[p];i<bounds[p+1];i++){
       const n=String(i+1).padStart(2,'0'), [title,question]=labs[i][lang];
       if(q && (/^[0-9]{1,2}$/.test(q)?Number(q)!==i+1:!fold([n,'lab'+n+'.py',title,question,labs[i].en[0],words.parts[p]].join(' ')).includes(q)))continue;
-      cards+='<div class="chap" id="lab'+n+'"><span class="idx">'+n+'</span><div class="desc"><strong>'+title+'</strong><p>'+question+'</p></div><div class="resources"><a href="textbook/Automatic_Control_Theory_Student.pdf#page='+firstPages[i]+'" aria-label="'+pdfWords[lang][6]+' '+n+' (PDF) · EN">PDF EN</a><a href="textbook/Ly_thuyet_dieu_khien_tu_dong.pdf#page='+firstVI[i]+'" aria-label="'+pdfWords[lang][6]+' '+n+' (PDF) · VI">PDF VI</a><a class="code"   href="labs/lab'+n+'.py" download>'+codeIcon+'lab'+n+'.py</a><a href="https://github.com/kimphuctran/automatic-control-theory/blob/master/notebooks/notebook'+n+'.ipynb" aria-label="'+words.notebook+' '+n+' (GitHub)">'+bookIcon+words.notebook+'</a></div></div>';
+      cards+='<div class="chap" id="lab'+n+'"><span class="idx">'+n+'</span><div class="desc"><strong>'+title+'</strong><p>'+question+'</p></div><div class="resources"><a href="'+readerBase+'Automatic_Control_Theory_Student.pdf#page='+firstPages[i]+'" aria-label="'+pdfWords[lang][6]+' '+n+' (PDF) · EN">PDF EN</a><a href="'+readerBase+'Ly_thuyet_dieu_khien_tu_dong.pdf#page='+firstVI[i]+'" aria-label="'+pdfWords[lang][6]+' '+n+' (PDF) · VI">PDF VI</a><a class="code"   href="labs/lab'+n+'.py" download>'+codeIcon+'lab'+n+'.py</a><a href="https://github.com/kimphuctran/automatic-control-theory/blob/master/notebooks/notebook'+n+'.ipynb" aria-label="'+words.notebook+' '+n+' (GitHub)">'+bookIcon+words.notebook+'</a></div></div>';
       count++;
    }
    if(cards)result+='<section><h3><span class="tag">'+words.part+' '+roman[p]+'</span>'+words.parts[p]+'</h3>'+cards+'</section>';
@@ -247,7 +255,7 @@ function render(local){
  el('origins').insertAdjacentHTML('beforeend','<p style="margin-top:12px">'+b[5]+'</p>');
 
  const lens={"en": ["Research perspective", "The next feedback loop", "In the closing essay I trace the path from measurement error and control charts to the design of learning updates that engineers can test, limit or stop."], "fr": ["Perspectives de recherche", "La prochaine boucle de rétroaction", "Dans le texte de clôture, je retrace le chemin qui mène des erreurs de mesure et des cartes de contrôle aux mises à jour que les ingénieurs peuvent évaluer, limiter ou suspendre."], "nl": ["Onderzoeksperspectief", "De volgende terugkoppellus", "In het slotessay beschrijf ik hoe mijn werk over meetfouten en regelkaarten leidde tot onderzoek naar modelupdates die ingenieurs kunnen toetsen, begrenzen of stopzetten."], "vi": ["Góc nhìn nghiên cứu", "Vòng phản hồi tiếp theo", "Trong bài viết cuối sách, tôi trình bày mối liên hệ giữa các nghiên cứu ban đầu về sai số đo, biểu đồ kiểm soát và việc thiết kế những bước cập nhật mà kỹ sư có thể kiểm tra, giới hạn hoặc tạm dừng."]}[lang];
- el('origins').insertAdjacentHTML('beforeend','<h3>'+lens[0]+' · '+lens[1]+'</h3><p>'+lens[2]+'</p><a href="textbook/Automatic_Control_Theory_Student.pdf#page=162">PDF EN</a> · <a href="textbook/Ly_thuyet_dieu_khien_tu_dong.pdf#page=169">PDF VI</a> · <a href="https://kimphuctran.github.io/HCLM-CAN-WE-TRUST-THE-NEXT-AI-UPDATE/">HCLM</a> · <a href="https://github.com/kimphuctran/directional-mpc">MPC</a> · <a href="https://github.com/kimphuctran/TEX-KNOW">TEX-KNOW</a>');
+ el('origins').insertAdjacentHTML('beforeend','<h3>'+lens[0]+' · '+lens[1]+'</h3><p>'+lens[2]+'</p><a href="'+readerBase+'Automatic_Control_Theory_Student.pdf#page=162">PDF EN</a> · <a href="'+readerBase+'Ly_thuyet_dieu_khien_tu_dong.pdf#page=169">PDF VI</a> · <a href="https://kimphuctran.github.io/HCLM-CAN-WE-TRUST-THE-NEXT-AI-UPDATE/">HCLM</a> · <a href="https://github.com/kimphuctran/directional-mpc">MPC</a> · <a href="https://github.com/kimphuctran/TEX-KNOW">TEX-KNOW</a>');
  el('stability').href='stability.html?lang='+lang;
  el('skip').textContent=t.title;
  el('query').placeholder=t.query;el('query').setAttribute('aria-label',t.query);
