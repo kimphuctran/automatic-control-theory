@@ -31,3 +31,23 @@ From 2014 through 2018, saliency, relevance propagation, local surrogate models,
 The 2026 study by Kim Duc Tran and Kim Phuc Tran asks whether measurements justify an inspection when several fault locations remain compatible. The bridge in Chapter 14 gives the engineer a concrete choice of probes. Repeating one reading may improve precision. Measuring a different port can remove a possible state that would make a proposed intervention unacceptable. These are distinct uses of a measurement budget. \citep{bridge}
 
 \begin{courseexercise}If 16 readings are taken in the same session, what standard deviation does the model predict for their mean? A team wants less than 6 mV. Which part of the measurement plan needs attention?\end{courseexercise}
+
+\section{Separate ambient photocurrent from an illumination change}\label{sec:deep13}
+
+This teaching circuit illustrates a measurement question suggested by the documented infrared project. Represent its photodiode by an ideal current source directed into the inverting input of an ideal op-amp. A 100 k\ensuremath{\Omega} feedback resistor and a 2.500 V reference keep the device in its linear range. Take successive readings with a controlled illuminator off and on.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\textwidth,height=53mm,keepaspectratio]{deep13-en.pdf}
+\caption{An ideal transimpedance amplifier converts photocurrent to output voltage. The off/on pair is a teaching example developed for this edition.}\label{fig:deep13}\end{figure}
+
+\noindent\textbf{Step 1 · Write the current balance.}\enspace Negative feedback holds the inverting node at 2.500 V. Input current into the op-amp is zero, so the photocurrent flows through the feedback resistor towards the output. The output voltage equals 2.500 V minus 100 k\ensuremath{\Omega} times the photocurrent.
+
+\noindent\textbf{Step 2 · Predict the two operating points.}\enspace Let the ambient current be 1.50 \ensuremath{\mu}A and the total current with illumination be 6.50 \ensuremath{\mu}A. The true off and on output voltages are 2.350 V and 1.850 V. The additional 5.00 \ensuremath{\mu}A of light-induced current lowers the output by 0.500 V.
+
+\noindent\textbf{Step 3 · Use paired readings from one meter.}\enspace Suppose the output meter adds the same +12 mV offset to both readings. It displays 2.362 V with the illuminator off and 1.862 V with it on. Their difference divided by 100 k\ensuremath{\Omega} gives 5.00 \ensuremath{\mu}A. If the on reading alone is compared with the nominal reference, it gives an apparent total current of 6.38 \ensuremath{\mu}A.
+
+\begin{equation}\Delta I=\frac{v_{\mathrm{off}}-v_{\mathrm{on}}}{R_f}.\end{equation}
+
+\noindent\textbf{Step 4 · Identify the condition behind cancellation.}\enspace The common offset cancels because the two readings use the same channel and the offset stays constant over the pair. The calculation also requires a stable reference, unchanged feedback resistance and negligible change in ambient light during switching. Drift between the two acquisitions can imitate a current change.
+
+\begin{courseexercise}The off reading still has a +12 mV offset, but the on reading has +17 mV. What increase in photocurrent is reported and what bias remains?\end{courseexercise}

@@ -33,3 +33,23 @@ Nếu đo độc lập được L = 50 mH thì tổng điện trở nối tiếp
 \begin{courseexercise}Giữ nguyên L và C. Tìm điện trở tới hạn. Nếu đặt R = 100 Ω thì đáp ứng thuộc chế độ nào?\end{courseexercise}
 
 \begin{courseexercise}Ở mạch thứ hai có cùng điện cảm, hai đỉnh dương giảm từ 1,20 xuống 0,60 V sau 10 ms. Tìm điện trở nối tiếp và điện dung.\end{courseexercise}
+
+\section{Điện áp có thể đổi dấu khi mạch quá tắt dần không?}\label{sec:deep05}
+
+Điện trở 10 \ensuremath{\Omega}, cuộn cảm 100 mH và tụ 100 \ensuremath{\mu}F mắc song song, không có kích thích ngoài. Khi bắt đầu đáp ứng tự do, tụ mang điện áp +1 V và dòng cuộn cảm hướng xuống bằng không. Hãy xét khả năng điện áp nút giảm xuống dưới không dù hai cực của hệ đều thực.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\textwidth,height=53mm,keepaspectratio]{deep05-vi.pdf}
+\caption{Mạch RLC song song không nguồn. Tụ xác định điện áp ban đầu của mọi nhánh; dòng ban đầu của cuộn cảm cung cấp điều kiện đầu thứ hai.}\label{fig:deep05}\end{figure}
+
+\noindent\textbf{Bước 1 · Viết phương trình nút.}\enspace Chọn cả ba dòng nhánh hướng xuống. KCL cho C nhân đạo hàm điện áp + v/R + iL = 0. Lúc đầu điện trở lấy 100 mA nên đạo hàm điện áp tụ là −1.000 V/s. Lấy đạo hàm KCL và dùng quan hệ cuộn cảm được v″ + v′/(RC) + v/(LC) = 0.
+
+\noindent\textbf{Bước 2 · Tìm các cực.}\enspace Hệ số suy giảm 1/(2RC) bằng 500 mỗi giây, tần số góc riêng bằng 316,23 rad/s. Phương trình bậc hai cho hai cực thực phân biệt −112,70 và −887,30 mỗi giây. Đáp ứng tự do là tổng có trọng số của hai hàm mũ tương ứng.
+
+\noindent\textbf{Bước 3 · Dùng cả hai điều kiện đầu.}\enspace Gọi a và b là biên độ của thành phần chậm và nhanh. Điện áp đầu cho a + b = 1 V, còn độ dốc đầu cho −112,70a − 887,30b = −1.000 V/s. Giải ra a = −0,14550 V và b = +1,14550 V.
+
+\noindent\textbf{Bước 4 · Kiểm tra điểm đổi dấu.}\enspace Thành phần dương nhanh chiếm ưu thế lúc đầu, còn thành phần âm chậm chiếm ưu thế về sau. Giải thời điểm hai độ lớn bằng nhau được một lần qua không tại khoảng 2,664 ms. Không có dao động lặp lại. Hai biên độ trái dấu giải thích vì sao điện áp vẫn đổi dấu.
+
+\begin{equation}v(t)=a e^{s_1t}+b e^{s_2t},\qquad t_{v=0}=\frac{\ln(-b/a)}{s_1-s_2}.\end{equation}
+
+\begin{courseexercise}Giữ L, C và điều kiện đầu rồi tăng R lên 20 \ensuremath{\Omega}. Phân loại đáp ứng và tìm độ dốc ban đầu.\end{courseexercise}

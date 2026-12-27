@@ -33,3 +33,23 @@ The voltmeter reads 1.000 V and node A moves to 3.000 V. Loading one node has ch
 \begin{courseexercise}Completely disconnect the 3 kΩ branch to the 6 V source. Find the node voltage and current drawn from 12 V.\end{courseexercise}
 
 \begin{courseexercise}Could this pair of voltages distinguish a 1 kΩ meter in parallel with a healthy 1 kΩ resistor from a single 0.5 kΩ resistor with an ideal meter?\end{courseexercise}
+
+\section{A floating voltage source and a supernode}\label{sec:deep02}
+
+An ideal 3 mA current source injects current into node A. An ideal 3 V source connects A to B with its positive terminal at A. The paths from A and B to ground are 2 k\ensuremath{\Omega} and 1 k\ensuremath{\Omega}. Find both node voltages and the current carried by the floating voltage source.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\textwidth,height=53mm,keepaspectratio]{deep02-en.pdf}
+\caption{The positive terminal of the floating 3 V source fixes A above B. Source current can be recovered after solving the supernode.}\label{fig:deep02}\end{figure}
+
+\noindent\textbf{Step 1 · Choose the boundary.}\enspace Treat A, B and their connecting voltage source as one supernode. Its external connections are the two resistors and the current source. The current through the voltage source is internal, so it cancels when the two node equations are added.
+
+\noindent\textbf{Step 2 · Write current balance.}\enspace Using volts and kilohms, the currents through the resistors are A/2 and B milliamperes. Hence A/2 + B = 3. This equation alone leaves a family of candidate voltages.
+
+\begin{equation}\frac{V_A}{2\,\mathrm{k}\Omega}+\frac{V_B}{1\,\mathrm{k}\Omega}=3\,\mathrm{mA},\qquad V_A-V_B=3\,\mathrm V.\end{equation}
+
+\noindent\textbf{Step 3 · Impose the source constraint.}\enspace The polarity supplies the missing equation A − B = 3 V. Substitute A = B + 3 into the balance to obtain B = 1 V and A = 4 V. Both resistors draw positive currents towards ground.
+
+\noindent\textbf{Step 4 · Recover the internal current.}\enspace At B the 1 k\ensuremath{\Omega} branch draws 1 mA, supplied through the voltage source from A. At A, 3 mA enters and 2 + 1 mA leaves. As a second check, the current source delivers 12 mW, the resistors absorb 9 mW in total, and the 3 V source absorbs 3 mW.
+
+\begin{courseexercise}Reverse only the voltage source. Keep its magnitude at 3 V. Which resistor now carries zero current?\end{courseexercise}

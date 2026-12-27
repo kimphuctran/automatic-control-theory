@@ -29,3 +29,23 @@ Với mẫu này, mức hòa vốn của một quyết định tự động sai 
 \begin{courseexercise}Nếu chỉ báo cáo 80/81 thì bỏ sót thông tin gì?\end{courseexercise}
 
 \begin{courseexercise}Giả sử bốn nhóm linh kiện đầu chiếm tổng cộng 50\% sản lượng, lỗi khuếch đại chiếm 20\%, nhóm sát ngưỡng chiếm 30\%. Dùng lại tần suất trong từng nhóm của thực nghiệm. Dự kiến khối lượng xem xét và chi phí bằng bao nhiêu?\end{courseexercise}
+
+\section{Ra quyết định dung sai từ một phép đo bộ chia áp có sai số bị chặn}\label{sec:deep12}
+
+Nguồn lý tưởng 5,000 V cấp cho bộ chia áp. Điện trở chuẩn ở nhánh trên là 10,00 k\ensuremath{\Omega} với dung sai ±1\%. Nhánh dưới là điện trở cần kiểm. Vôn kế có trở kháng vào rất lớn hiển thị 2,500 V, với giới hạn sai số ±10 mV. Chỉ chấp nhận linh kiện nếu bảo đảm điện trở của nó thuộc đoạn từ 9,85 đến 10,15 k\ensuremath{\Omega}.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\textwidth,height=53mm,keepaspectratio]{deep12-vi.pdf}
+\caption{Dung sai của điện trở chuẩn truyền qua tỷ số chia áp. Vôn kế mắc trực tiếp vào hai đầu điện trở cần kiểm.}\label{fig:deep12}\end{figure}
+
+\noindent\textbf{Bước 1 · Tính ước lượng điểm.}\enspace Với các giá trị danh định, tỷ số chia áp bằng một nửa. Khi đó điện trở nhánh dưới bằng điện trở chuẩn, cho ước lượng điểm 10,00 k\ensuremath{\Omega}.
+
+\noindent\textbf{Bước 2 · Truyền cận sai số qua mô hình mạch.}\enspace Giải phương trình bộ chia, điện trở cần kiểm bằng điện trở chuẩn nhân với v/(5 − v). Trên khoảng điện áp đang xét, biểu thức tăng theo cả điện trở chuẩn lẫn v. Do đó các cực trị xảy ra khi cả hai đối số cùng ở đầu mút dưới hoặc cùng ở đầu mút trên.
+
+\begin{equation}R_{\mathrm{x}}=R_{\mathrm{ref}}\frac{v}{V_s-v},\qquad 0<v<V_s.\end{equation}
+
+\noindent\textbf{Bước 3 · Tính khoảng giá trị phù hợp.}\enspace Cận dưới bằng 9,90 \ensuremath{\times} 2,490/2,510 = 9,8211 k\ensuremath{\Omega}. Cận trên bằng 10,10 \ensuremath{\times} 2,510/2,490 = 10,1811 k\ensuremath{\Omega}. Các cận này không đòi hỏi giả thiết về phân phối xác suất của sai số.
+
+\noindent\textbf{Bước 4 · Chọn hành động.}\enspace Khoảng phù hợp vượt qua cả hai giới hạn kỹ thuật và cũng chứa các giá trị đạt chuẩn. Do đó chuyển linh kiện sang kiểm tra lại. Dụng cụ vẫn có thể hoạt động đúng giới hạn công bố nhưng quyết định chỉ dựa vào giá trị điểm 10,00 k\ensuremath{\Omega} có thể chấp nhận nhầm linh kiện không đạt.
+
+\begin{courseexercise}Thay điện trở chuẩn bằng loại 10,00 k\ensuremath{\Omega} dung sai ±0,1\%, giữ nguyên giới hạn sai số và số chỉ vôn kế. Đã đủ căn cứ chấp nhận chưa?\end{courseexercise}

@@ -29,3 +29,23 @@ The break-even cost of an automatic error is 81 review units for this sample: 39
 \begin{courseexercise}What information is lost if the report gives only 80/81?\end{courseexercise}
 
 \begin{courseexercise}Suppose the first four component scenarios together make up 50\% of production, gain errors 20\%, and borderline cases 30\%. Reuse the laboratory frequencies within each group. What workload and cost would this imply?\end{courseexercise}
+
+\section{Make a tolerance decision with a bounded divider measurement}\label{sec:deep12}
+
+An ideal 5.000 V supply excites a divider. Its upper reference resistor is 10.00 k\ensuremath{\Omega} with tolerance ±1\%. The lower resistor is under test. An ideal high-impedance meter reports 2.500 V with a bounded error of ±10 mV. A part may be accepted only if its resistance is guaranteed to lie between 9.85 and 10.15 k\ensuremath{\Omega} inclusive.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\textwidth,height=53mm,keepaspectratio]{deep12-en.pdf}
+\caption{A finite tolerance on the reference resistor propagates through the divider ratio. The meter is connected directly across the unknown resistor.}\label{fig:deep12}\end{figure}
+
+\noindent\textbf{Step 1 · Find the point estimate.}\enspace With nominal readings the divider ratio is one half. The lower resistor would equal the reference resistor, giving the point estimate 10.00 k\ensuremath{\Omega}.
+
+\noindent\textbf{Step 2 · Propagate the physical bounds.}\enspace Solving the divider gives lower resistance equal to reference resistance times v/(5 − v). This expression increases with both the reference resistance and v over the measured range. Its extrema therefore occur at corresponding low and high input endpoints.
+
+\begin{equation}R_{\mathrm{x}}=R_{\mathrm{ref}}\frac{v}{V_s-v},\qquad 0<v<V_s.\end{equation}
+
+\noindent\textbf{Step 3 · Compute the feasible interval.}\enspace The lower endpoint is 9.90 \ensuremath{\times} 2.490/2.510 = 9.8211 k\ensuremath{\Omega}. The upper endpoint is 10.10 \ensuremath{\times} 2.510/2.490 = 10.1811 k\ensuremath{\Omega}. The bounds remain valid regardless of any probability distribution for the errors.
+
+\noindent\textbf{Step 4 · Route the decision.}\enspace The feasible interval crosses both specification limits and includes compliant values. Record a review decision. The instrument could be working within its stated limits while a decision based on the 10.00 k\ensuremath{\Omega} point estimate approves a nonconforming part.
+
+\begin{courseexercise}Use a 10.00 k\ensuremath{\Omega} reference with ±0.1\% tolerance, the same meter bound and the same displayed voltage. Does the evidence now justify acceptance?\end{courseexercise}

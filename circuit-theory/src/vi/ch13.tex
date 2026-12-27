@@ -31,3 +31,23 @@ Trong giai đoạn 2014–2018, bản đồ độ nhạy, lan truyền độ li�
 Nghiên cứu năm 2026 của Kim Duc Tran và Kim Phuc Tran hỏi liệu các phép đo có đủ căn cứ yêu cầu kiểm tra khi còn nhiều vị trí lỗi phù hợp. Mạch cầu ở Chương 14 đặt người học trước lựa chọn đầu dò cụ thể. Lặp lại số đọc có thể tăng độ chính xác. Đo ở cổng khác có thể loại một trạng thái khiến phương án can thiệp không đạt yêu cầu. Hai cách dùng ngân sách đo có mục tiêu khác nhau. \citep{bridge}
 
 \begin{courseexercise}Nếu đo 16 lần trong cùng phiên, độ lệch chuẩn của trung bình bằng bao nhiêu? Muốn đạt dưới 6 mV, nhóm thực nghiệm phải xem lại phần nào của phương án đo?\end{courseexercise}
+
+\section{Tách dòng quang nền khỏi phần dòng do thay đổi chiếu sáng}\label{sec:deep13}
+
+Mạch dùng trên lớp minh họa một câu hỏi đo lường gợi ra từ đề tài hồng ngoại đã được ghi nhận. Thay điôt quang bằng nguồn dòng lý tưởng có chiều đi vào ngõ đảo của bộ khuếch đại thuật toán lý tưởng. Điện trở hồi tiếp 100 k\ensuremath{\Omega} và điện áp chuẩn 2,500 V duy trì chế độ tuyến tính với các giá trị đang xét. Lần lượt đo khi tắt và bật bộ chiếu sáng điều khiển được.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\textwidth,height=53mm,keepaspectratio]{deep13-vi.pdf}
+\caption{Bộ khuếch đại chuyển dòng thành áp biến dòng quang thành điện áp ra. Phép đo ghép cặp tắt/bật là ví dụ giảng dạy của ấn bản này.}\label{fig:deep13}\end{figure}
+
+\noindent\textbf{Bước 1 · Viết cân bằng dòng điện.}\enspace Hồi tiếp âm giữ ngõ đảo ở 2,500 V. Dòng vào bộ khuếch đại bằng không nên dòng quang chạy qua điện trở hồi tiếp về phía đầu ra. Điện áp ra bằng 2,500 V trừ tích của 100 k\ensuremath{\Omega} và dòng quang.
+
+\noindent\textbf{Bước 2 · Dự báo hai điểm làm việc.}\enspace Cho dòng quang do ánh sáng nền là 1,50 \ensuremath{\mu}A, tổng dòng khi bật bộ chiếu là 6,50 \ensuremath{\mu}A. Điện áp ra thật khi tắt và bật lần lượt là 2,350 V và 1,850 V. Dòng quang tăng 5,00 \ensuremath{\mu}A làm điện áp ra giảm 0,500 V.
+
+\noindent\textbf{Bước 3 · Dùng hai số đọc ghép cặp trên cùng vôn kế.}\enspace Giả sử vôn kế cộng cùng độ lệch +12 mV vào cả hai lần đọc. Nó hiển thị 2,362 V khi tắt và 1,862 V khi bật bộ chiếu. Lấy hiệu hai số đọc chia cho 100 k\ensuremath{\Omega} thu được 5,00 \ensuremath{\mu}A. Nếu chỉ dùng số đọc khi bật và so với điện áp chuẩn danh định, tổng dòng quang suy ra là 6,38 \ensuremath{\mu}A.
+
+\begin{equation}\Delta I=\frac{v_{\mathrm{off}}-v_{\mathrm{on}}}{R_f}.\end{equation}
+
+\noindent\textbf{Bước 4 · Xác định điều kiện triệt tiêu sai lệch.}\enspace Độ lệch chung bị triệt tiêu vì cùng một kênh được dùng và độ lệch giữ nguyên trong hai lần đo. Điện áp chuẩn, điện trở hồi tiếp và ánh sáng nền cũng phải ổn định trong khoảng thời gian bật tắt. Sự trôi giữa hai lần lấy mẫu có thể tạo ra thay đổi biểu kiến của dòng quang.
+
+\begin{courseexercise}Độ lệch khi tắt vẫn là +12 mV nhưng khi bật tăng lên +17 mV. Mức tăng dòng quang suy ra bằng bao nhiêu và còn sai lệch thế nào?\end{courseexercise}

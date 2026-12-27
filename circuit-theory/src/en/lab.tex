@@ -27,3 +27,15 @@ python3 lab/bridge_record29.py
 Save the probe set, surviving resistors, lower and upper pre-intervention bounds, worst post-intervention change and critical shunt. State why rounding a strict threshold can reverse a conclusion at the boundary.
 
 \noindent\href{https://kimphuctran.github.io/automatic-control-theory/circuit-theory/lab/?lang=en}{\underline{RC browser lab}}\quad\href{https://kimphuctran.github.io/resistive-network-certificates/}{\underline{Bridge browser lab}}
+
+\section{Colab laboratory · From readings to the bridge decision}
+
+\href{https://colab.research.google.com/github/kimphuctran/automatic-control-theory/blob/master/circuit-theory/lab/Bridge_Record29_EN.ipynb}{\underline{Open the bridge notebook in Colab}}.
+
+\noindent\textbf{1. Load the case.}\enspace Open the notebook and run all cells from the Runtime menu. Identify the five nominal conductances in siemens and the five relative probe readings for seed 41, record 29. A reading of 0.076147 represents about 7.6147\%.
+
+\noindent\textbf{2. Check the forward problem.}\enspace Identify the two test terminals and the signs of the injected currents. Verify that the 1 A test current is balanced and that the calculated effective resistance is positive. Keep the service port (0,3) distinct from probe P3 at (1,3).
+
+\noindent\textbf{3. Reconstruct the table.}\enspace For each probe set, record the surviving fault branches, the minimum and maximum relative change before intervention, and the maximum after adding 100 mS across R3. Compare unrounded values to the strict 2.5\% service limit.
+
+\noindent\textbf{4. Submit your evidence.}\enspace Submit your prediction, the three reconstructed rows and a short explanation of why two probe sets can agree on inspection yet support different interventions. Change the shunt conductance once, state your prediction first and report the new numerical bound.

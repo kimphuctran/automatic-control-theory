@@ -33,3 +33,23 @@ When the two currents nearly coincide, small voltage errors produce a large slop
 \begin{courseexercise}In the circuit from lesson 2, what does each independent source contribute to the node voltage?\end{courseexercise}
 
 \begin{courseexercise}Predict the voltage with an 8 kΩ load. Suppose the measured value is 7.6 V and the combined prediction and reading error is bounded by 0.1 V. Does the third record pass the check?\end{courseexercise}
+
+\section{A Thévenin equivalent with a dependent source}\label{sec:deep03}
+
+At terminal a, a 3 mA independent source feeds a 2 k\ensuremath{\Omega} shunt resistor and a voltage-controlled current source directed to ground. Its current is gv, where v is the terminal voltage and g = 0.25 mS. A removable 4 k\ensuremath{\Omega} load also connects from a to ground. Find a two-terminal model that remains valid as the load changes.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\textwidth,height=53mm,keepaspectratio]{deep03-en.pdf}
+\caption{The diamond denotes a voltage-controlled current source. Its controlling voltage v is the potential of terminal a relative to ground.}\label{fig:deep03}\end{figure}
+
+\noindent\textbf{Step 1 · Open the load.}\enspace Remove only the 4 k\ensuremath{\Omega} resistor. A positive voltage causes both internal branches to draw current. The internal conductance is 0.50 + 0.25 = 0.75 mS; the open-circuit voltage is 3/0.75 = 4 V.
+
+\noindent\textbf{Step 2 · Apply a test voltage.}\enspace To find the output resistance, set the independent current source to zero by opening its branch. Keep the dependent source active. A 1 V port test then draws 0.50 mA through the resistor and 0.25 mA through the controlled source.
+
+\begin{equation}R_{\mathrm{th}}=\frac{V_{\mathrm{test}}}{I_{\mathrm{test}}}=\frac{1}{1/R+g}.\end{equation}
+
+\noindent\textbf{Step 3 · Form the equivalent.}\enspace The test gives an output resistance of 1/0.75 = 1.333 k\ensuremath{\Omega}. The Thévenin model is a 4 V source in series with this resistance. The corresponding Norton short-circuit current delivered to an external short is 3 mA.
+
+\noindent\textbf{Step 4 · Reconnect and check.}\enspace With a 4 k\ensuremath{\Omega} load, the divider gives 3 V. Direct KCL also gives 3 mA = 1.50 mA through the 2 k\ensuremath{\Omega} branch + 0.75 mA through the dependent source + 0.75 mA through the load. Deactivating the dependent source would fail this check.
+
+\begin{courseexercise}Increase g to 0.50 mS. Find the open-circuit voltage, output resistance and loaded voltage.\end{courseexercise}

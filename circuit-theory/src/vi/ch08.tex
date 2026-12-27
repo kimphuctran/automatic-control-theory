@@ -29,3 +29,23 @@ Gọi x là thời gian đã trôi chia cho hằng số thời gian danh định
 \begin{courseexercise}Chỉ biết tần số cắt giảm 9,09\%, có thể kết luận R tăng không?\end{courseexercise}
 
 \begin{courseexercise}Tăng hằng số thời gian 10\%, vẫn lấy mẫu tại thời điểm bằng hằng số thời gian ban đầu. So sánh xấp xỉ bậc nhất và biến thiên điện áp chính xác.\end{courseexercise}
+
+\section{Bản đồ độ nhạy của mạch cầu có xác định được nhánh lỗi?}\label{sec:deep08}
+
+Nguồn 4 V kích hai bộ chia áp song song. Cả bốn nhánh có giá trị danh định 1 k\ensuremath{\Omega}. Vôn kế vi sai lý tưởng đọc điện thế A trừ B. Giả sử điện áp nguồn ổn định và mỗi lần chỉ một điện trở được phép thay đổi. Một số đọc vi sai âm có xác định được điện trở nào đã tăng?
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\textwidth,height=53mm,keepaspectratio]{deep08-vi.pdf}
+\caption{Vôn kế vi sai lý tưởng lấy điện thế que bên trái trừ điện thế que bên phải. Giá trị danh định và hai thay đổi đơn nhánh xác định hai cách giải thích vật lý cần kiểm tra.}\label{fig:deep08}\end{figure}
+
+\noindent\textbf{Bước 1 · Lập giá trị chuẩn.}\enspace Điện thế điểm giữa bên trái là A = 4R2/(R1 + R2). Điểm giữa bên phải là B = 4R4/(R3 + R4). Ban đầu cả hai bằng 2 V, nên ngõ ra vi sai bằng không. Vôn kế không lấy dòng giữa A và B.
+
+\noindent\textbf{Bước 2 · Tính độ nhạy vật lý cục bộ.}\enspace Chỉ thay đổi R1. Tại danh định, đạo hàm của A − B theo ln(R1) là −4R1R2/(R1 + R2)\textsuperscript{2} = −1 V. Vì vậy mức tăng tương đối 10\% cho dự báo gần −100 mV. Đây là xấp xỉ bậc nhất quanh trạng thái cân bằng.
+
+\begin{equation}\frac{\partial(V_A-V_B)}{\partial\ln R_1}=-V_s\frac{R_1 R_2}{(R_1+R_2)^2}.\end{equation}
+
+\noindent\textbf{Bước 3 · Kiểm tra thay đổi hữu hạn.}\enspace Với R1 = 1,1 k\ensuremath{\Omega}, A giảm còn 1,90476 V, B vẫn bằng 2 V nên số đọc là −95,24 mV. Trong phép thử khác, chỉ tăng R4 cùng mức: A giữ 2 V và B tăng lên 2,09524 V. Số đọc vi sai cũng bằng −95,24 mV.
+
+\noindent\textbf{Bước 4 · Chọn phép đo phân biệt.}\enspace Hai giả thuyết cho cùng điện áp vi sai và cùng dấu độ nhạy cục bộ. Hãy đo thêm điện thế tuyệt đối của A so với đất. Hai dự báo tại A cách nhau 95,24 mV. Khi chọn dụng cụ cần đối chiếu độ không chắc chắn với khoảng cách này.
+
+\begin{courseexercise}Nếu phép đo thứ hai cho 1,920 V với độ không chắc chắn tổng cộng tối đa ±20 mV, giả thuyết nào trong hai giả thuyết còn phù hợp?\end{courseexercise}

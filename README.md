@@ -12,7 +12,7 @@
 
 Predict a result, run the experiment and change one assumption. In your report distinguish a proof, a numerical check and an observation.
 
-**Circuit Theory at Phan Chau Trinh University · Expanded 2026 monograph** · [English book](https://kimphuctran.github.io/automatic-control-theory/circuit-theory/) · [Tiếng Việt](https://kimphuctran.github.io/automatic-control-theory/circuit-theory/vi/) · [RC experiment](https://kimphuctran.github.io/automatic-control-theory/circuit-theory/lab/) · [Bilingual LaTeX source](circuit-theory/src/Circuit_Theory_Springer_LaTeX.zip) · [Research bridge and teaching materials](circuit-theory/)
+**Circuit Theory at Phan Chau Trinh University · Expanded 2026 monograph** · [English book](https://kimphuctran.github.io/automatic-control-theory/circuit-theory/) · [Tiếng Việt](https://kimphuctran.github.io/automatic-control-theory/circuit-theory/vi/) · [RC experiment](https://kimphuctran.github.io/automatic-control-theory/circuit-theory/lab/) · [Bilingual LaTeX source](circuit-theory/src/Circuit_Theory_Springer_LaTeX.zip) · [Research bridge and teaching materials](circuit-theory/) · [Chapter 14 bridge lab (Colab)](https://colab.research.google.com/github/kimphuctran/automatic-control-theory/blob/master/circuit-theory/lab/Bridge_Record29_EN.ipynb)
 
 ## Teaching, writing and revision history
 

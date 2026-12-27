@@ -6,11 +6,15 @@
 
 \noindent\textbf{1.2}\enspace The residual becomes +0.13 mA. Even after allocating all 0.06 mA of admissible error, 0.07 mA remains unexplained. Check the wiring, time alignment and meter specifications before attributing the discrepancy to a particular branch.
 
+\noindent\textbf{1.3}\enspace The current is −20 mA. The 9 V source absorbs 180 mW and the 12 V source delivers 240 mW, so its absorbed power is −240 mW. The resistor still dissipates 60 mW.
+
 \section*{\hyperref[ch:2]{Chapter 2 \normalfont · Node-voltage and mesh-current analysis}}
 
 \noindent\textbf{2.1}\enspace The remaining 2 kΩ and 6 kΩ form a divider. The current is 12/8 = 1.5 mA and the node voltage is 9 V.
 
 \noindent\textbf{2.2}\enspace Both cases give the same total 2 mS from B to ground. Their nodal equations and both voltages coincide. Record the actual probe resistance or repeat the test with a known different probe to distinguish these explanations.
+
+\noindent\textbf{2.3}\enspace The constraint becomes A − B = −3 V. The same supernode balance gives A = 0 V and B = 3 V. The 2 k\ensuremath{\Omega} resistor carries zero current; all 3 mA flows through the voltage source into B.
 
 \section*{\hyperref[ch:3]{Chapter 3 \normalfont · Superposition and two-terminal equivalents}}
 
@@ -18,11 +22,15 @@
 
 \noindent\textbf{3.2}\enspace The model predicts 9 × 8/(8 + 1) = 8.0 V at 1.0 mA. The 0.4 V discrepancy exceeds the bound. Repeat the measurement and examine source drift or nonlinear behaviour before relying on the two-point fit.
 
+\noindent\textbf{3.3}\enspace The internal conductance becomes 1.00 mS. The new equivalent is 3 V in series with 1 k\ensuremath{\Omega}. Under the 4 k\ensuremath{\Omega} load, the terminal voltage is 2.40 V.
+
 \section*{\hyperref[ch:4]{Chapter 4 \normalfont · First-order RC and RL transients}}
 
 \noindent\textbf{4.1}\enspace τ = 0.1/200 = 0.5 ms. The final current is 50 mA. After 0.5 ms, $i_{L}$ ≈ 0.632 × 50 = 31.6 mA.
 
 \noindent\textbf{4.2}\enspace For a single exponential, the gap ratio is two. The time constant is 10/ln(2) = 14.43 ms. A second interval with the same halving time tests the single-exponential assumption.
+
+\noindent\textbf{4.3}\enspace The time constant becomes 40 ms and the initial current falls to 10 mA. The final 4 V and the total 1.20 mJ dissipated are unchanged. Lower peak power is spread over a longer transient.
 
 \section*{\hyperref[ch:5]{Chapter 5 \normalfont · RLC circuits and damping regimes}}
 
@@ -30,11 +38,15 @@
 
 \noindent\textbf{5.2}\enspace The decay rate is 69.31 per second and the damped angular frequency is 628.32 rad/s. These give 6.93 Ω and about 50.1 µF using C = 1/(L times the square of the undamped angular frequency).
 
+\noindent\textbf{5.3}\enspace The decay coefficient falls to 250 per second, below 316.23 rad/s. The response is underdamped with damped angular frequency about 193.65 rad/s. Initially the resistor draws 50 mA, giving a voltage slope of −500 V/s.
+
 \section*{\hyperref[ch:6]{Chapter 6 \normalfont · Phasors and AC power}}
 
 \noindent\textbf{6.1}\enspace The capacitor must draw −600 var. Since $Q_{C}$ = −ωCU², C = 600/(2π × 50 × 100²) ≈ 191 µF. Source current then becomes 800/100 = 8 A.
 
 \noindent\textbf{6.2}\enspace The extra lag is 1.08°. The instrument indicates 24 cos(81.08°) = 3.72 W, about 10.7\% below the true value. Subtract the independently calibrated phase delay before estimating active power.
+
+\noindent\textbf{6.3}\enspace The new total is 5 + j2 \ensuremath{\Omega}. Current magnitude increases to 13/\ensuremath{\surd}29 = 2.414 A. The feeder now loses 169/29 = 5.83 W; the 4 \ensuremath{\Omega} load absorbs 23.31 W.
 
 \section*{\hyperref[ch:7]{Chapter 7 \normalfont · Transfer functions, Bode plots and measurement loading}}
 
@@ -42,11 +54,15 @@
 
 \noindent\textbf{7.2}\enspace The product 9.901 kΩ × 1.01 nF is exactly 10 µs before rounding, so cutoff returns to 15.92 kHz. The DC gain remains 0.9901. The resistance and capacitance effects cancel in the pole while the divider still attenuates the signal.
 
+\noindent\textbf{7.3}\enspace The squared denominator magnitude is (1 − y\textsuperscript{2})\textsuperscript{2} + 9y\textsuperscript{2}. Equating it to 2 gives y\textsuperscript{4} + 7y\textsuperscript{2} − 1 = 0. The positive solution is y = \ensuremath{\surd}[(\ensuremath{\surd}53 − 7)/2], giving a cutoff near 596 Hz.
+
 \section*{\hyperref[ch:8]{Chapter 8 \normalfont · Sensitivity and diagnostic rules}}
 
 \noindent\textbf{8.1}\enspace The data are ambiguous. A 10\% rise in C alone gives the same cutoff. Add an independent measurement.
 
 \noindent\textbf{8.2}\enspace Using 0.10 as the first-order fractional perturbation gives −0.110 V. Direct substitution yields 3[1 − exp(−1/1.1)] − 3[1 − exp(−1)] = −0.105 V. Both signs indicate slower charging.
+
+\noindent\textbf{8.3}\enspace The interval is 1.900–1.940 V. It contains 1.90476 V and excludes 2 V. Of the two specified single-arm faults, only increased R1 remains compatible. Other fault models require their own checks.
 
 \section*{\hyperref[ch:9]{Chapter 9 \normalfont · Explaining individual predictions}}
 
@@ -54,11 +70,15 @@
 
 \noindent\textbf{9.2}\enspace Both give 110 ms and identical rise times. The independent initial current is about 2.727 mA after the R change and 3.000 mA after the C change. That current supplies an additional observable.
 
+\noindent\textbf{9.3}\enspace The joint node voltage is 2 V and the joint power 4 mW. Each source acting alone gives 1 mW. Each allocation is the average of 1 mW and 3 mW, hence 2 mW.
+
 \section*{\hyperref[ch:10]{Chapter 10 \normalfont · Two components, one waveform}}
 
 \noindent\textbf{10.1}\enspace R = 3/0.00240 = 1.25 kΩ. C = 0.100/1250 = 80 µF. The two deviations cancel in the voltage trace, mimicking the nominal 1 kΩ, 100 µF circuit.
 
 \noindent\textbf{10.2}\enspace The point estimates remain 80 µF and 1.20 kΩ. The 8 ms difference now lies between 6 and 10 ms, giving 60–100 µF. A smaller perturbation makes the identification more sensitive to timing error.
+
+\noindent\textbf{10.3}\enspace The steady current is (4 − 2.4)/2000 A = 0.8 mA. The leakage is 3.00 k\ensuremath{\Omega}. The parallel resistance is 1.20 k\ensuremath{\Omega} and the capacitance is 30.0 \ensuremath{\mu}F. The smaller plateau is explained by increased leakage conductance.
 
 \section*{\hyperref[ch:11]{Chapter 11 \normalfont · RC diagnostic laboratory}}
 
@@ -66,20 +86,30 @@
 
 \noindent\textbf{11.2}\enspace The ideal endpoint is 3[1 − exp(−6)] = 2.9926 V. With gain 0.85 it is 2.5437 V. Both normalized traces are identical, while the raw endpoints differ by about 0.449 V.
 
+\noindent\textbf{11.3}\enspace The total series resistance is 950 \ensuremath{\Omega}. The initial current is 3.158 mA and the sense voltage is 0.158 V. The new time constant is 950 \ensuremath{\Omega} \ensuremath{\times} 90 \ensuremath{\mu}F = 85.5 ms.
+
 \section*{\hyperref[ch:12]{Chapter 12 \normalfont · Reading results and requesting review}}
 
 \noindent\textbf{12.1}\enspace It omits the 39 units referred for review, or 32.5\% of the total. Their measurement time matters when planning an inspection.
 
 \noindent\textbf{12.2}\enspace All of the first group receive correct automatic decisions; all gain errors go to review. Among borderline cases 19/20 go to review and 1/20 receive the wrong decision. The projected review share is 48.5\%, the incorrect automatic share 1.5\%, and the cost per circuit 0.485 + 10 × 0.015 = 0.635.
 
+\noindent\textbf{12.3}\enspace Using 9.99 and 10.01 k\ensuremath{\Omega} gives a feasible range of 9.9104 to 10.0904 k\ensuremath{\Omega}. The entire interval lies inside the specification. Acceptance follows under the stated supply, loading and reference assumptions.
+
 \section*{\hyperref[ch:13]{Chapter 13 \normalfont · From an instrument reading to a research question}}
 
 \noindent\textbf{13.1}\enspace The predicted standard deviation is √(36 + 64/16) = 6.32 mV. Within-session repetition alone approaches 6 mV from above. A traceable reference or independently calibrated acquisition channel can address the shared offset. Its own uncertainty and any common reference must enter the revised model.
+
+\noindent\textbf{13.2}\enspace The on display becomes 1.867 V. The paired difference is 0.495 V, giving 4.95 \ensuremath{\mu}A. The recovered increase is biased down by 0.05 \ensuremath{\mu}A relative to the true 5.00 \ensuremath{\mu}A.
 
 \section*{\hyperref[ch:14]{Chapter 14 \normalfont · Choosing probes for a five-resistor bridge}}
 
 \noindent\textbf{14.1}\enspace A compatible state exceeds the limit, so these three readings cannot guarantee success. They do not establish which state occurred. Retaining P5 as well leaves a subset of the states compatible with P3, P4 and P5 under the same one-error allowance. Their 1.7197\% upper bound therefore also covers the four-probe set. Additional information narrows the admissible severities even though the uncertain resistor identity may persist.
 
+\noindent\textbf{14.2}\enspace The weakest shunt is 14.0 \ensuremath{\Omega}, or 71.4286 mS, below the critical 74.0295 mS. A direct nodal evaluation gives a worst change of 2.5796\%, exceeding 2.5\%. The evidence leaves an unacceptable case possible even though the nominal 10 \ensuremath{\Omega} part would pass.
+
 \section*{\hyperref[ch:15]{Chapter 15 \normalfont · From a circuit certificate to a governed update}}
 
 \noindent\textbf{15.1}\enspace Allocate a one-sided error probability of 0.025 to each regime. With 60 units the upper bound is 1 − $0.025^{1/60}$ = 5.96\%. At 72 units it is 4.9944\%, and 71 units give a bound above 5\%. Thus 72 independent units with zero events per regime suffice for this prespecified risk check. Coverage and reference completeness must also satisfy the agreed criteria.
+
+\noindent\textbf{15.2}\enspace The compatible voltage interval is 20.42 to 20.54 mV, giving 1.021 to 1.027 \ensuremath{\Omega} or 2.1\% to 2.7\% above baseline. The result straddles 2.5\%. Record the reference as unresolved and apply the planned repeat or conservative analysis before assessing the candidate rule.

@@ -19,3 +19,12 @@ The included unmodified Springer Nature files are `SNmono.cls` v6.00 (11 Novembe
 Cài TeX Live đầy đủ, XeLaTeX, BibTeX, MakeIndex và bộ phông Liberation. Giữ nguyên hai thư mục `src` và `figures`, sau đó chạy lệnh ở trên. Mỗi bản có tệp chính riêng, các chương nằm trong `src/vi/` hoặc `src/en/`. Sửa tài liệu tham khảo trong `src/references.bib`. Lệnh biên dịch tạo cả hai PDF, cập nhật mục lục, tham chiếu và chỉ mục.
 
 Ba tệp mẫu của Springer Nature được giữ nguyên. Trang tên sách ghi rõ đây là ấn bản giảng dạy của tác giả. Các ví dụ kiểm chứng trong phòng thực hành chạy bằng Python 3.10 trở lên từ bộ học liệu đầy đủ.
+
+## Edit the circuit diagrams / Chỉnh sửa sơ đồ mạch
+
+Each chapter adds a labeled schematic and a four-step calculation. The vector PDFs needed for typesetting are included. To redraw these 15 diagrams after editing a component or label, use the two scripts below with Python, Matplotlib, NumPy and Liberation Serif. Run from the course directory.
+
+    python figures/source/circuits_01_08.py
+    python figures/source/circuits_09_15.py
+
+Mỗi chương có thêm một sơ đồ mạch và ví dụ giải qua bốn bước. Các lệnh trên tạo lại hình SVG cho web và PDF vectơ cho sách. Bộ nguồn LaTeX có sẵn các hình PDF để biên dịch ngay.

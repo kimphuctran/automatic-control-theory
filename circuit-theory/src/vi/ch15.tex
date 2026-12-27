@@ -33,3 +33,23 @@ Trong thiết kế minh họa, giới hạn xác suất cho phép sai là 5\% ch
 Trước khi thử, giảng viên hoặc kỹ sư phụ trách chỉ định người có quyền phê duyệt, ấn định tỷ lệ xử lý tối thiểu cho từng chế độ và cách xử lý khi bằng chứng chưa đủ. Giữ lại quy tắc trước đó để có thể dùng lại. Biên bản cần ghi phiên bản quy tắc, nhóm được bảo vệ, ngưỡng đã chốt, số đếm quan sát được, kết quả kiểm tra các trạng thái phù hợp và người chịu trách nhiệm quyết định. Khi quần thể hoặc thiết bị thay đổi đáng kể, phải xét lại giả thiết và thu thập bằng chứng mới.
 
 \begin{courseexercise}Nhóm cần độ tin cậy đồng thời ít nhất 95\% cho hai giới hạn 5\% theo chế độ. Nếu cả hai đều không ghi nhận lần cho phép sai, 60 mạch độc lập mỗi chế độ có đủ theo cách phân bổ Bonferroni không? Tìm cỡ mẫu bằng nhau nhỏ nhất đạt yêu cầu rủi ro.\end{courseexercise}
+
+\section{Kiểm tra phép đo tham chiếu trước khi đánh giá quy tắc mới}\label{sec:deep15}
+
+Trong bộ gá đánh giá đề xuất, điện trở vận hành của mạch lành đã được xác định độc lập là 1,000 \ensuremath{\Omega}. Một phương án can thiệp đạt yêu cầu khi mức thay đổi nhỏ hơn 2,5\%. Dòng thử được điều khiển chính xác 20,00 mA chạy qua hai dây cấp dòng, mỗi dây có điện trở 10 m\ensuremath{\Omega}, rồi qua phần tử cần đo trong cùng vòng kín. Giả thiết ngõ đo áp có trở kháng rất lớn và sai số điện áp bị chặn ở ±0,060 mV.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\textwidth,height=53mm,keepaspectratio]{deep15-vi.pdf}
+\caption{Phép đo điện trở bốn dây dùng hai dây phía trái để cấp dòng. Cặp dây đo áp độc lập lấy điện áp ngay tại hai đầu phần tử cần đo.}\label{fig:deep15}\end{figure}
+
+\noindent\textbf{Bước 1 · Dự báo số đọc tham chiếu Kelvin.}\enspace Giả sử điện trở sau can thiệp là 1,020 \ensuremath{\Omega}. Sụt áp tại hai đầu của nó bằng 20,40 mV. Hai dây lấy áp độc lập gắn trực tiếp vào hai đầu này có dòng không đáng kể nên sụt áp trên dây cũng không đáng kể.
+
+\noindent\textbf{Bước 2 · Tính sai lệch do đặt sai điểm lấy áp.}\enspace Vôn kế đặt tại hai đầu nguồn dòng sẽ tính cả hai dây cấp dòng. Số đọc lý tưởng khi đó là 20,00 mA \ensuremath{\times} 1,040 \ensuremath{\Omega} = 20,80 mV. So với chuẩn độc lập 1,000 \ensuremath{\Omega}, ta suy ra thay đổi 4,0\% thay cho 2,0\%. Sai lệch do vị trí nối kênh tham chiếu có thể khiến một quyết định cho phép can thiệp bị gán nhãn sai.
+
+\noindent\textbf{Bước 3 · Truyền cận sai số của kênh tham chiếu.}\enspace Với số đọc Kelvin 20,40 mV, lấy khoảng 20,34 đến 20,46 mV chia cho 20,00 mA. Điện trở phù hợp nằm từ 1,017 đến 1,023 \ensuremath{\Omega}, tương ứng mức tăng 1,7\% đến 2,3\%. Cả khoảng đều thấp hơn giới hạn 2,5\%.
+
+\begin{equation}R_{\min}=\frac{V_K-\epsilon_V}{I},\qquad R_{\max}=\frac{V_K+\epsilon_V}{I}.\end{equation}
+
+\noindent\textbf{Bước 4 · Lập kết quả tham chiếu cho hồ sơ đánh giá.}\enspace Ghi kết luận đạt đã được xác minh, cùng dòng thử, vị trí hai đầu lấy áp, số đọc và giới hạn sai số. Khi khoảng tham chiếu nằm về cả hai phía của giới hạn kỹ thuật, thực hiện quy trình đã định trước dành cho trường hợp chưa xác định. Giữ các trường hợp này trong hồ sơ giúp tránh loại những quyết định sát ngưỡng khỏi mẫu số khi đánh giá.
+
+\begin{courseexercise}Thiết bị thứ hai cho 20,48 mV với cùng kênh đo Kelvin và dòng thử. Phép đo tham chiếu phải kết luận thế nào?\end{courseexercise}

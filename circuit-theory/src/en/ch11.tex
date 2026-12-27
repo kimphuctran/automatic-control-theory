@@ -33,3 +33,23 @@ Keep the raw endpoint and the source setting together with any normalized featur
 \begin{courseexercise}Why check the residual before reporting a capacitor fault?\end{courseexercise}
 
 \begin{courseexercise}For a true 100 ms circuit and a trace ending at 600 ms, find the expected last sample under unit gain and under gain 0.85. Assume zero offset and zero initial capacitor voltage.\end{courseexercise}
+
+\section{Account for the current-sense resistor in an RC test}\label{sec:deep11}
+
+A 3.00 V ideal step charges an initially discharged capacitor through an unknown series resistor and a calibrated 100 \ensuremath{\Omega} current-sense resistor. A high-impedance differential voltmeter reads 0.300 V across the sense element immediately after the step. The capacitor trace gives a time constant of 90.0 ms.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\textwidth,height=53mm,keepaspectratio]{deep11-en.pdf}
+\caption{A differential voltmeter measures the drop on the sense resistor. The sensing element loads the very circuit whose current is being inferred.}\label{fig:deep11}\end{figure}
+
+\noindent\textbf{Step 1 · Convert the sense reading to current.}\enspace The indicated polarity gives an initial current of 0.300 V / 100 \ensuremath{\Omega} = 3.00 mA flowing towards the capacitor. This conversion assumes adequate bandwidth and negligible voltmeter current.
+
+\noindent\textbf{Step 2 · Subtract the instrument contribution.}\enspace At the instant of switching the capacitor voltage is zero. The total series resistance is 3.00 V / 3.00 mA = 1.00 k\ensuremath{\Omega}. The unknown resistor is 1000 − 100 = 900 \ensuremath{\Omega}. Treating the measured current as if the sensor were absent would overestimate this resistor by 11.1\%.
+
+\begin{equation}R=\frac{V_s}{i(0^+)}-R_{\mathrm{sense}},\qquad C=\frac{\tau}{R+R_{\mathrm{sense}}}.\end{equation}
+
+\noindent\textbf{Step 3 · Estimate capacitance with the connected circuit.}\enspace For the entire measured transient the current-sense resistor remains in series. Use 1.00 k\ensuremath{\Omega} in the time-constant equation. The result is 90.0 ms / 1.00 k\ensuremath{\Omega} = 90.0 \ensuremath{\mu}F.
+
+\noindent\textbf{Step 4 · Check what the voltmeter will see next.}\enspace After 90.0 ms the expected sense voltage is 0.300 exp(−1) V = 0.110 V. The capacitor voltage should be 1.896 V. Their sum need not equal 3 V because the 900 \ensuremath{\Omega} resistor still has its own voltage drop.
+
+\begin{courseexercise}The instrument technician substitutes a 50 \ensuremath{\Omega} sense resistor. Keep the original resistor and capacitor. Predict the new initial sense voltage and time constant.\end{courseexercise}

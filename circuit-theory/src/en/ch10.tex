@@ -47,3 +47,23 @@ With 500 Ω, timing alone contributes at most 4 µF of error. With 1 kΩ it cont
 \begin{courseexercise}Given τ = 100 ms and I(0+) = 2.40 mA, determine both components.\end{courseexercise}
 
 \begin{courseexercise}Repeat the calculation for an added resistor of only 100 Ω and observed time constants of 96 and 104 ms. Keep the same timing error bounds. How does the uncertainty change?\end{courseexercise}
+
+\section{Identify capacitor leakage from the plateau and transient}\label{sec:deep10}
+
+An initially discharged capacitor is in parallel with an unknown leakage resistance. Apply an ideal 4 V step through a known 2 k\ensuremath{\Omega} resistor. Assume a constant capacitance, ohmic leakage and a high-impedance voltmeter. The measured plateau is 3.00 V and the time constant is 45.0 ms.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\textwidth,height=53mm,keepaspectratio]{deep10-en.pdf}
+\caption{The capacitor and leakage resistor share one measured node. Their DC and dynamic contributions enter different parts of the response.}\label{fig:deep10}\end{figure}
+
+\noindent\textbf{Step 1 · Use the DC limit.}\enspace At steady state only leakage conducts. The 2 k\ensuremath{\Omega} resistor drops 1 V, so its steady current is 0.500 mA. The leakage resistance is 3 V divided by 0.500 mA, or 6.00 k\ensuremath{\Omega}.
+
+\noindent\textbf{Step 2 · Find the resistance seen by the capacitor.}\enspace Deactivate the ideal source by shorting it. The 2 k\ensuremath{\Omega} resistor and the 6 k\ensuremath{\Omega} leakage path are then in parallel. Their equivalent resistance is 1.50 k\ensuremath{\Omega}.
+
+\begin{equation}v(\infty)=V_s\frac{R_{\mathrm{leak}}}{R+R_{\mathrm{leak}}},\qquad \tau=C(R\parallel R_{\mathrm{leak}}).\end{equation}
+
+\noindent\textbf{Step 3 · Recover capacitance.}\enspace The time constant is the product of capacitance and the equivalent resistance. Dividing 45.0 ms by 1.50 k\ensuremath{\Omega} gives 30.0 \ensuremath{\mu}F. Dividing by the series resistor alone would give 22.5 \ensuremath{\mu}F and underestimate the capacitance.
+
+\noindent\textbf{Step 4 · Predict an unused sample.}\enspace One time constant after switching, the voltage should be 3.00(1 − exp(−1)) V, approximately 1.896 V. The source current starts at 2.00 mA and tends to 0.500 mA. Both checks can be made without fitting the two unknown values again.
+
+\begin{courseexercise}A second device reaches 2.40 V with a time constant of 36.0 ms under the same 4 V step and series resistance. Find its leakage resistance and capacitance.\end{courseexercise}

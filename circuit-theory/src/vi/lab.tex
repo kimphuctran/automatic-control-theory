@@ -27,3 +27,15 @@ python3 lab/bridge_record29.py
 Ghi bộ đầu dò, các điện trở còn khả dĩ, cận dưới và cận trên trước can thiệp, mức thay đổi xấu nhất sau can thiệp và điện dẫn tới hạn. Giải thích vì sao làm tròn ngưỡng nghiêm ngặt có thể làm đổi kết luận ngay tại biên.
 
 \noindent\href{https://kimphuctran.github.io/automatic-control-theory/circuit-theory/lab/?lang=vi}{\underline{Thực hành RC}}\quad\href{https://kimphuctran.github.io/resistive-network-certificates/}{\underline{Thực hành mạch cầu}}
+
+\section{Thực hành Colab · Từ số đọc đến quyết định trên mạch cầu}
+
+\href{https://colab.research.google.com/github/kimphuctran/automatic-control-theory/blob/master/circuit-theory/lab/Mach_cau_Ban_ghi_29_VI.ipynb}{\underline{Mở bài mạch cầu trong Colab}}.
+
+\noindent\textbf{1. Nạp dữ liệu.}\enspace Mở notebook và chọn chạy tất cả các ô trong trình đơn Runtime. Tìm năm điện dẫn danh định tính bằng siemens và năm số đọc tương đối ứng với hạt giống 41, bản ghi 29. Số đọc 0,076147 tương ứng khoảng 7,6147\%.
+
+\noindent\textbf{2. Kiểm tra bài toán thuận.}\enspace Xác định hai cực thử và dấu của từng dòng bơm vào nút. Kiểm tra cân bằng dòng thử 1 A và dấu dương của điện trở tương đương tính được. Phân biệt cổng vận hành (0,3) với đầu dò P3 đặt tại (1,3).
+
+\noindent\textbf{3. Dựng lại bảng kết quả.}\enspace Với mỗi bộ đầu dò, ghi các nhánh lỗi còn phù hợp, mức thay đổi tương đối nhỏ nhất và lớn nhất trước can thiệp, rồi cận lớn nhất sau khi mắc thêm 100 mS song song với R3. So sánh giá trị chưa làm tròn với giới hạn vận hành nghiêm ngặt 2,5\%.
+
+\noindent\textbf{4. Nộp kết quả và giải thích.}\enspace Nộp dự đoán ban đầu, ba dòng kết quả đã tái lập và lời giải thích vì sao hai bộ đầu dò cùng cho kết luận cần kiểm tra nhưng có thể dẫn đến các quyết định can thiệp khác nhau. Đổi điện dẫn nhánh mắc thêm một lần, ghi dự đoán trước rồi báo cáo cận mới.

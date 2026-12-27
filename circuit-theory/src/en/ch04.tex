@@ -33,3 +33,23 @@ Both gaps must have the same sign and be measurably different from zero. Late sa
 \begin{courseexercise}Apply a 10 V step to 200 Ω in series with 100 mH, starting at zero current. Find $i_{L}$ after one time constant.\end{courseexercise}
 
 \begin{courseexercise}A discharging capacitor approaches a nonzero reference. Its measured distance from that reference halves in 10 ms. What time constant follows?\end{courseexercise}
+
+\section{Charge redistribution between two capacitors}\label{sec:deep04}
+
+Two ideal capacitors share their lower terminal. The 200 \ensuremath{\mu}F capacitor at node A starts at 6 V; the 100 \ensuremath{\mu}F capacitor at B starts at 0 V. At time zero an ideal switch connects their upper terminals through 300 \ensuremath{\Omega}. Assume no external source, leakage or probe loading. Find the voltage difference and account for lost electrical energy.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\textwidth,height=53mm,keepaspectratio]{deep04-en.pdf}
+\caption{The switch closes at t = 0. The voltages next to A and B apply immediately before closing and are continuous across the switching instant.}\label{fig:deep04}\end{figure}
+
+\noindent\textbf{Step 1 · Conserve total charge.}\enspace No net charge can leave the pair of upper plates. Their initial charge is 200 \ensuremath{\mu}F \ensuremath{\times} 6 V = 1.20 mC. At equilibrium both capacitors reach the same voltage, so the common final voltage is 1.20 mC / 300 \ensuremath{\mu}F = 4 V.
+
+\noindent\textbf{Step 2 · Find the decaying mode.}\enspace Write i = (vA − vB)/R. Then C1 times the derivative of vA equals −i and C2 times the derivative of vB equals +i. Their difference decays with time constant R \ensuremath{\times} C1C2/(C1 + C2) = 20 ms. Immediately after closing, the current is 20 mA from A to B.
+
+\begin{equation}\tau=R\frac{C_1 C_2}{C_1+C_2},\qquad v_A(t)-v_B(t)=[v_A(0)-v_B(0)]e^{-t/\tau}.\end{equation}
+
+\noindent\textbf{Step 3 · Recover both voltages.}\enspace The initial 6 V difference decays to 6/e = 2.207 V at 20 ms. Combine the difference with total charge conservation. The voltages are vA = 4 + (vA − vB)/3 = 4.736 V and vB = 4 − 2(vA − vB)/3 = 2.528 V.
+
+\noindent\textbf{Step 4 · Balance the energy.}\enspace Initial stored energy is 3.60 mJ. Final stored energy is 2.40 mJ. Integrating R times the decaying current squared gives the same 1.20 mJ lost in the resistor. Sharing charge preserves charge while allowing heat to leave the electric field.
+
+\begin{courseexercise}What changes if the resistor doubles to 600 \ensuremath{\Omega} while the initial conditions stay fixed?\end{courseexercise}

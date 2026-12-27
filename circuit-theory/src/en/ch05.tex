@@ -33,3 +33,23 @@ With an independently known inductance of 50 mH, the total series resistance is 
 \begin{courseexercise}Keep the same L and C. Find the critical resistance and classify the response for R = 100 Ω.\end{courseexercise}
 
 \begin{courseexercise}A second circuit has the same known inductance. Its positive peaks halve in 10 ms, from 1.20 to 0.60 V. Estimate its series resistance and capacitance.\end{courseexercise}
+
+\section{Can an overdamped circuit voltage change sign?}\label{sec:deep05}
+
+A 10 \ensuremath{\Omega} resistor, a 100 mH inductor and a 100 \ensuremath{\mu}F capacitor are connected in parallel with no external excitation. At the start of the free response the capacitor holds +1 V and the downward inductor current is zero. Determine whether the node voltage can fall below zero even when both poles are real.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\textwidth,height=53mm,keepaspectratio]{deep05-en.pdf}
+\caption{Source-free parallel RLC circuit. The capacitor sets the initial voltage of all branches; the initial inductor current supplies the second initial condition.}\label{fig:deep05}\end{figure}
+
+\noindent\textbf{Step 1 · Write the node equation.}\enspace Take all three branch currents downwards. KCL gives C times the voltage derivative + v/R + iL = 0. Initially the resistor draws 100 mA, so the capacitor derivative must be −1,000 V/s. Differentiating KCL and using the inductor law gives v″ + v′/(RC) + v/(LC) = 0.
+
+\noindent\textbf{Step 2 · Compute the poles.}\enspace The decay coefficient is 1/(2RC) = 500 per second; the undamped angular frequency is 316.23 rad/s. Solving the quadratic gives two distinct real poles, −112.70 and −887.30 per second. The free response is a weighted sum of their exponentials.
+
+\noindent\textbf{Step 3 · Use both initial conditions.}\enspace Let a and b be the amplitudes of the slow and fast exponentials. The initial voltage gives a + b = 1 V; the initial slope gives −112.70a − 887.30b = −1,000 V/s. The solution is a = −0.14550 V and b = +1.14550 V.
+
+\noindent\textbf{Step 4 · Check the crossing.}\enspace The fast positive term initially dominates, while the slow negative term dominates late. Solving for equal magnitudes gives a single zero crossing at about 2.664 ms. There is no repeated oscillation. The voltage can change sign because the modal amplitudes have opposite signs.
+
+\begin{equation}v(t)=a e^{s_1t}+b e^{s_2t},\qquad t_{v=0}=\frac{\ln(-b/a)}{s_1-s_2}.\end{equation}
+
+\begin{courseexercise}Keep L, C and the initial state fixed but double R to 20 \ensuremath{\Omega}. Classify the response and determine the new initial slope.\end{courseexercise}

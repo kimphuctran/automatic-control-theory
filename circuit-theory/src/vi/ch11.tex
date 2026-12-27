@@ -33,3 +33,23 @@ Cần lưu giá trị cuối chưa chuẩn hóa, mức nguồn và các đặc t
 \begin{courseexercise}Vì sao phải kiểm tra phần dư trước khi kết luận về tụ?\end{courseexercise}
 
 \begin{courseexercise}Với hằng số thời gian thực 100 ms, bản ghi kết thúc ở 600 ms. Tìm mẫu cuối nếu hệ số khuếch đại bằng 1 hoặc 0,85. Giả sử độ lệch và điện áp ban đầu đều bằng không.\end{courseexercise}
+
+\section{Tính ảnh hưởng của điện trở đo dòng trong phép thử RC}\label{sec:deep11}
+
+Bước áp lý tưởng 3,00 V nạp một tụ đã xả hết điện qua điện trở chưa biết và điện trở đo dòng đã hiệu chuẩn 100 \ensuremath{\Omega} mắc nối tiếp. Vôn kế vi sai có trở kháng vào rất lớn đo được 0,300 V trên điện trở đo dòng ngay sau khi đóng mạch. Đường điện áp tụ cho hằng số thời gian 90,0 ms.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\textwidth,height=53mm,keepaspectratio]{deep11-vi.pdf}
+\caption{Vôn kế vi sai đo sụt áp trên điện trở đo dòng. Chính điện trở này cũng làm thay đổi dòng của mạch cần đo.}\label{fig:deep11}\end{figure}
+
+\noindent\textbf{Bước 1 · Đổi số đọc thành dòng điện.}\enspace Với cực tính trên hình, dòng ban đầu hướng về tụ và bằng 0,300 V / 100 \ensuremath{\Omega} = 3,00 mA. Phép đổi đơn vị giả thiết vôn kế có đủ băng thông và dòng điện qua vôn kế không đáng kể.
+
+\noindent\textbf{Bước 2 · Trừ điện trở của dụng cụ.}\enspace Ngay sau khi đóng mạch, điện áp tụ vẫn bằng không. Tổng điện trở nối tiếp bằng 3,00 V / 3,00 mA = 1,00 k\ensuremath{\Omega}. Điện trở cần tìm bằng 1000 − 100 = 900 \ensuremath{\Omega}. Nếu xem dòng đo được như dòng khi chưa lắp điện trở đo, ta ước lượng điện trở cần tìm cao hơn thực tế 11,1\%.
+
+\begin{equation}R=\frac{V_s}{i(0^+)}-R_{\mathrm{sense}},\qquad C=\frac{\tau}{R+R_{\mathrm{sense}}}.\end{equation}
+
+\noindent\textbf{Bước 3 · Tính điện dung theo mạch khi đo.}\enspace Điện trở đo dòng vẫn mắc nối tiếp trong toàn bộ quá trình quá độ. Dùng 1,00 k\ensuremath{\Omega} trong phương trình hằng số thời gian. Kết quả là 90,0 ms / 1,00 k\ensuremath{\Omega} = 90,0 \ensuremath{\mu}F.
+
+\noindent\textbf{Bước 4 · Kiểm tra số đọc tiếp theo.}\enspace Sau 90,0 ms, điện áp dự kiến trên điện trở đo dòng là 0,300 exp(−1) V = 0,110 V. Điện áp tụ dự kiến là 1,896 V. Tổng hai giá trị thấp hơn 3 V vì điện trở 900 \ensuremath{\Omega} cũng có sụt áp.
+
+\begin{courseexercise}Kỹ thuật viên thay điện trở đo dòng bằng loại 50 \ensuremath{\Omega}. Giữ nguyên điện trở cần đo và tụ. Dự báo điện áp đo dòng ban đầu và hằng số thời gian mới.\end{courseexercise}

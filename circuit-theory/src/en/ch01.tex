@@ -33,3 +33,23 @@ This record is compatible with current balance. For example, true currents of 2.
 \begin{courseexercise}Connect 3 kΩ and 6 kΩ in parallel across 9 V. Find the source current and check the power balance.\end{courseexercise}
 
 \begin{courseexercise}A second record gives the same first two readings but 1.81 mA for the last branch. Can the three instrument bounds still explain the discrepancy?\end{courseexercise}
+
+\section{When one voltage source charges another}\label{sec:deep01}
+
+Two ideal DC sources share a return conductor. Their positive terminals connect through a 150 \ensuremath{\Omega} current-limiting resistor. Assume the source voltages stay at 9 V and 6 V during the observation. Determine which source absorbs power and check the energy accounting over ten seconds.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\textwidth,height=53mm,keepaspectratio]{deep01-en.pdf}
+\caption{Opposing DC sources with both positive terminals at the top. The arrow fixes a reference; the voltage difference determines the actual current.}\label{fig:deep01}\end{figure}
+
+\noindent\textbf{Step 1 · Set a current reference.}\enspace Choose the positive current from the 9 V source to the 6 V source. Traverse the loop in that direction. There is a 9 V rise, a resistor drop and a 6 V drop. The two sources oppose each other around the loop.
+
+\noindent\textbf{Step 2 · Compute the current.}\enspace Kirchhoff’s voltage law gives 9 − 150i − 6 = 0 with i in amperes. Hence i = 0.020 A. The positive answer means current enters the positive terminal of the 6 V device.
+
+\begin{equation}I=\frac{V_1-V_2}{R},\qquad P_{R}+P_1+P_2=0.\end{equation}
+
+\noindent\textbf{Step 3 · Assign signed powers.}\enspace The resistor dissipates 150 \ensuremath{\times} 0.020\textsuperscript{2} = 0.060 W. The 6 V device absorbs 6 \ensuremath{\times} 0.020 = 0.120 W. The 9 V source has absorbed power −9 \ensuremath{\times} 0.020 = −0.180 W. This circuit model identifies electrical power at the terminals; it does not specify chemical storage efficiency.
+
+\noindent\textbf{Step 4 · Check over a time window.}\enspace During 10 s the left source delivers 1.80 J. The resistor receives 0.60 J and the right device receives 1.20 J. Their sum recovers the delivered energy independently of the sign labels chosen for power.
+
+\begin{courseexercise}Replace the right-hand 6 V source by a 12 V source of the same polarity. Retain the current arrow. Find the new current and the power absorbed by each source.\end{courseexercise}

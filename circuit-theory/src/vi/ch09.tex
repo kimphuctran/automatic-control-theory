@@ -29,3 +29,23 @@ Có thể thay riêng thời gian tăng trong phần mềm để phân biệt ha
 \begin{courseexercise}Giá trị +0,18 có chứng minh thay tụ sẽ làm điểm giảm đúng 0,18 không?\end{courseexercise}
 
 \begin{courseexercise}Nguồn bước 3 V cấp cho mạch danh định 1 kΩ, 100 µF. So sánh việc tăng R 10\% và tăng C 10\%. Phép đo nào phân biệt được hai can thiệp?\end{courseexercise}
+
+\section{Phân bổ công suất tải cho từng nguồn điện như thế nào?}\label{sec:deep09}
+
+Hai nguồn một chiều lý tưởng độc lập cấp điện cho một nút qua hai điện trở 1 k\ensuremath{\Omega}. Một điện trở 1 k\ensuremath{\Omega} thứ ba nối nút với đất. Đại lượng cần giải thích là công suất tiêu tán trên tải này. Ở trạng thái tham chiếu, đặt điện áp hai nguồn bằng không và giữ nguyên các điện trở nối tiếp.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\textwidth,height=53mm,keepaspectratio]{deep09-vi.pdf}
+\caption{Hai nguồn áp cấp cho một tải chung. Đặt một nguồn về không tương đương nối đầu nguồn đó với đất, vẫn giữ điện trở nhánh 1 k\ensuremath{\Omega}.}\label{fig:deep09}\end{figure}
+
+\noindent\textbf{Bước 1 · Tính công suất thực tế.}\enspace KCL tại nút cho ba lần điện áp nút bằng tổng hai điện áp nguồn. Khi nguồn A bằng 6 V và nguồn B bằng 3 V, điện áp nút bằng 3 V. Công suất tải là 3\textsuperscript{2}/1000 W = 9 mW. Phương trình điện thế nút tuyến tính, nhưng công suất phụ thuộc phi tuyến vào điện áp.
+
+\noindent\textbf{Bước 2 · Xét bốn cấu hình nguồn.}\enspace Khi hai nguồn cùng bằng không, công suất bằng 0 mW. Khi chỉ có A, điện áp nút bằng 2 V và công suất bằng 4 mW. Khi chỉ có B, các giá trị lần lượt là 1 V và 1 mW. Tổng hai công suất riêng là 5 mW. Khi bình phương tổng điện áp, số hạng tương tác đóng góp thêm 4 mW.
+
+\noindent\textbf{Bước 3 · Lấy trung bình theo hai thứ tự bật nguồn.}\enspace Nếu bật A trước, A đóng góp 4 mW. Nếu bật B trước, sau đó bật A, công suất tăng từ 1 lên 9 mW nên phần tăng là 8 mW. Quy tắc Shapley với hai nguồn gán cho A trung bình của hai giá trị này, tức 6 mW. B nhận trung bình của 1 và 5 mW, tức 3 mW.
+
+\begin{equation}\phi_A=\tfrac12[(4-0)+(9-1)]\,\mathrm{mW},\qquad \phi_B=\tfrac12[(1-0)+(9-4)]\,\mathrm{mW}.\end{equation}
+
+\noindent\textbf{Bước 4 · Kiểm tra ý nghĩa của kết quả.}\enspace Hai phần phân bổ cộng lại bằng 9 mW. Khi tắt A từ trạng thái cả hai nguồn cùng hoạt động, công suất giảm 8 mW. Giá trị phân bổ 6 mW phụ thuộc trạng thái tham chiếu và quy tắc lấy trung bình. Giá trị 8 mW trả lời câu hỏi thực nghiệm cụ thể về thao tác tắt nguồn.
+
+\begin{courseexercise}Đặt cả hai nguồn bằng 3 V. Tính công suất khi cùng bật và phần phân bổ cho từng nguồn với cùng trạng thái tham chiếu.\end{courseexercise}

@@ -33,3 +33,23 @@ Bộ số liệu phù hợp với cân bằng dòng. Chẳng hạn, ba dòng th�
 \begin{courseexercise}Hai điện trở 3 kΩ và 6 kΩ mắc song song vào nguồn 9 V. Tìm dòng nguồn và kiểm tra công suất.\end{courseexercise}
 
 \begin{courseexercise}Trong lần đọc thứ hai, hai số đầu giữ nguyên, nhánh cuối cho 1,81 mA. Các cận sai số có còn giải thích được độ lệch?\end{courseexercise}
+
+\section{Khi một nguồn áp cấp điện cho nguồn kia}\label{sec:deep01}
+
+Hai nguồn một chiều lý tưởng dùng chung dây về. Hai cực dương nối qua điện trở hạn dòng 150 \ensuremath{\Omega}. Giả sử điện áp hai nguồn giữ ở 9 V và 6 V trong khoảng quan sát. Hãy xác định nguồn nào nhận công suất và kiểm tra cân bằng năng lượng trong mười giây.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\textwidth,height=53mm,keepaspectratio]{deep01-vi.pdf}
+\caption{Hai nguồn một chiều đối kháng, cực dương cùng ở phía trên. Mũi tên quy định chiều tham chiếu; hiệu điện áp quyết định chiều dòng thực.}\label{fig:deep01}\end{figure}
+
+\noindent\textbf{Bước 1 · Chọn chiều dòng điện.}\enspace Lấy dòng dương từ nguồn 9 V sang nguồn 6 V. Đi quanh vòng theo chiều đó gặp một lần tăng 9 V, một sụt áp trên điện trở và một sụt áp 6 V. Hai nguồn có tác dụng ngược nhau trong vòng kín.
+
+\noindent\textbf{Bước 2 · Tính dòng qua điện trở.}\enspace Định luật điện áp Kirchhoff cho 9 − 150i − 6 = 0, với i tính bằng ampe. Suy ra i = 0,020 A. Dấu dương cho biết dòng đi vào cực dương của phần tử 6 V.
+
+\begin{equation}I=\frac{V_1-V_2}{R},\qquad P_{R}+P_1+P_2=0.\end{equation}
+
+\noindent\textbf{Bước 3 · Gán dấu công suất.}\enspace Điện trở tiêu tán 150 \ensuremath{\times} 0,020\textsuperscript{2} = 0,060 W. Phần tử 6 V nhận 6 \ensuremath{\times} 0,020 = 0,120 W. Công suất nhận của nguồn 9 V bằng −9 \ensuremath{\times} 0,020 = −0,180 W. Kết quả mô tả công suất điện tại đầu cực; muốn tính năng lượng hóa học còn cần hiệu suất lưu trữ.
+
+\noindent\textbf{Bước 4 · Kiểm tra theo thời gian.}\enspace Trong 10 s, nguồn bên trái phát 1,80 J. Điện trở nhận 0,60 J, còn phần tử bên phải nhận 1,20 J. Tổng hai phần bằng năng lượng phát, cho phép kiểm tra lại quy ước dấu.
+
+\begin{courseexercise}Thay nguồn 6 V bên phải bằng nguồn 12 V có cùng cực tính. Giữ chiều mũi tên cũ. Tìm dòng điện mới và công suất nhận của mỗi nguồn.\end{courseexercise}

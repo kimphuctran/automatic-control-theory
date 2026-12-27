@@ -33,3 +33,23 @@ Khi hệ số công suất nhỏ, góc đã gần 90° nên thay đổi góc nh�
 \begin{courseexercise}Mắc tụ lý tưởng song song với tải trên tại 50 Hz. Cần điện dung bao nhiêu để công suất phản kháng tổng bằng 0?\end{courseexercise}
 
 \begin{courseexercise}Ở 60 Hz, các biên độ hiệu dụng và góc pha thực vẫn như cũ. Nếu kênh dòng trễ 50 µs, thiết bị sẽ chỉ bao nhiêu?\end{courseexercise}
+
+\section{Tách công suất của tải khỏi tổn hao đường dây}\label{sec:deep06}
+
+Nguồn hình sin 13 V hiệu dụng, tần số góc 1.000 rad/s, cấp điện qua đường dây gồm điện trở 1 \ensuremath{\Omega} và điện cảm 2 mH nối tiếp. Tải gồm 4 \ensuremath{\Omega} nối tiếp 10 mH. Đầu dò dòng đặt tại nguồn cho đúng dòng tải, nhưng công suất nguồn còn bao gồm phần đường dây. Hãy tính công suất ở từng phần.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\textwidth,height=53mm,keepaspectratio]{deep06-vi.pdf}
+\caption{Đường dây nằm bên trái A và tải nằm bên phải. Dòng đi qua cả hai phần giống nhau, nhưng điện áp đầu cực và công suất nhận khác nhau.}\label{fig:deep06}\end{figure}
+
+\noindent\textbf{Bước 1 · Lập tổng trở.}\enspace Ở tần số góc đã cho, tổng trở đường dây là 1 + j2 \ensuremath{\Omega}, tổng trở tải là 4 + j10 \ensuremath{\Omega}. Tổng trở nối tiếp là 5 + j12 \ensuremath{\Omega}, có độ lớn 13 \ensuremath{\Omega}. Cần phân biệt đầu cực nguồn với đầu tải A.
+
+\noindent\textbf{Bước 2 · Tính dòng và áp tải.}\enspace Độ lớn dòng hiệu dụng là 13/13 = 1 A. So với điện áp nguồn, dòng trễ góc arctan(12/5) = 67,38°. Độ lớn điện áp tải bằng độ lớn của 4 + j10 nhân 1 A, tức 10,77 V hiệu dụng.
+
+\noindent\textbf{Bước 3 · Tách hai loại công suất.}\enspace Với tổng trở thụ động, công suất phức nhận bằng tổng trở nhân bình phương độ lớn dòng hiệu dụng. Đường dây nhận 1 W và 2 var; tải nhận 4 W và 10 var. Nếu chỉ đọc công suất tác dụng tại nguồn sẽ thấy 5 W.
+
+\begin{equation}S_{\mathrm{load}}=|I_{\mathrm{rms}}|^2Z_{\mathrm{load}},\qquad S_{\mathrm{line}}=|I_{\mathrm{rms}}|^2Z_{\mathrm{line}}.\end{equation}
+
+\noindent\textbf{Bước 4 · Đối chiếu ở nguồn.}\enspace Tổng công suất phức bằng 5 + j12 VA, độ lớn 13 VA, đúng bằng 13 V \ensuremath{\times} 1 A. Chênh lệch 1 W giữa công suất tác dụng nguồn và tải chuyển thành nhiệt trên điện trở đường dây.
+
+\begin{courseexercise}Thay cuộn cảm tải 10 mH bằng dây nối tắt lý tưởng, giữ nguyên điện trở tải và đường dây. Tổn hao tác dụng của đường dây thay đổi thế nào?\end{courseexercise}

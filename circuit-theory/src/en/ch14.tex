@@ -20,6 +20,16 @@ To predict one probe, inject 1 A at one endpoint and remove it at the other in t
 
 Allow for one erroneous reading by omitting each selected probe in turn and intersecting the intervals from the remaining probes. Keep all nonempty intersections. Different possible omissions can give disjoint intervals, so averaging their endpoints would introduce unsupported states. For a fixed branch, effective resistance at a given port is nondecreasing as that branch loses conductance. Endpoint evaluations therefore suffice to bound the service change.
 
+\subsection{A hand calculation for the healthy bridge}
+
+Before any fault search, ground node 3 and write the current equations in the order 0, 1, 2. At node 0 the two incident conductances give 1.181660 + 1.107173 = 2.288833 S. A branch between two unknown nodes enters both off-diagonal positions with a minus sign. The five branches give the symmetric matrix below (S).
+
+\begin{equation}G=\begin{pmatrix}2.288833 & -1.181660 & -1.107173 \\ -1.181660 & 3.171678 & -1.139629 \\ -1.107173 & -1.139629 & 3.377597\end{pmatrix},\qquad G\boldsymbol{v}=\boldsymbol{i}.\end{equation}
+
+For the service port, inject 1 A at node 0 and withdraw it at ground. The reduced current vector is (1, 0, 0) A. Solving gives node voltages (0.945102, 0.527365, 0.487741) V. The nominal service resistance is therefore 0.945102 \ensuremath{\Omega}. At node 0, the currents through R1 and R2 are approximately 0.49362 A and 0.50638 A. Their sum returns the injected ampere.
+
+For P3, move the current injection to node 1. The resistance measured at that port is then 0.653057 \ensuremath{\Omega}. Record 29 gives a relative increase of 0.07614673 at P3. Assuming this sensor is good, its reading is compatible with a relative increase between 0.07314673 and 0.07914673 after applying the ±0.003 error bound. If P3 is the bad sensor, the branch test must omit this constraint.
+
 \section{Two probe sets support the same inspection}
 
 With P1, P3 and P4 the admissible branches are R3 and R4. Across their compatible severities, the pre-intervention service change ranges from 3.2960\% to 8.4143\%. With P3, P4 and P5 the same two branches survive, but the upper endpoint falls to 4.8761\%. All states in each set exceed 2.5\%. The evidence for inspection is robust to the ambiguity over both branch and severity.
@@ -43,3 +53,27 @@ The offline laboratory bridge\_record29.py uses the archived readings and nomina
 \caption{Worst compatible post-intervention change and the 2.5\% service limit.}\label{fig:margin}\end{figure}
 
 \begin{courseexercise}Suppose only P1, P3 and P4 are available. Can the engineer report that adding 100 mS will fail on the actual unit? Why does adding P5 change what can be asserted?\end{courseexercise}
+
+\section{Does a shunt with manufacturing tolerance still satisfy the limit?}\label{sec:deep14}
+
+Retain the archived assumptions and readings for record 29, seed 41. The public experiment gives critical shunt conductances of 180.0482 mS for probes P1, P3, P4 and 74.0295 mS for P3, P4, P5. Extend that case by giving the resistor added across R3 a nominal value of 10.0 \ensuremath{\Omega} and a tolerance of ±20\%. This tolerance calculation is a new exercise.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\textwidth,height=53mm,keepaspectratio]{deep14-en.pdf}
+\caption{The service test current flows from node 0 to ground node 3 through the network. The added resistor is in parallel with R3, between nodes 1 and 3.}\label{fig:deep14}\end{figure}
+
+\noindent\textbf{Step 1 · Convert the tolerance to conductance.}\enspace A resistance between 8.00 and 12.0 \ensuremath{\Omega} corresponds to a conductance between 83.3333 and 125 mS. The transformation reverses the endpoints. Increasing the added resistance weakens the parallel correction.
+
+\begin{equation}g_{\min}=\frac{1}{R_{\max}},\qquad g_{\max}=\frac{1}{R_{\min}}.\end{equation}
+
+\noindent\textbf{Step 2 · Identify the joint worst case.}\enspace For each compatible fault, increasing shunt conductance reduces or preserves service resistance in a passive network. The largest post-intervention change over the tolerance interval therefore occurs at 12.0 \ensuremath{\Omega}. Within a compatible fault branch, test its largest allowed conductance loss. The service metric is referenced to the original healthy port resistance, approximately 0.94510 \ensuremath{\Omega}.
+
+\noindent\textbf{Step 3 · Evaluate both probe designs.}\enspace Reusing the record-29 compatible sets and solving the nodal equations at 1/12 S gives worst service changes of 5.5007\% for P1, P3, P4 and 2.2175\% for P3, P4, P5. With a strict 2.5\% limit, the second design retains 0.2825 percentage points of margin even at the weakest permitted shunt.
+
+\noindent\textbf{Step 4 · Check against the critical conductance.}\enspace The minimum installed conductance, 83.3333 mS, exceeds 74.0295 mS but is below 180.0482 mS. This comparison independently explains the two decisions. The numerical guarantee concerns the specified service port and ideal component model. It does not evaluate heating or physical shunt ratings.
+
+\begin{courseexercise}Suppose the same 10.0 \ensuremath{\Omega} part instead has ±40\% tolerance. Can P3, P4, P5 still justify installation for every allowed value?\end{courseexercise}
+
+\subsection*{Laboratory · Reconstruct record 29}
+
+Before running the code, predict which probe set could justify the shunt, even if R3 and R4 both remain plausible. Record your prediction and the reason. \href{https://colab.research.google.com/github/kimphuctran/automatic-control-theory/blob/master/circuit-theory/lab/Bridge_Record29_EN.ipynb}{\underline{Open the bridge notebook in Colab}}. See Appendix~\ref{app:lab} for the submission.

@@ -29,3 +29,23 @@ At one tenth, one and five time constants the magnitudes are 0.271, 1.104 and 0.
 \begin{courseexercise}Does a measured 9.09\% decrease in cutoff establish that R has risen?\end{courseexercise}
 
 \begin{courseexercise}Increase the time constant by 10\% and retain the sample time equal to the original time constant. Compare a first-order estimate with the exact change in voltage.\end{courseexercise}
+
+\section{A bridge sensitivity map that cannot name the faulty arm}\label{sec:deep08}
+
+A 4 V source excites two parallel voltage dividers. All four arms are nominally 1 k\ensuremath{\Omega}. An ideal differential voltmeter reads A minus B. Assume the supply stays constant and exactly one resistor can change at a time. Does a negative differential reading identify which resistor increased?
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\textwidth,height=53mm,keepaspectratio]{deep08-en.pdf}
+\caption{The ideal differential meter reads its left lead relative to its right lead. The nominal values and single-arm changes define the two candidate physical explanations.}\label{fig:deep08}\end{figure}
+
+\noindent\textbf{Step 1 · Establish the reference.}\enspace The left midpoint is A = 4R2/(R1 + R2). The right midpoint is B = 4R4/(R3 + R4). Both are 2 V initially, so the differential output is zero. The meter draws no current between A and B.
+
+\noindent\textbf{Step 2 · Calculate a local physical sensitivity.}\enspace Change only R1. At nominal values, the derivative of A − B with respect to ln(R1) is −4R1R2/(R1 + R2)\textsuperscript{2} = −1 V. Thus a small 10\% fractional increase suggests an output near −100 mV. State explicitly that this is a first-order approximation about balance.
+
+\begin{equation}\frac{\partial(V_A-V_B)}{\partial\ln R_1}=-V_s\frac{R_1 R_2}{(R_1+R_2)^2}.\end{equation}
+
+\noindent\textbf{Step 3 · Test the finite perturbation.}\enspace With R1 = 1.1 k\ensuremath{\Omega}, A falls to 1.90476 V while B stays at 2 V, giving −95.24 mV. Independently increase R4 instead: A remains 2 V and B rises to 2.09524 V. The differential reading is again −95.24 mV.
+
+\noindent\textbf{Step 4 · Select a discriminating measurement.}\enspace The two hypotheses agree on the differential output and have the same local sensitivity sign. Measure the absolute midpoint A relative to ground as a second observation. The predicted A voltages differ by 95.24 mV, so instrument uncertainty should be compared with this separation.
+
+\begin{courseexercise}If the second reading is 1.920 V with a total worst-case uncertainty of ±20 mV, which of these two hypotheses remains compatible?\end{courseexercise}

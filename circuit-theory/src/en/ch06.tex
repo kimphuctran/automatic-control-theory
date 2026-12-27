@@ -33,3 +33,23 @@ A low power factor makes a small phase error important: moving a phase already n
 \begin{courseexercise}Place an ideal capacitor in parallel with this load at 50 Hz. What capacitance makes total reactive power zero?\end{courseexercise}
 
 \begin{courseexercise}At 60 Hz the same RMS amplitudes and true phase apply. If the current channel delay is 50 µs, what does the instrument indicate?\end{courseexercise}
+
+\section{Distinguish load power from feeder loss}\label{sec:deep06}
+
+A sinusoidal source supplies 13 V RMS at angular frequency 1,000 rad/s. Its feeder has a 1 \ensuremath{\Omega} resistance and a 2 mH inductance in series. The load, also in series, consists of 4 \ensuremath{\Omega} and 10 mH. A current probe at the source gives the load current, but the power delivered by the source includes the feeder. Find the power at each boundary.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\textwidth,height=53mm,keepaspectratio]{deep06-en.pdf}
+\caption{The feeder is to the left of A and the load is to its right. The same current traverses both, but their terminal voltages and absorbed powers differ.}\label{fig:deep06}\end{figure}
+
+\noindent\textbf{Step 1 · Write the impedances.}\enspace At this angular frequency, the feeder impedance is 1 + j2 \ensuremath{\Omega} and the load impedance is 4 + j10 \ensuremath{\Omega}. The series total is 5 + j12 \ensuremath{\Omega}, whose magnitude is 13 \ensuremath{\Omega}. This distinguishes the source terminals from load terminal A.
+
+\noindent\textbf{Step 2 · Compute current and terminal voltage.}\enspace The RMS current magnitude is 13/13 = 1 A. Relative to the source voltage the current lags by arctan(12/5) = 67.38°. The load-voltage magnitude is the magnitude of 4 + j10 times 1 A, giving 10.77 V RMS.
+
+\noindent\textbf{Step 3 · Separate real and reactive power.}\enspace For a passive impedance the complex power absorbed is its impedance multiplied by squared RMS current magnitude. The feeder absorbs 1 W and 2 var; the load absorbs 4 W and 10 var. Reading only source active power would give 5 W.
+
+\begin{equation}S_{\mathrm{load}}=|I_{\mathrm{rms}}|^2Z_{\mathrm{load}},\qquad S_{\mathrm{line}}=|I_{\mathrm{rms}}|^2Z_{\mathrm{line}}.\end{equation}
+
+\noindent\textbf{Step 4 · Cross-check at the source.}\enspace Total complex power is 5 + j12 VA, with magnitude 13 VA. This equals 13 V \ensuremath{\times} 1 A. The 1 W difference between source active power and load active power is heating in the feeder resistance.
+
+\begin{courseexercise}Replace the 10 mH load inductor by an ideal short, keeping the load resistance and feeder. What becomes of the real power loss in the feeder?\end{courseexercise}

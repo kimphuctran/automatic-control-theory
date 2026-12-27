@@ -29,3 +29,23 @@ A perturbation that varies rise time alone can distinguish these formulas in sof
 \begin{courseexercise}Does a contribution of +0.18 establish that replacing the capacitor will lower the score by exactly 0.18?\end{courseexercise}
 
 \begin{courseexercise}A nominal 1 kΩ, 100 µF circuit receives a 3 V step. Compare increasing R by 10\% with increasing C by 10\%. Which reading distinguishes these two interventions?\end{courseexercise}
+
+\section{How much load power should each source be credited with?}\label{sec:deep09}
+
+Two independent ideal DC sources feed one node through equal 1 k\ensuremath{\Omega} resistors. A third 1 k\ensuremath{\Omega} resistor connects the node to ground. Consider its dissipated power as the output to explain. In the baseline both source voltages are set to zero with their series resistors still connected.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\textwidth,height=53mm,keepaspectratio]{deep09-en.pdf}
+\caption{Two voltage sources drive a common load. Setting a source to zero grounds its terminal and retains the 1 k\ensuremath{\Omega} series branch.}\label{fig:deep09}\end{figure}
+
+\noindent\textbf{Step 1 · Predict the physical output.}\enspace KCL at the node gives three times its voltage equal to the sum of the two source voltages. With A at 6 V and B at 3 V, the node is at 3 V. The load dissipates 3\textsuperscript{2}/1000 W = 9 mW. The linear node equation produces a nonlinear power response.
+
+\noindent\textbf{Step 2 · Perform the four interventions.}\enspace With both voltages zero the power is 0 mW. With A alone the node is at 2 V and the power is 4 mW. With B alone it is at 1 V and the power is 1 mW. Adding the two individual powers accounts for only 5 mW. The square of the sum contains a 4 mW interaction.
+
+\noindent\textbf{Step 3 · Average over the two source orders.}\enspace If A is switched on first, its contribution is 4 mW. If B is switched on first, adding A changes power from 1 to 9 mW, a contribution of 8 mW. The two-player Shapley allocation averages those increments and assigns A 6 mW. B gets the average of 1 and 5 mW, or 3 mW.
+
+\begin{equation}\phi_A=\tfrac12[(4-0)+(9-1)]\,\mathrm{mW},\qquad \phi_B=\tfrac12[(1-0)+(9-4)]\,\mathrm{mW}.\end{equation}
+
+\noindent\textbf{Step 4 · Check the interpretation.}\enspace The allocations sum to the observed 9 mW. Switching A off from the joint operating point removes 8 mW. Thus its allocated 6 mW describes the specified baseline and ordering rule. The 8 mW answers a different, physically specified switch-off experiment.
+
+\begin{courseexercise}Set both sources to 3 V. Calculate the joint power and each source’s allocation under the same baseline.\end{courseexercise}

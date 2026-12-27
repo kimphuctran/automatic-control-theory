@@ -33,3 +33,23 @@ Mức cắt phải tính so với độ lợi dải thông đo được. Chỉ �
 \begin{courseexercise}Mắc điện trở đo 1 kΩ song song với tụ. Tìm độ lợi một chiều và tần số cắt tính so với độ lợi mới.\end{courseexercise}
 
 \begin{courseexercise}Thay bằng đầu dò có cùng điện trở vào nhưng điện dung chỉ còn 10 pF. Tìm tần số cắt và độ lợi một chiều. Tần số cắt trùng danh định có chứng minh đầu dò là lý tưởng?\end{courseexercise}
+
+\section{Hai tầng RC mắc nối tầng không có bộ đệm}\label{sec:deep07}
+
+Hai điện trở 10 k\ensuremath{\Omega} tạo thành mạch thang từ nguồn lý tưởng qua nút A đến ngõ ra B. Từ mỗi nút xuống đất có một tụ 10 nF. Không có bộ đệm ở A; thiết bị đo tại B có trở kháng vào vô hạn. Hãy tính độ suy hao và kiểm tra xem có thể nhân hai hàm truyền bậc nhất độc lập hay không.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\textwidth,height=53mm,keepaspectratio]{deep07-vi.pdf}
+\caption{Hai tầng chung nút A. Điện trở thứ hai lấy dòng từ tầng đầu ngay cả khi ngõ ra cuối được đo bằng vôn kế lý tưởng.}\label{fig:deep07}\end{figure}
+
+\noindent\textbf{Bước 1 · Bắt đầu từ ngõ ra.}\enspace Giả sử điều kiện đầu bằng không, đặt x = sRC. Dòng qua điện trở thứ hai nạp cho tụ ở B. Phương trình nút B cho VA = (1 + x)VB.
+
+\noindent\textbf{Bước 2 · Tính dòng lấy bởi tầng sau.}\enspace Ở A, dòng từ điện trở thứ nhất chia vào tụ và điện trở thứ hai. Nhân phương trình nút với R được Vin = (2 + x)VA − VB. Thế vào cho H = VB/Vin = 1/(1 + 3x + x\textsuperscript{2}).
+
+\begin{equation}H(s)=\frac{1}{1+3sRC+(sRC)^2}.\end{equation}
+
+\noindent\textbf{Bước 3 · Tính tại một tần số cụ thể.}\enspace Ở đây RC = 100 \ensuremath{\mu}s. Tại tần số góc 1/RC = 10.000 rad/s, x bằng j và mẫu số bằng j3. Độ lợi bằng 1/3, tức −9,54 dB, độ lệch pha −90°. Nếu coi hai tầng độc lập thì tại tần số này lại dự báo độ lợi 1/2. Ở tần số cao hơn nhiều so với cả hai cực, số hạng bình phương chi phối và độ lớn giảm 40 dB mỗi thập kỷ tần số.
+
+\noindent\textbf{Bước 4 · Kiểm tra qua vị trí cực.}\enspace Hai nghiệm của 1 + 3x + x\textsuperscript{2} là (−3 ± \ensuremath{\surd}5)/2. Tần số cực lần lượt khoảng 608 Hz và 4.167 Hz. Tích hai tần số góc cực bằng 1/(RC)\textsuperscript{2}, phù hợp hệ số bậc cao nhất. Hai giá trị R, C bằng nhau vẫn có thể cho hai cực khác nhau.
+
+\begin{courseexercise}Tìm tần số −3,01 dB thực so với độ lợi một chiều. Đặt biến tần số dương y = \ensuremath{\omega}RC.\end{courseexercise}

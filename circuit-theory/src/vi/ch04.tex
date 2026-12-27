@@ -33,3 +33,23 @@ Hai hiệu phải cùng dấu và đủ lớn so với sai số đo. Chọn cả
 \begin{courseexercise}Nguồn bước 10 V cấp mạch nối tiếp 200 Ω và 100 mH, dòng ban đầu bằng 0. Tìm $i_{L}$ tại một τ.\end{courseexercise}
 
 \begin{courseexercise}Tụ đang phóng về một điện áp chuẩn khác không. Khoảng cách điện áp tới mức chuẩn giảm một nửa trong 10 ms. Hằng số thời gian bằng bao nhiêu?\end{courseexercise}
+
+\section{Phân bố lại điện tích giữa hai tụ}\label{sec:deep04}
+
+Hai tụ lý tưởng có chung bản cực dưới. Tụ 200 \ensuremath{\mu}F tại nút A ban đầu ở 6 V, còn tụ 100 \ensuremath{\mu}F tại B ở 0 V. Tại thời điểm không, khóa lý tưởng nối hai bản trên qua điện trở 300 \ensuremath{\Omega}. Giả sử không có nguồn ngoài, dòng rò hoặc tải đo. Hãy tìm hiệu điện áp và cân bằng phần năng lượng điện bị hao hụt.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\textwidth,height=53mm,keepaspectratio]{deep04-vi.pdf}
+\caption{Khóa đóng tại t = 0. Điện áp ghi bên cạnh A và B là các giá trị ngay trước khi đóng khóa và liên tục qua thời điểm chuyển mạch.}\label{fig:deep04}\end{figure}
+
+\noindent\textbf{Bước 1 · Bảo toàn tổng điện tích.}\enspace Không có đường để điện tích tổng cộng thoát khỏi cặp bản trên. Ban đầu điện tích bằng 200 \ensuremath{\mu}F \ensuremath{\times} 6 V = 1,20 mC. Khi cân bằng, hai tụ cùng điện áp nên điện áp cuối bằng 1,20 mC / 300 \ensuremath{\mu}F = 4 V.
+
+\noindent\textbf{Bước 2 · Tìm thành phần quá độ.}\enspace Đặt i = (vA − vB)/R. Tích C1 với đạo hàm của vA bằng −i, còn tích C2 với đạo hàm của vB bằng +i. Hiệu hai điện áp giảm theo hằng số thời gian R \ensuremath{\times} C1C2/(C1 + C2) = 20 ms. Ngay sau khi đóng khóa, dòng bằng 20 mA từ A sang B.
+
+\begin{equation}\tau=R\frac{C_1 C_2}{C_1+C_2},\qquad v_A(t)-v_B(t)=[v_A(0)-v_B(0)]e^{-t/\tau}.\end{equation}
+
+\noindent\textbf{Bước 3 · Tính điện áp từng tụ.}\enspace Sau 20 ms, hiệu 6 V ban đầu giảm còn 6/e = 2,207 V. Kết hợp hiệu điện áp với tổng điện tích, ta được vA = 4 + (vA − vB)/3 = 4,736 V và vB = 4 − 2(vA − vB)/3 = 2,528 V.
+
+\noindent\textbf{Bước 4 · Cân bằng năng lượng.}\enspace Năng lượng điện trường ban đầu bằng 3,60 mJ, cuối cùng còn 2,40 mJ. Tích phân R nhân bình phương dòng quá độ cũng cho 1,20 mJ tiêu tán trong điện trở. Tổng điện tích được bảo toàn, còn một phần năng lượng điện trường đã chuyển thành nhiệt.
+
+\begin{courseexercise}Nếu tăng điện trở lên 600 \ensuremath{\Omega} và giữ nguyên điều kiện đầu, những đại lượng nào thay đổi?\end{courseexercise}

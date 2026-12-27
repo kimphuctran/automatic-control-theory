@@ -33,3 +33,23 @@ Vôn kế chỉ 1,000 V, đồng thời điện áp nút A giảm còn 3,000 V. 
 \begin{courseexercise}Tháo hẳn nhánh 3 kΩ nối tới nguồn 6 V. Điện áp nút và dòng lấy từ nguồn 12 V bằng bao nhiêu?\end{courseexercise}
 
 \begin{courseexercise}Hai điện áp đo được có phân biệt được một vôn kế 1 kΩ song song với điện trở tốt 1 kΩ và một điện trở duy nhất 0,5 kΩ đo bằng vôn kế lý tưởng không?\end{courseexercise}
+
+\section{Nguồn áp nổi và phương pháp siêu nút}\label{sec:deep02}
+
+Nguồn dòng lý tưởng 3 mA bơm dòng vào nút A. Nguồn áp lý tưởng 3 V nối A với B, cực dương ở A. Từ A và B xuống đất lần lượt có điện trở 2 k\ensuremath{\Omega} và 1 k\ensuremath{\Omega}. Hãy tìm điện thế hai nút và dòng qua nguồn áp nổi.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\textwidth,height=53mm,keepaspectratio]{deep02-vi.pdf}
+\caption{Cực dương của nguồn áp nổi 3 V làm A cao thế hơn B. Dòng qua nguồn áp được xác định sau khi giải siêu nút.}\label{fig:deep02}\end{figure}
+
+\noindent\textbf{Bước 1 · Chọn biên của siêu nút.}\enspace Gộp A, B và nguồn áp nối giữa hai nút thành một siêu nút. Các kết nối ra ngoài gồm hai điện trở và nguồn dòng. Dòng qua nguồn áp là dòng nội bộ nên triệt tiêu khi cộng hai phương trình nút.
+
+\noindent\textbf{Bước 2 · Viết cân bằng dòng.}\enspace Dùng đơn vị vôn và kilôôm thì dòng qua các điện trở lần lượt bằng A/2 và B miliampe. Vì vậy A/2 + B = 3. Nếu chỉ dùng phương trình này, ta có cả một họ điện thế khả dĩ.
+
+\begin{equation}\frac{V_A}{2\,\mathrm{k}\Omega}+\frac{V_B}{1\,\mathrm{k}\Omega}=3\,\mathrm{mA},\qquad V_A-V_B=3\,\mathrm V.\end{equation}
+
+\noindent\textbf{Bước 3 · Dùng ràng buộc nguồn áp.}\enspace Cực tính cho phương trình còn thiếu A − B = 3 V. Thế A = B + 3 vào cân bằng dòng được B = 1 V và A = 4 V. Dòng qua cả hai điện trở đều hướng xuống đất.
+
+\noindent\textbf{Bước 4 · Tìm lại dòng nội bộ.}\enspace Ở B, nhánh 1 k\ensuremath{\Omega} lấy 1 mA, được cấp từ A qua nguồn áp. Ở A, 3 mA đi vào và 2 + 1 mA đi ra. Kiểm tra theo công suất: nguồn dòng phát 12 mW, hai điện trở nhận tổng cộng 9 mW, nguồn áp 3 V nhận 3 mW.
+
+\begin{courseexercise}Chỉ đảo chiều nguồn áp, giữ độ lớn 3 V. Điện trở nào sẽ có dòng bằng không?\end{courseexercise}

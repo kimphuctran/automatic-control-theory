@@ -20,6 +20,16 @@ Trong mô hình, để dự báo một phép đo, đặt nguồn dòng thử 1 A
 
 Lần lượt bỏ qua từng đầu dò đã chọn, lấy giao các khoảng của những đầu dò còn lại và giữ mọi giao khác rỗng. Hai giả thuyết về số đọc sai có thể cho hai khoảng rời nhau. Lấy trung bình các đầu mút sẽ đưa thêm trạng thái không có căn cứ. Đối với một nhánh nhất định, điện trở tương đương tại một cổng không giảm khi điện dẫn nhánh suy giảm. Có thể dùng đầu mút để tính cận cho thay đổi tại cổng vận hành.
 
+\subsection{Kiểm tra mạch lành bằng phép tính tay}
+
+Trước khi tìm nhánh lỗi, nối đất nút 3 rồi viết phương trình dòng điện theo thứ tự nút 0, 1, 2. Tại nút 0, tổng điện dẫn của hai nhánh kề là 1,181660 + 1,107173 = 2,288833 S. Mỗi nhánh nối hai nút chưa biết tạo hai phần tử ngoài đường chéo mang dấu âm. Năm nhánh cho ma trận đối xứng dưới đây, đơn vị siemens.
+
+\begin{equation}G=\begin{pmatrix}2{,}288833 & -1{,}181660 & -1{,}107173 \\ -1{,}181660 & 3{,}171678 & -1{,}139629 \\ -1{,}107173 & -1{,}139629 & 3{,}377597\end{pmatrix},\qquad G\boldsymbol{v}=\boldsymbol{i}.\end{equation}
+
+Ở cổng vận hành, bơm 1 A vào nút 0 và rút dòng ở đất. Vectơ dòng rút gọn là (1, 0, 0) A. Giải hệ được các điện thế nút (0,945102; 0,527365; 0,487741) V, suy ra điện trở vận hành danh định bằng 0,945102 \ensuremath{\Omega}. Tại nút 0, dòng qua R1 và R2 lần lượt xấp xỉ 0,49362 A và 0,50638 A. Tổng của chúng bằng dòng bơm vào.
+
+Với P3, chuyển điểm bơm dòng sang nút 1. Điện trở danh định tại cổng đo này là 0,653057 \ensuremath{\Omega}. Ở bản ghi 29, mức tăng tương đối do P3 báo là 0,07614673. Nếu P3 là đầu dò tốt, khi áp dụng giới hạn sai số ±0,003, mức tăng tương đối phù hợp nằm trong khoảng 0,07314673 đến 0,07914673. Khi xét giả thuyết P3 là đầu dò hỏng, phải bỏ ràng buộc này.
+
 \section{Hai bộ đầu dò cùng cho phép yêu cầu kiểm tra}
 
 Với P1, P3 và P4, R3 và R4 đều là vị trí lỗi phù hợp. Mức thay đổi tại cổng vận hành trước can thiệp nằm trong khoảng 3,2960\% đến 8,4143\%. Với P3, P4 và P5, vẫn còn hai vị trí đó nhưng cận trên giảm xuống 4,8761\%. Trong cả hai trường hợp, mọi trạng thái đều vượt 2,5\%. Do vậy có đủ căn cứ yêu cầu kiểm tra dù vị trí và mức độ lỗi chưa được xác định duy nhất.
@@ -43,3 +53,27 @@ Chương trình ngoại tuyến bridge\_record29.py dùng số đọc và điệ
 \caption{Mức thay đổi xấu nhất sau can thiệp và giới hạn vận hành 2,5\%.}\label{fig:margin}\end{figure}
 
 \begin{courseexercise}Chỉ có P1, P3 và P4, kỹ sư có thể khẳng định nhánh 100 mS chắc chắn gây vi phạm trên mạch đang xét không? Giữ thêm P5 thay đổi kết luận thế nào?\end{courseexercise}
+
+\section{Điện trở mắc thêm có dung sai còn bảo đảm giới hạn không?}\label{sec:deep14}
+
+Giữ các giả thiết và số đọc đã lưu của bản ghi số 29, hạt giống 41. Thí nghiệm công khai cho điện dẫn tới hạn 180,0482 mS với P1, P3, P4 và 74,0295 mS với P3, P4, P5. Mở rộng ví dụ bằng cách cho điện trở mắc song song với R3 có giá trị danh định 10,0 \ensuremath{\Omega}, dung sai ±20\%. Phần tính dung sai là bài tập mới.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\textwidth,height=53mm,keepaspectratio]{deep14-vi.pdf}
+\caption{Dòng thử đi từ nút 0 qua mạch về nút đất 3. Điện trở mắc thêm nằm song song với R3, giữa nút 1 và nút 3.}\label{fig:deep14}\end{figure}
+
+\noindent\textbf{Bước 1 · Đổi dung sai điện trở sang điện dẫn.}\enspace Điện trở trong khoảng 8,00 đến 12,0 \ensuremath{\Omega} tương ứng điện dẫn từ 83,3333 đến 125 mS. Phép lấy nghịch đảo làm hai đầu mút đổi chỗ. Khi điện trở mắc thêm tăng, tác dụng hiệu chỉnh của nhánh song song giảm.
+
+\begin{equation}g_{\min}=\frac{1}{R_{\max}},\qquad g_{\max}=\frac{1}{R_{\min}}.\end{equation}
+
+\noindent\textbf{Bước 2 · Tìm tổ hợp bất lợi nhất.}\enspace Với mỗi lỗi phù hợp, tăng điện dẫn nhánh mắc thêm làm điện trở vận hành của mạng thụ động giảm hoặc giữ nguyên. Mức thay đổi lớn nhất trên cả khoảng dung sai do đó xảy ra ở 12,0 \ensuremath{\Omega}. Trên mỗi nhánh lỗi phù hợp, xét mức suy giảm điện dẫn lớn nhất còn được phép. Đại lượng vận hành được so với điện trở ban đầu của cổng trên mạch lành, xấp xỉ 0,94510 \ensuremath{\Omega}.
+
+\noindent\textbf{Bước 3 · Đánh giá hai thiết kế đầu dò.}\enspace Dùng lại các tập trạng thái phù hợp của bản ghi 29 và giải phương trình nút tại điện dẫn 1/12 S, mức thay đổi điện trở vận hành xấu nhất bằng 5,5007\% cho P1, P3, P4 và 2,2175\% cho P3, P4, P5. Với giới hạn nghiêm 2,5\%, bộ thứ hai vẫn còn biên 0,2825 điểm phần trăm ngay khi điện dẫn nhánh mắc thêm thấp nhất.
+
+\noindent\textbf{Bước 4 · Đối chiếu với điện dẫn tới hạn.}\enspace Điện dẫn nhỏ nhất có thể lắp là 83,3333 mS, cao hơn 74,0295 mS nhưng thấp hơn 180,0482 mS. So sánh này giải thích độc lập hai kết luận. Kết quả số chỉ xét cổng vận hành đã chọn trong mô hình linh kiện lý tưởng. Công suất tiêu tán và định mức thực của điện trở mắc thêm cần được xét riêng.
+
+\begin{courseexercise}Nếu cũng là điện trở 10,0 \ensuremath{\Omega} nhưng dung sai ±40\%, bộ P3, P4, P5 còn đủ căn cứ chấp thuận cho mọi giá trị có thể lắp không?\end{courseexercise}
+
+\subsection*{Thực hành · Tái lập bản ghi 29}
+
+Trước khi chạy mã, hãy dự đoán bộ đầu dò nào có thể đủ căn cứ để mắc nhánh song song khi cả R3 và R4 còn là hai vị trí lỗi khả dĩ. Ghi dự đoán và lý do. \href{https://colab.research.google.com/github/kimphuctran/automatic-control-theory/blob/master/circuit-theory/lab/Mach_cau_Ban_ghi_29_VI.ipynb}{\underline{Mở bài mạch cầu trong Colab}}. Xem yêu cầu nộp bài ở Phụ lục~\ref{app:lab}.

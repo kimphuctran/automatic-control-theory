@@ -33,3 +33,23 @@ Nếu hai dòng tải gần bằng nhau, một sai số điện áp nhỏ có th
 \begin{courseexercise}Ở mạch bài 2, tách hai nguồn độc lập. Mỗi nguồn đóng góp bao nhiêu vào điện áp nút?\end{courseexercise}
 
 \begin{courseexercise}Dự báo điện áp với tải 8 kΩ. Nếu đo được 7,6 V và sai số gộp của phép dự báo và phép đo tối đa 0,1 V thì kết quả có đạt yêu cầu?\end{courseexercise}
+
+\section{Mạch tương đương Thévenin có nguồn phụ thuộc}\label{sec:deep03}
+
+Tại cực a, nguồn độc lập 3 mA cấp cho điện trở song song 2 k\ensuremath{\Omega} và nguồn dòng điều khiển bằng điện áp, hướng xuống đất. Dòng nguồn phụ thuộc bằng gv, trong đó v là điện áp cực và g = 0,25 mS. Tải tháo được 4 k\ensuremath{\Omega} cũng nối từ a xuống đất. Tìm mô hình hai cực dùng được khi thay đổi tải.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\textwidth,height=53mm,keepaspectratio]{deep03-vi.pdf}
+\caption{Hình thoi biểu diễn nguồn dòng điều khiển bằng điện áp. Điện áp điều khiển v là điện thế của cực a so với đất.}\label{fig:deep03}\end{figure}
+
+\noindent\textbf{Bước 1 · Hở mạch nhánh tải.}\enspace Chỉ tháo điện trở 4 k\ensuremath{\Omega}. Khi v dương, cả hai nhánh bên trong đều lấy dòng. Điện dẫn nội bằng 0,50 + 0,25 = 0,75 mS. Điện áp hở mạch bằng 3/0,75 = 4 V.
+
+\noindent\textbf{Bước 2 · Đặt điện áp thử.}\enspace Để tìm điện trở ra, đặt nguồn dòng độc lập bằng không, tức hở mạch nhánh nguồn này. Giữ nguồn phụ thuộc hoạt động. Với điện áp thử 1 V tại cổng, điện trở lấy 0,50 mA và nguồn điều khiển lấy 0,25 mA.
+
+\begin{equation}R_{\mathrm{th}}=\frac{V_{\mathrm{test}}}{I_{\mathrm{test}}}=\frac{1}{1/R+g}.\end{equation}
+
+\noindent\textbf{Bước 3 · Lập mạch tương đương.}\enspace Điện trở ra bằng 1/0,75 = 1,333 k\ensuremath{\Omega}. Mạch Thévenin gồm nguồn 4 V nối tiếp điện trở này. Dòng Norton cấp cho dây nối tắt bên ngoài bằng 3 mA.
+
+\noindent\textbf{Bước 4 · Mắc lại tải và kiểm tra.}\enspace Tải 4 k\ensuremath{\Omega} cho điện áp phân áp 3 V. Theo KCL, 3 mA bằng tổng 1,50 mA qua nhánh 2 k\ensuremath{\Omega}, 0,75 mA qua nguồn phụ thuộc và 0,75 mA qua tải. Nếu triệt tiêu nhầm nguồn phụ thuộc thì kết quả sẽ không thỏa phép kiểm tra này.
+
+\begin{courseexercise}Tăng g lên 0,50 mS. Tìm điện áp hở mạch, điện trở ra và điện áp khi mắc tải.\end{courseexercise}

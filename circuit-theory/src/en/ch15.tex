@@ -33,3 +33,23 @@ In a worked design, let the maximum allowable adverse-authorization probability 
 Before the trial, an instructor or test engineer designates who may approve the revision, sets a minimum coverage in each regime and specifies what to do if the audit is inconclusive. Keep the previous rule available. A review record should identify the exact rule version, the protected groups, planned thresholds, observed counts, compatible-state checks and the name of the decision owner. If the population or instruments change materially, revisit the assumptions and collect new evidence.
 
 \begin{courseexercise}The team wants at least 95\% simultaneous confidence for two regime-specific 5\% limits. If no adverse authorizations occur in either regime, do 60 independent units per regime suffice under a Bonferroni allocation? Find the smallest equal group size that meets the risk criterion.\end{courseexercise}
+
+\section{Qualify the independent reference before judging an update}\label{sec:deep15}
+
+In a proposed validation fixture, the healthy service resistance is known independently to be 1.000 \ensuremath{\Omega}. The acceptance criterion for one intervention is a strict change below 2.5\%. An accurately controlled 20.00 mA test current passes through two force leads, each with 10 m\ensuremath{\Omega} resistance, and through the device. Assume a high-impedance sense input and a bounded voltage error of ±0.060 mV.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\textwidth,height=53mm,keepaspectratio]{deep15-en.pdf}
+\caption{A four-terminal resistance measurement keeps the forced current in the two left-hand leads. The independent voltage pair measures at the device terminals.}\label{fig:deep15}\end{figure}
+
+\noindent\textbf{Step 1 · Predict the Kelvin reference.}\enspace If the post-intervention device resistance is 1.020 \ensuremath{\Omega}, the drop at its terminals is 20.40 mV. Independent sense wires attached directly at those terminals carry negligible current, so their series drop is negligible.
+
+\noindent\textbf{Step 2 · Quantify a reference-placement error.}\enspace A voltmeter placed at the current-source terminals would include both force leads. Its ideal reading would be 20.00 mA \ensuremath{\times} 1.040 \ensuremath{\Omega} = 20.80 mV. Against the independently known 1.000 \ensuremath{\Omega} baseline, it would imply a 4.0\% change instead of 2.0\%. The error arises from the reference connection and could mislabel a diagnostic authorization.
+
+\noindent\textbf{Step 3 · Propagate the independent reference uncertainty.}\enspace For a Kelvin reading of 20.40 mV, divide the interval 20.34 to 20.46 mV by 20.00 mA. The compatible device interval is 1.017 to 1.023 \ensuremath{\Omega}, corresponding to an increase of 1.7\% to 2.3\%. The entire interval is below 2.5\%.
+
+\begin{equation}R_{\min}=\frac{V_K-\epsilon_V}{I},\qquad R_{\max}=\frac{V_K+\epsilon_V}{I}.\end{equation}
+
+\noindent\textbf{Step 4 · Write a reference outcome for the audit.}\enspace Record a verified pass together with current, sense terminals, measured voltage and error bounds. If the reference interval straddles the specified limit, follow the prespecified unresolved-outcome procedure. Keeping unresolved cases in the audit record prevents favorable decisions near the boundary from disappearing from the denominator.
+
+\begin{courseexercise}A second device gives 20.48 mV with the same Kelvin instrument and current. What outcome should the reference assign?\end{courseexercise}
