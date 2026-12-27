@@ -60,6 +60,14 @@ body{font-size:15px}header{padding:13px 0}main{width:93%}nav{gap:4px}nav button{
 figure{padding:17px 10px 12px}#chart{height:240px}.results{gap:12px;grid-template-columns:1fr 1fr}.metric+.metric{padding-left:12px}.metric:last-child{grid-column:1/-1;border-left:0;padding:0}
 .line{margin:14px 0 8px}#question{margin-bottom:14px}.caption{font-size:.86rem}.legend{font-size:.8rem}
 }
+/* Shared course typography for the independent, offline-capable pages. */
+:root{--sans:"Liberation Sans",Arial,sans-serif;--serif:"Liberation Serif",Georgia,"DejaVu Serif",serif;--mono:"Liberation Mono",Consolas,monospace}
+body{font-family:var(--sans);font-size:1rem;line-height:1.65}
+h1,h2,h3{font-family:var(--serif);line-height:1.25}
+p,#origins,#edition p,#conclusion{line-height:1.65}
+.kicker,.tag,.counter,.metric strong,.math small{font-family:var(--sans)}
+.math{font-family:var(--serif)}
+pre,code{font-family:var(--mono)}
 </style>
 </head>
 <body>
