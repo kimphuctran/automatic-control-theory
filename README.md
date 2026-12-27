@@ -12,6 +12,8 @@
 
 Predict a result, run the experiment and change one assumption. In your report distinguish a proof, a numerical check and an observation.
 
+**Circuit Theory at Phan Chau Trinh University** · [English lectures](https://kimphuctran.github.io/automatic-control-theory/circuit-theory/) · [Tiếng Việt](https://kimphuctran.github.io/automatic-control-theory/circuit-theory/vi/) · [RC experiment](https://kimphuctran.github.io/automatic-control-theory/circuit-theory/lab/) · [Course sources](circuit-theory/)
+
 ## Teaching, writing and revision history
 
 These lectures were part of the teaching I developed from 2009 to August 2018, before joining ENSAIT in September 2018. After teaching feedback control and industrial automation in Vietnam, I taught Python and machine learning at Université Bretagne Sud. [Teaching record, §1.2.1 (PDF)](https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf#page=22)

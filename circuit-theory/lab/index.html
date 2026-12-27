@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RC step response · Circuit Theory</title>
+<style>
+@font-face{font-family:"Liberation Serif";src:url("../fonts/LiberationSerif-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Liberation Serif";src:url("../fonts/LiberationSerif-Bold.ttf") format("truetype");font-style:normal;font-weight:700;font-display:swap}
+:root{color-scheme:light;--paper:#fbfaf6;--ink:#1d302d;--muted:#4e605c;--teal:#12645b;--rust:#944729;--line:#c8d0c8;--soft:#edf3ee}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:19px/1.53 "Liberation Serif",Georgia,"Times New Roman",serif}
+main,nav{width:min(1110px,100%);margin:auto;padding-inline:clamp(18px,4vw,48px)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px;border-bottom:1px solid var(--line);font-size:1rem}
+nav div{display:flex;align-items:center;gap:13px}
+a{color:var(--teal);text-underline-offset:3px}
+nav a[aria-current]{color:var(--ink);text-decoration:none;font-weight:bold}
+h1,h2,p,figure,dl{margin:0}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.12;letter-spacing:-.02em;margin:.68em 0 .25em}
+h2{font-size:1.35rem;line-height:1.24;margin:0 0 .65em}
+header p{max-width:76ch;color:var(--muted)}
+.work{display:grid;grid-template-columns:minmax(210px,.81fr) minmax(0,1.8fr);gap:clamp(18px,3vw,34px);margin:1.6rem 0 1.2rem}
+.controls{border-left:3px solid var(--teal);padding:.1rem 0 .3rem 1rem}
+label{cursor:pointer}
+.field{margin-bottom:1.15rem}
+.field label,.value-head{display:block;font-weight:bold}
+select,button,input{font:inherit}
+select{max-width:100%;width:100%;margin-top:.18rem;padding:5px 7px;background:white;color:var(--ink);border:1px solid #879891;border-radius:4px}
+.value-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+output{color:var(--teal);font-weight:bold;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;margin:7px 0 0;accent-color:var(--teal);cursor:pointer}
+.check{display:flex;align-items:baseline;gap:8px;margin:.7rem 0}
+input[type=checkbox]{width:1rem;height:1rem;accent-color:var(--teal)}
+:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+.plot{border:1px solid var(--line);background:#fff;padding:.85rem 1rem .7rem}
+.plot h2{margin-bottom:.1rem}
+.keys{display:flex;gap:5px 18px;flex-wrap:wrap;font-size:.95rem;color:var(--muted)}
+.key{display:inline-flex;align-items:center;gap:6px}
+.key:before{display:block;width:25px;border-top:3px solid var(--teal);content:""}
+.key.ref:before{border-top:2px dashed var(--rust)}
+svg{display:block;width:100%;height:auto;margin:.3rem 0}
+svg text{font-family:inherit;fill:var(--ink)}
+figcaption,.note{font-size:1rem;color:var(--muted)}
+.readings{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.8rem 0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+dt{color:var(--muted);font-size:1rem}
+dd{margin:0;font-size:1.4rem;line-height:1.3;font-weight:bold;font-variant-numeric:tabular-nums}
+.explanation{background:var(--soft);border-left:3px solid var(--teal);padding:.9rem 1.05rem;margin:.9rem 0}
+.explanation h2{margin:0 0 .2rem}
+details{border-bottom:1px solid var(--line);padding:.45rem 0 .8rem}
+summary{cursor:pointer;color:var(--teal);font-weight:bold}
+table{width:100%;max-width:620px;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:.7rem}
+th,td{text-align:right;padding:.25rem .4rem;border-bottom:1px solid var(--line)}
+.note{padding:1rem 0 2rem;max-width:90ch}
+@media(max-width:760px){body{font-size:18px}.work{grid-template-columns:1fr}.controls{padding:.1rem 0 .1rem .8rem}.field{margin-bottom:.65rem}.plot{padding:.75rem}.readings{grid-template-columns:1fr 1fr}.readings div:last-child{grid-column:1/-1}nav{font-size:.9rem}}
+@media print{body{background:white;color:black;font-size:11pt}nav{display:none}.work{grid-template-columns:1fr 1.8fr;break-inside:avoid}.plot,.readings,.explanation{break-inside:avoid}.note{padding-bottom:0}input[type=range]{display:none}header+section{margin-top:10px}h1{font-size:26pt}}
+</style>
+</head>
+<body>
+<nav aria-label="Course navigation" id="nav">
+<a id="back" href="../" data-k="back">← Circuit Theory</a>
+<div><a href="?lang=en" lang="en" id="en">English</a><a href="?lang=vi" lang="vi" id="vi">Tiếng Việt</a></div>
+</nav>
+<main>
+<header><h1 data-k="heading">RC step response</h1><p data-k="intro">Apply a 3 V step to an initially discharged capacitor. Compare the selected series RC circuit with a 1 kΩ, 100 µF reference, then decide which component changed.</p></header>
+<section class="work" aria-labelledby="controltitle">
+<div class="controls">
+<h2 id="controltitle" data-k="controls">Set the circuit</h2>
+<div class="field"><label for="preset" data-k="preset">Experiment</label>
+<select id="preset">
+<option value="higherR" data-k="higherR">Increase R</option><option value="higherC" data-k="higherC">Increase C</option>
+<option value="compensated" data-k="compensated">Increase R and reduce C</option>
+<option value="nominal" data-k="nominal">Reference values</option><option value="custom" data-k="custom" disabled>Custom values</option>
+</select></div>
+<div class="field"><div class="value-head"><label for="r" data-k="resistance">Resistance R</label><output id="rval" for="r">1250 Ω</output></div>
+<input type="range" min="500" max="1500" step="10" value="1250" id="r"></div>
+<div class="field"><div class="value-head"><label for="c" data-k="capacitance">Capacitance C</label><output id="cval" for="c">100 µF</output></div>
+<input type="range" min="50" max="150" step="1" value="100" id="c"></div>
+<label class="check" for="reveal"><input id="reveal" type="checkbox"><span data-k="reveal">Measure the initial current</span></label>
+</div>
+<figure class="plot">
+<h2 data-k="chart">Capacitor voltage</h2>
+<div class="keys"><span class="key" data-k="selected">Selected circuit</span><span class="key ref" data-k="reference">Reference</span></div>
+<svg id="plot" role="img" aria-labelledby="graphtitle graphdesc" viewBox="0 0 600 252">
+<title id="graphtitle">Step response of two series RC circuits</title><desc id="graphdesc"></desc>
+<g id="drawing"></g></svg>
+<figcaption id="caption"></figcaption>
+</figure>
+</section>
+<dl class="readings">
+<div><dt data-k="tau">Selected time constant</dt><dd id="tau"></dd></div>
+<div><dt data-k="refTau">Reference time constant</dt><dd>100 ms</dd></div>
+<div><dt data-k="current">Selected initial current</dt><dd id="current"></dd></div>
+</dl>
+<section class="explanation" aria-labelledby="readtitle"><h2 id="readtitle" data-k="interpret">Interpret the measurements</h2><p aria-live="polite" id="result"></p></section>
+<details id="details"><summary data-k="table">Read the plotted values</summary>
+<table><thead><tr><th scope="col" data-k="time">Time (ms)</th><th scope="col" data-k="sv">Selected (V)</th><th scope="col" data-k="rv">Reference (V)</th></tr></thead><tbody id="samples"></tbody></table>
+</details>
+<p class="note" data-k="note">This ideal simulation assumes an instantaneous step, a discharged capacitor and noiseless sensors. The companion Python exercise adds component tolerances and measurement noise and checks the fit before reporting a component diagnosis.</p>
+<noscript><p>Enable JavaScript for the simulation. Bật JavaScript để chạy mô phỏng.</p></noscript>
+</main>
+<script>
+"use strict";
+const words = {
+ en: {
+  title:"RC step response · Circuit Theory",nav:"Course navigation",back:"← Circuit Theory",heading:"RC step response",
+  intro:"Apply a 3 V step to an initially discharged capacitor. Compare the selected series RC circuit with a 1 kΩ, 100 µF reference, then decide which component changed.",
+  controls:"Set the circuit",preset:"Experiment",higherR:"Increase R",higherC:"Increase C",compensated:"Increase R and reduce C",nominal:"Reference values",custom:"Custom values",
+  resistance:"Resistance R",capacitance:"Capacitance C",reveal:"Measure the initial current",chart:"Capacitor voltage",selected:"Selected circuit",reference:"Reference",
+  tau:"Selected time constant",refTau:"Reference time constant",current:"Selected initial current",unmeasured:"Unmeasured",
+  interpret:"Interpret the measurements",table:"Read the plotted values",time:"Time (ms)",sv:"Selected (V)",rv:"Reference (V)",axisTime:"Time (ms)",axisVoltage:"Voltage (V)",
+  note:"This ideal simulation assumes an instantaneous step, a discharged capacitor and noiseless sensors. The companion Python exercise adds component tolerances and measurement noise and checks the fit before reporting a component diagnosis.",
+  graphTitle:"Step response of two series RC circuits",
+  coincide:"The two voltage curves coincide because both circuits have the same RC product.",
+  differ:"The two voltage curves differ. The selected circuit reaches 63.2% of the step after ",
+  ambiguous:"Voltage determines the product RC. For example, both {r1} Ω with {c1} µF and {r2} Ω with {c2} µF give τ = {t} ms. Measure the initial current to distinguish them.",
+  identified:"Using the measured {i} mA, R = 3 V / I(0+) gives {r} Ω. Then C = τ/R gives {c} µF. The reference initial current is 3.00 mA."
+ },
+ vi: {
+  title:"Đáp ứng bước RC · Lý thuyết mạch",nav:"Điều hướng bài giảng",back:"← Lý thuyết mạch",heading:"Đáp ứng bước của mạch RC",
+  intro:"Đặt điện áp bước 3 V vào mạch RC nối tiếp có tụ đã xả. So sánh mạch đang chọn với mạch chuẩn 1 kΩ, 100 µF rồi xác định linh kiện nào đã thay đổi.",
+  controls:"Thiết lập mạch",preset:"Thí nghiệm",higherR:"Tăng R",higherC:"Tăng C",compensated:"Tăng R và giảm C",nominal:"Giá trị danh định",custom:"Giá trị tùy chọn",
+  resistance:"Điện trở R",capacitance:"Điện dung C",reveal:"Đo dòng điện ban đầu",chart:"Điện áp trên tụ",selected:"Mạch đang chọn",reference:"Mạch chuẩn",
+  tau:"Hằng số thời gian của mạch đang chọn",refTau:"Hằng số thời gian của mạch chuẩn",current:"Dòng điện ban đầu của mạch đang chọn",unmeasured:"Chưa đo",
+  interpret:"Giải thích kết quả đo",table:"Xem các giá trị trên đồ thị",time:"Thời gian (ms)",sv:"Mạch đang chọn (V)",rv:"Mạch chuẩn (V)",axisTime:"Thời gian (ms)",axisVoltage:"Điện áp (V)",
+  note:"Mô phỏng lý tưởng dùng nguồn bước tức thời, tụ đã xả hết và cảm biến không có nhiễu. Bài tập Python đi kèm bổ sung dung sai linh kiện và nhiễu đo, đồng thời kiểm tra độ phù hợp của mô hình trước khi kết luận về linh kiện.",
+  graphTitle:"Đáp ứng bước của hai mạch RC nối tiếp",
+  coincide:"Hai đường điện áp trùng nhau vì hai mạch có cùng tích RC.",
+  differ:"Hai đường điện áp khác nhau. Mạch đang chọn đạt 63,2% biên độ bước sau ",
+  ambiguous:"Điện áp xác định tích RC. Chẳng hạn, cả cặp {r1} Ω với {c1} µF và cặp {r2} Ω với {c2} µF đều cho τ = {t} ms. Hãy đo dòng điện ban đầu để phân biệt.",
+  identified:"Với dòng đo {i} mA, R = 3 V / I(0+) cho {r} Ω. Từ C = τ/R suy ra {c} µF. Dòng điện ban đầu của mạch chuẩn là 3,00 mA."
+ }
+};
+const el = id => document.getElementById(id);
+const presets = {higherR:[1250,100],higherC:[1000,125],compensated:[1250,80],nominal:[1000,100]};
+let lang = new URLSearchParams(location.search).get("lang") === "vi" ? "vi" : "en";
+function number(value, digits=2, fixed=false) {
+ return value.toLocaleString(lang === "vi" ? "vi-VN" : "en-US",
+  {minimumFractionDigits:fixed ? digits : 0, maximumFractionDigits:digits, useGrouping:false});
+}
+function voltage(ms,tau) { return 3 * -Math.expm1(-ms/tau); }
+function fill(template, values) { return template.replace(/\{(\w+)\}/g, (_,k) => values[k]); }
+const ns = "http://www.w3.org/2000/svg";
+function element(tag, attributes, contents) {
+ const node = document.createElementNS(ns,tag);
+ Object.entries(attributes).forEach(([name,value])=>node.setAttribute(name,value));
+ if (contents !== undefined) node.textContent=contents;
+ return node;
+}
+function chart(tau) {
+ const svg=el("plot"), drawing=el("drawing"), dict=words[lang];
+ const w=Math.max(254,Math.round(svg.getBoundingClientRect().width)), h=w<370 ? 219 : 252;
+ const left=34,right=w-12,top=31,bottom=h-38;
+ const x=t=>left+(right-left)*t/500, y=v=>bottom-(bottom-top)*v/3;
+ svg.setAttribute("viewBox",`0 0 ${w} ${h}`);
+ const shapes=[];
+ for (const tick of [0,1,2,3]) {
+  shapes.push(element("line",{x1:left,x2:right,y1:y(tick),y2:y(tick),stroke:"#dce2dc"}));
+  shapes.push(element("text",{x:left-8,y:y(tick)+4,"text-anchor":"end","font-size":13},String(tick)));
+ }
+ for (const tick of [0,100,200,300,400,500]) {
+  shapes.push(element("line",{x1:x(tick),x2:x(tick),y1:bottom,y2:bottom+4,stroke:"#566963"}));
+  shapes.push(element("text",{x:x(tick),y:bottom+17,"text-anchor":"middle","font-size":13},String(tick)));
+ }
+ shapes.push(element("path",{d:`M${left} ${top}V${bottom}H${right}`,stroke:"#566963",fill:"none"}));
+ shapes.push(element("text",{x:left,y:16,"font-size":14},dict.axisVoltage));
+ shapes.push(element("text",{x:(left+right)/2,y:h-3,"font-size":14,"text-anchor":"middle"},dict.axisTime));
+ for (const [t,color,width,dash] of [[tau,"#12645b",3.2,"none"],[100,"#944729",1.9,"6 5"]]) {
+  const d=Array.from({length:251},(_,k)=>`${k ? "L":"M"}${x(k*2).toFixed(2)} ${y(voltage(k*2,t)).toFixed(2)}`).join("");
+  shapes.push(element("path",{d,stroke:color,"stroke-width":width,"stroke-dasharray":dash,fill:"none"}));
+ }
+ drawing.replaceChildren(...shapes);
+}
+function refresh() {
+ const r=Number(el("r").value), c=Number(el("c").value), tau=r*c/1000, current=3000/r;
+ const dict=words[lang], revealed=el("reveal").checked;
+ el("rval").textContent=number(r)+" Ω"; el("cval").textContent=number(c)+" µF";
+ el("r").setAttribute("aria-valuetext",el("rval").textContent);
+ el("c").setAttribute("aria-valuetext",el("cval").textContent);
+ el("tau").textContent=number(tau)+" ms";
+ el("current").textContent=revealed ? number(current,2,true)+" mA" : dict.unmeasured;
+ const match=Object.entries(presets).find(([,v])=>v[0]===r && v[1]===c);
+ el("preset").value=match ? match[0] : "custom";
+ const caption=tau===100 ? dict.coincide : dict.differ+number(tau)+" ms.";
+ el("caption").textContent=caption;
+ el("graphtitle").textContent=dict.graphTitle;el("graphdesc").textContent=caption;
+ // Each alternative preserves RC exactly. / Cặp số thay thế luôn giữ nguyên tích RC.
+ const factor=r===1000 ? 1.25 : 0.8;
+ el("result").textContent=revealed ?
+  fill(dict.identified,{i:number(current,4),r:number(r),c:number(c)}) :
+  fill(dict.ambiguous,{r1:number(r),c1:number(c),r2:number(r*factor),c2:number(c/factor),t:number(tau)});
+ const rows=[0,50,100,125,200,500].map(ms=>{
+  const tr=document.createElement("tr");
+  [String(ms),number(voltage(ms,tau),3,true),number(voltage(ms,100),3,true)].forEach((v,i)=>{
+   const cell=document.createElement(i===0 ? "th" : "td");
+   if(i===0)cell.scope="row"; cell.textContent=v;tr.appendChild(cell);
+  });
+  return tr;
+ });
+ el("samples").replaceChildren(...rows);chart(tau);
+}
+function language(next) {
+ lang=next;
+ const d=words[lang];document.documentElement.lang=lang;document.title=d.title;
+ el("nav").setAttribute("aria-label",d.nav);
+ document.querySelectorAll("[data-k]").forEach(node=>{node.textContent=d[node.dataset.k];});
+ el("back").href=lang==="vi" ? "../vi/" : "../";
+ for (const key of ["en","vi"]) {
+  if(key===lang)el(key).setAttribute("aria-current","true");else el(key).removeAttribute("aria-current");
+ }
+ refresh();
+}
+for (const key of ["en","vi"]) el(key).addEventListener("click",event=>{
+ if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
+ event.preventDefault();const url=new URL(location.href);url.searchParams.set("lang",key);
+ history.pushState({}, "",url);language(key);
+});
+addEventListener("popstate",()=>language(new URLSearchParams(location.search).get("lang")==="vi" ? "vi":"en"));
+el("preset").addEventListener("change",()=>{const pair=presets[el("preset").value];if(pair){el("r").value=pair[0];el("c").value=pair[1];refresh();}});
+for(const key of ["r","c","reveal"])el(key).addEventListener("input",refresh);
+language(lang);
+addEventListener("resize",()=>chart(Number(el("r").value)*Number(el("c").value)/1000));
+</script>
+</body></html>

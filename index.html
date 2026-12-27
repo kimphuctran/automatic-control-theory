@@ -265,6 +265,10 @@ function render(local){
 
  const lens={"en": ["Research perspective", "The next feedback loop", "In the closing essay I trace the path from measurement error and control charts to the design of learning updates that engineers can test, limit or stop."], "fr": ["Perspectives de recherche", "La prochaine boucle de rétroaction", "Dans le texte de clôture, je retrace le chemin qui mène des erreurs de mesure et des cartes de contrôle aux mises à jour que les ingénieurs peuvent évaluer, limiter ou suspendre."], "nl": ["Onderzoeksperspectief", "De volgende terugkoppellus", "In het slotessay beschrijf ik hoe mijn werk over meetfouten en regelkaarten leidde tot onderzoek naar modelupdates die ingenieurs kunnen toetsen, begrenzen of stopzetten."], "vi": ["Góc nhìn nghiên cứu", "Vòng phản hồi tiếp theo", "Trong bài viết cuối sách, tôi trình bày mối liên hệ giữa các nghiên cứu ban đầu về sai số đo, biểu đồ kiểm soát và việc thiết kế những bước cập nhật mà kỹ sư có thể kiểm tra, giới hạn hoặc tạm dừng."]}[lang];
  el('origins').insertAdjacentHTML('beforeend','<h3>'+lens[0]+' · '+lens[1]+'</h3><p>'+lens[2]+'</p><a href="'+readerBase+'Automatic_Control_Theory_Student.pdf#page=163">PDF EN</a> · <a href="'+readerBase+'Ly_thuyet_dieu_khien_tu_dong.pdf#page=170">PDF VI</a> · <a href="https://kimphuctran.github.io/HCLM-CAN-WE-TRUST-THE-NEXT-AI-UPDATE/">HCLM</a> · <a href="https://github.com/kimphuctran/directional-mpc">MPC</a> · <a href="https://github.com/kimphuctran/TEX-KNOW">TEX-KNOW</a>');
+ const circuitLink=document.createElement('a');
+ circuitLink.href=lang==='vi'?'circuit-theory/vi/':'circuit-theory/';
+ circuitLink.textContent=lang==='vi'?'Lý thuyết mạch · Đại học Phan Châu Trinh (2026)':'Circuit Theory · Phan Chau Trinh University (2026)';
+ const courseParagraph=document.createElement('p');courseParagraph.append(circuitLink);el('origins').append(courseParagraph);
  el('stability').href='stability.html?lang='+lang;
  el('skip').textContent=t.title;
  el('query').placeholder=t.query;el('query').setAttribute('aria-label',t.query);

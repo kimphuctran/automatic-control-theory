@@ -1,0 +1,464 @@
+\documentclass[openany,nospthms]{SNmono}
+\usepackage[paperwidth=170mm,paperheight=244mm,textwidth=124mm,textheight=191mm,centering,headheight=14pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage[no-math]{fontspec}
+\setmainfont{Liberation Serif}\setsansfont{Liberation Sans}
+\usepackage{amsmath,amssymb,graphicx,array,booktabs,xcolor}
+\usepackage[unicode,hidelinks,bookmarksopen=true]{hyperref}
+\definecolor{ink}{HTML}{173942}\definecolor{teal}{HTML}{006660}
+\definecolor{rulegray}{HTML}{AEC4C1}
+\pagestyle{plain}\raggedbottom
+\setlength{\parindent}{0pt}\setlength{\parskip}{3.3pt}\setlength{\emergencystretch}{2em}
+\newcommand{\head}[1]{{\fontsize{17}{20}\selectfont\bfseries\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\kicker}[1]{{\small\bfseries\color{teal}#1\par}\vspace{3pt}}
+\newcommand{\topic}[1]{\par\vspace{2pt}\noindent\textbf{#1}\enspace}
+\newcommand{\eqn}[1]{\par\vspace{2pt}\begin{center}\color{teal}\ensuremath{\displaystyle #1}\end{center}\vspace{1pt}}
+\newcommand{\entry}[2]{\par\noindent\hyperref[#1]{#2}\hfill\pageref{#1}}
+\newcommand{\chaptermarkid}[2]{\clearpage\phantomsection\label{#1}\pdfbookmark[1]{#2}{bm#1}}
+\urlstyle{same}
+
+
+\hypersetup{pdftitle={Circuit Theory},pdfauthor={Kim Phuc Tran},pdfsubject={From Kirchhoff’s laws to explainable circuit diagnosis}}
+
+\begin{document}
+
+\thispagestyle{empty}
+
+{\Large Kim Phuc Tran\par}\vspace{13mm}
+
+\kicker{Engineering lecture notes}\vspace{3mm}
+
+{\fontsize{30}{35}\selectfont\bfseries\color{ink}Circuit Theory\par}\vspace{4mm}
+
+{\fontsize{15}{19}\selectfont From Kirchhoff’s laws to explainable circuit diagnosis\par}\vspace{13mm}
+
+\includegraphics[width=\linewidth]{figures/08-lab-en.pdf}\par\vspace{2mm}
+
+{\small\color{teal}A voltage trace and a current reading reveal different properties of the same circuit.\par}\vfill
+
+{\large\bfseries Phan Chau Trinh University\par}
+
+English student edition · December 2026
+
+\clearpage\phantomsection\pdfbookmark[1]{Study guide}{bmguide}\kicker{Course orientation}\head{Study guide}
+
+An oscilloscope shows the expected charging curve. Could both components still be out of tolerance? Solve that question first with Kirchhoff’s laws, then choose a second observation and test a diagnostic rule on noisy measurements.
+
+\topic{Teaching and edition history.}These lectures grew out of the Circuit Theory course that Kim Phuc Tran taught at Phan Chau Trinh University in Vietnam. The December 2026 edition revisits the fundamentals and examines research published from 2014 through 2018 on explainable artificial intelligence (XAI) and analog circuit diagnosis. The numerical examples, browser experiment and synthetic Python audit were prepared for the 2026 edition. The historical reading identifies the original application of each method and the circuit question it raises.
+
+\topic{Preparation.}Prerequisites: algebra, derivatives, first-order differential equations and complex numbers. Use a calculator for the numerical checks. The browser lab runs without installation. Python 3.10 or later is sufficient for the noisy experiment.
+
+\vspace{5pt}\par\textbf{What you will be able to do}
+
+\par\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{1.}Write signed node and loop equations and verify the result by balancing power.
+
+\par\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{2.}Predict what a finite load does to a measured voltage or cutoff frequency.
+
+\par\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{3.}Explain which component values a transient identifies and design an additional measurement.
+
+\par\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{4.}Report the coverage of a diagnostic rule and trace a wrong decision back to the data.
+
+\vspace{5pt}\par\textbf{Using the materials}
+
+Work each short problem before consulting the answers at the end. Use the same lesson number to switch languages. The course website provides the slides, browser experiment, Python script, CSV results and editable sources.
+
+\par\href{https://kimphuctran.github.io/automatic-control-theory/circuit-theory/}{\color{teal}\underline{Open the course website}}
+
+\chaptermarkid{contents}{Contents}
+
+\head{Contents}
+
+\vspace{7pt}\par{\color{teal}\bfseries Resistive networks}
+
+\entry{le1}{01\quad Reference directions and Kirchhoff’s laws}
+
+\entry{le2}{02\quad Node-voltage and mesh-current analysis}
+
+\entry{le3}{03\quad Superposition and two-terminal equivalents}
+
+\vspace{7pt}\par{\color{teal}\bfseries Time and frequency response}
+
+\entry{le4}{04\quad First-order RC and RL transients}
+
+\entry{le5}{05\quad RLC circuits and damping regimes}
+
+\entry{le6}{06\quad Phasors and AC power}
+
+\entry{le7}{07\quad Transfer functions, Bode plots and measurement loading}
+
+\vspace{7pt}\par{\color{teal}\bfseries Explaining a prediction, 2014–2018}
+
+\entry{le8}{08\quad Sensitivity and diagnostic rules}
+
+\entry{le9}{09\quad Explaining individual predictions}
+
+\vspace{7pt}\par{\color{teal}\bfseries Diagnostic laboratory, 2026}
+
+\entry{le10}{10\quad Two components, one waveform}
+
+\entry{le11}{11\quad RC diagnostic laboratory}
+
+\entry{le12}{12\quad Reading results and requesting review}
+
+\vspace{6pt}\entry{history}{From circuit teaching to research}
+
+\entry{bridge}{A five-resistor bridge}
+
+\entry{sheet}{After the experiment}
+
+\entry{solutions}{Answers to the exercises}
+
+\entry{refs}{References and further reading}
+
+\chaptermarkid{le1}{01 Reference directions and Kirchhoff’s laws}
+
+\kicker{Lesson 01\enspace /\enspace Resistive networks}
+
+\head{Reference directions and Kirchhoff’s laws}
+
+Choose voltage and current references, write the equations for a closed circuit, and use a power balance to check your answer.
+
+\begin{center}\includegraphics[width=.90\linewidth,height=31mm,keepaspectratio]{figures/01-series.pdf}\par\vspace{1pt}{\fontsize{8.5}{10.5}\selectfont Following the current clockwise gives voltage drops of 4 V and 8 V.\par}\end{center}
+
+\topic{Label the circuit first.}Voltage $u_{\mathrm{AB}}$ is the potential at A minus the potential at B. A current arrow sets a reference direction. A negative answer means the current flows against the arrow. Under the passive sign convention, current enters the terminal labelled positive. A positive value of p = ui then means the element absorbs power.
+
+\topic{Write the two balance equations.}The algebraic sum of currents at a node is zero (KCL). The algebraic sum of potential changes around a closed path is zero (KVL). Crossing a resistor in the direction of current gives a drop Ri. Points joined by ideal wire have the same potential.
+
+\topic{Check the result independently.}Keep a unit on every quantity. Add the signed power of every element, including the source. A positive resistance dissipates Ri² regardless of which direction you gave its current arrow.
+
+\eqn{u_{AB}=v_A-v_B,\quad \sum_k i_k=0,\quad\sum_k\Delta v_k=0,\quad p_R=Ri^2}
+
+\topic{Worked example.}A 12 V source drives 2 kΩ and 4 kΩ in series. KVL gives 12 − (2 + 4)i = 0 with i in mA. The current is 2 mA and the drops are 4 V and 8 V. The resistors absorb 8 mW and 16 mW. The source delivers 24 mW, giving zero net power.
+
+\topic{Try it.}Connect 3 kΩ and 6 kΩ in parallel across 9 V. Find the source current and check the power balance.
+
+\chaptermarkid{le2}{02 Node-voltage and mesh-current analysis}
+
+\kicker{Lesson 02\enspace /\enspace Resistive networks}
+
+\head{Node-voltage and mesh-current analysis}
+
+Find the same node voltage from KCL and from the difference between two mesh currents. Agreement tests the signs in both formulations.
+
+\begin{center}\includegraphics[width=.90\linewidth,height=31mm,keepaspectratio]{figures/02-node.pdf}\par\vspace{1pt}{\fontsize{8.5}{10.5}\selectfont Both voltage sources share the reference node. The 6 kΩ branch belongs to both meshes.\par}\end{center}
+
+\topic{Select a reference node.}Take the bottom wire as 0 V. The unknown node V connects to +12 V through 2 kΩ, to +6 V through 3 kΩ and to ground through 6 kΩ. Direct all three reference currents away from the node. Dividing a voltage in volts by a resistance in kΩ gives current in mA.
+
+\topic{Build the node equation.}Write each branch current as (V − remote potential)/R. A grounded ideal voltage source fixes the potential at its other terminal. If a voltage source joins two unknown nodes, apply KCL to the surrounding supernode and add the source voltage constraint.
+
+\topic{Change to mesh currents.}Place the 12 V source on the left, the 6 V source on the right and 6 kΩ in the middle. Define clockwise I₁ and I₂. The downward current in the shared branch is I₁ − I₂. KVL gives 8I₁ − 6I₂ = 12 and −6I₁ + 9I₂ = −6.
+
+\eqn{\frac{V-12}{2}+\frac{V-6}{3}+\frac V6=0}
+
+\topic{Worked example.}Multiply the node equation by 6 to obtain 3(V − 12) + 2(V − 6) + V = 0, hence V = 8 V. The 12 V branch supplies 2 mA. The other branches draw 2/3 and 4/3 mA. Mesh currents of 2 mA and 2/3 mA give the same V = 6(2 − 2/3) = 8 V.
+
+\topic{Try it.}Completely disconnect the 3 kΩ branch to the 6 V source. Find the node voltage and current drawn from 12 V.
+
+\chaptermarkid{le3}{03 Superposition and two-terminal equivalents}
+
+\kicker{Lesson 03\enspace /\enspace Resistive networks}
+
+\head{Superposition and two-terminal equivalents}
+
+A voltmeter can give a good estimate of the open-circuit voltage even though the real load pulls that voltage down. A Thévenin model quantifies the drop.
+
+\begin{center}\includegraphics[width=.90\linewidth,height=31mm,keepaspectratio]{figures/03-thevenin.pdf}\par\vspace{1pt}{\fontsize{8.5}{10.5}\selectfont Remove the load between a and b to calculate the open-circuit voltage.\par}\end{center}
+
+\topic{Superpose the sources.}In a linear network, calculate each independent source’s contribution to the same voltage or current, then add with signs. Set an independent voltage source to zero with a short, or a current source to zero with an open circuit. Keep dependent sources active. Compute power after combining the voltages or currents.
+
+\topic{Look back from the load terminals.}Remove the load to find the open-circuit voltage $V_{\mathrm{th}}$. Set independent sources to zero and find the resistance $R_{\mathrm{th}}$ looking into the terminals. With dependent sources, apply a test source and divide voltage by current entering the network. The Norton equivalent has $I_{N}$ = $V_{\mathrm{th}}$/$R_{\mathrm{th}}$ in parallel with $R_{\mathrm{th}}$.
+
+\topic{Check two limiting cases.}For a very large load resistance, terminal voltage tends to $V_{\mathrm{th}}$. As the load approaches a short, load current tends to $I_{N}$. Both limits offer quick sign and unit checks.
+
+\eqn{V_L=\frac{V_{\mathrm{th}}R_L}{R_{\mathrm{th}}+R_L},\qquad I_L=\frac{V_{\mathrm{th}}}{R_{\mathrm{th}}+R_L}}
+
+\topic{Worked example.}A 12 V divider has 2 kΩ above and 4 kΩ below its output. Connect the load from output to ground. $V_{\mathrm{th}}$ = 8 V, $R_{\mathrm{th}}$ = 2 \ensuremath{\parallel} 4 = 4/3 kΩ and $I_{N}$ = 6 mA. A 4 kΩ load draws 1.5 mA at 6 V. Check this by reducing the two parallel 4 kΩ resistors to 2 kΩ.
+
+\topic{Try it.}In the circuit from lesson 2, what does each independent source contribute to the node voltage?
+
+\chaptermarkid{le4}{04 First-order RC and RL transients}
+
+\kicker{Lesson 04\enspace /\enspace Time and frequency response}
+
+\head{First-order RC and RL transients}
+
+A switching problem needs three quantities to determine a first-order response. Find the initial state, the final state and the time constant of the circuit after switching.
+
+\begin{center}\includegraphics[width=.90\linewidth,height=31mm,keepaspectratio]{figures/04-step-en.pdf}\par\vspace{1pt}{\fontsize{8.5}{10.5}\selectfont After one time constant, capacitor voltage has covered 63.2\% of its final rise.\par}\end{center}
+
+\topic{Identify the continuous state.}The laws $i_{C}$ = C duC/dt and $u_{L}$ = L diL/dt imply continuity of capacitor voltage and inductor current across a switch event when capacitor current and inductor voltage are finite. Analyse the circuit before switching to obtain the initial state.
+
+\topic{Find the final state and time constant.}At DC steady state, an ideal capacitor is an open circuit and an ideal inductor is a short. In the post-switch circuit, set independent sources to zero and find the equivalent resistance $R_{\mathrm{eq}}$ seen by the storage element. For one capacitor, τ = $R_{\mathrm{eq}}$ C. For one inductor, τ = L/$R_{\mathrm{eq}}$.
+
+\topic{Read a measured waveform.}After one τ, the quantity has travelled about 63.2\% of the distance from its initial to its final value. After five τ, about 0.67\% of the overall change remains. These two landmarks help check time units and estimate τ from data.
+
+\eqn{x(t)=x_\infty+(x_0-x_\infty)e^{-t/\tau},\qquad t\ge0}
+
+\topic{Worked example.}A 5 V step drives an initially uncharged 100 µF capacitor through 10 kΩ. Here τ = 1 s, so $u_{C}$(1 s) = 5(1 − e\textsuperscript{−1}) ≈ 3.16 V. The initial current is 0.5 mA. At 1 s it falls to (5 − 3.16)/10 ≈ 0.184 mA.
+
+\topic{Try it.}Apply a 10 V step to 200 Ω in series with 100 mH, starting at zero current. Find $i_{L}$ after one time constant.
+
+\chaptermarkid{le5}{05 RLC circuits and damping regimes}
+
+\kicker{Lesson 05\enspace /\enspace Time and frequency response}
+
+\head{RLC circuits and damping regimes}
+
+A waveform that overshoots and rings contains dynamics that a single time constant misses. A series RLC circuit predicts both the timing and size of the first peak.
+
+\begin{center}\includegraphics[width=.90\linewidth,height=31mm,keepaspectratio]{figures/05-damping-en.pdf}\par\vspace{1pt}{\fontsize{8.5}{10.5}\selectfont The same L and C give three step responses as the series resistance changes.\par}\end{center}
+
+\topic{Select an output and initial conditions.}Use capacitor voltage v as the output in a series R, L, C circuit. Substitute i = C dv/dt into KVL to obtain LC v″ + RC v′ + v = u. Initial capacitor voltage and inductor current specify both states. If both are zero, v(0) = v′(0) = 0.
+
+\topic{Classify the two roots.}Set α = R/(2L) and ω₀ = 1/√(LC). If α < ω₀, complex-conjugate roots produce decaying oscillations at angular frequency $\omega_{d}$. Equality gives critical damping. For α > ω₀, the free response is a sum of two decaying real exponentials.
+
+\topic{Read the first peak after a step.}For a circuit initially at rest with α < ω₀, the first capacitor-voltage peak occurs at $t_{p}$ = π/$\omega_{d}$. Fractional overshoot is exp(−α$t_{p}$). Measure the excess above the final value and divide it by the step amplitude.
+
+\eqn{\omega_d=\sqrt{\omega_0^2-\alpha^2},\qquad R_{\mathrm{crit}}=2\sqrt{L/C}}
+
+\topic{Worked example.}With R = 20 Ω, L = 0.1 H and C = 100 µF, α = 100 s\textsuperscript{−1}, ω₀ ≈ 316.2 rad/s and $\omega_{d}$ = 300 rad/s. Following a 5 V step, the first peak occurs at 10.47 ms and fractional overshoot is about 35.1\%. Peak voltage is approximately 6.75 V.
+
+\topic{Try it.}Keep the same L and C. Find the critical resistance and classify the response for R = 100 Ω.
+
+\chaptermarkid{le6}{06 Phasors and AC power}
+
+\kicker{Lesson 06\enspace /\enspace Time and frequency response}
+
+\head{Phasors and AC power}
+
+A load can draw substantial current while turning only part of its apparent power into heat. Phasors separate active and reactive power in sinusoidal steady state.
+
+\begin{center}\includegraphics[width=.90\linewidth,height=31mm,keepaspectratio]{figures/06-power.pdf}\par\vspace{1pt}{\fontsize{8.5}{10.5}\selectfont Active and reactive powers are the two legs of the complex power triangle.\par}\end{center}
+
+\topic{Fix the amplitude convention.}Write u(t) = √2 U cos(ωt + θ), where U is the root-mean-square (RMS) value. Its phasor is U\ensuremath{\angle}θ. Peak amplitude equals √2 times the RMS value. Use the same frequency and amplitude convention for all voltages and currents entering a calculation.
+
+\topic{Replace elements by impedances.}With the cosine convention and j² = −1, $Z_{R}$ = R, $Z_{L}$ = jωL and $Z_{C}$ = 1/(jωC). Add impedances in series and admittances 1/Z in parallel. Divide the voltage phasor by impedance to obtain current, including its phase angle.
+
+\topic{Read the power triangle.}Under the passive convention, S = U I* = P + jQ for RMS phasors. The star denotes complex conjugation. P is in W, Q in var, and |S| in VA. Power factor is P/|S|. An inductive load has positive Q and current lagging voltage.
+
+\eqn{\underline S=\underline U\,\underline I^{*},\qquad P=UI\cos\varphi,\quad Q=UI\sin\varphi}
+
+\topic{Worked example.}Apply 100\ensuremath{\angle}0° V RMS to Z = 8 + j6 Ω. With |Z| = 10 Ω and impedance angle 36.87°, current is 10\ensuremath{\angle}−36.87° A. The load absorbs 800 W and 600 var. Apparent power is 1,000 VA and power factor is 0.8 lagging. Verify P = I²R = 10² × 8 = 800 W.
+
+\topic{Try it.}Place an ideal capacitor in parallel with this load at 50 Hz. What capacitance makes total reactive power zero?
+
+\chaptermarkid{le7}{07 Transfer functions, Bode plots and measurement loading}
+
+\kicker{Lesson 07\enspace /\enspace Time and frequency response}
+
+\head{Transfer functions, Bode plots and measurement loading}
+
+A correctly assembled filter can show a different cutoff once an instrument is connected. Include its input impedance in the model to explain the discrepancy.
+
+\begin{center}\includegraphics[width=.90\linewidth,height=31mm,keepaspectratio]{figures/07-filter-en.pdf}\par\vspace{1pt}{\fontsize{8.5}{10.5}\selectfont The exact gain curve crosses −3.01 dB at the unloaded cutoff frequency.\par}\end{center}
+
+\topic{From divider to transfer function.}Connect R from an ideal voltage source to the output, and C from output to ground. With zero initial conditions and an unloaded output, the impedance divider gives H(s) = $V_{\mathrm{out}}$/$V_{\mathrm{in}}$ = 1/(1 + sRC). The pole frequency is 1/(RC) rad/s and the cutoff is $f_{c}$ = 1/(2πRC) Hz.
+
+\topic{Read magnitude and phase.}Substitute s = j2πf. At $f_{c}$, magnitude is 1/√2 of the DC gain and phase is −45°. At sufficiently high frequencies, each tenfold increase in frequency reduces magnitude by approximately 20 dB. Phase approaches −90°.
+
+\topic{Measure both channels.}Measure $V_{\mathrm{in}}$ at the circuit input and $V_{\mathrm{out}}$ across the capacitor simultaneously. Use the same amplitude convention (peak or RMS) for both readings. If the output lags by Δt, its phase is −360° f Δt. Record source and instrument input resistances when comparing data with the model.
+
+\eqn{G_{\rm dB}=20\log_{10}|V_{\rm out}/V_{\rm in}|,\qquad \varphi=-\arctan(f/f_c)}
+
+\topic{Worked example.}For R = 1 kΩ and C = 100 nF, $f_{c}$ ≈ 1.592 kHz. At $f_{c}$ with $V_{\mathrm{in}}$ = 1 V RMS, $V_{\mathrm{out}}$ ≈ 0.707 V and lags by about 78.5 µs, or one eighth of a period. At 10$f_{c}$, |H| = 1/√101 ≈ 0.0995, giving −20.04 dB.
+
+\topic{Try it.}Connect a 1 kΩ measuring resistance across the capacitor. Find DC gain and cutoff relative to the new DC gain.
+
+\chaptermarkid{le8}{08 Sensitivity and diagnostic rules}
+
+\kicker{Lesson 08\enspace /\enspace Explaining a prediction, 2014–2018}
+
+\head{Sensitivity and diagnostic rules}
+
+2014–2015. A changed signal can affect a classifier score and a physical quantity in different ways. Start by naming the output whose sensitivity you want to explain.
+
+\topic{2014 · Which inputs affect a score?.}Simonyan, Vedaldi and Zisserman differentiated a class score with respect to image pixels to produce a saliency map. The ICLR workshop presentation took place in 2014 after a 2013 preprint. The analogous question for a waveform concerns the sensitivity of the score to individual time samples.
+
+\topic{2015 · How is a score distributed?.}Bach and colleagues propagated relevance through image classifiers using LRP. In a waveform application, a sample with high relevance could reflect sensor bias. An engineer needs a check on the measurement channel before assigning a component fault.
+
+\topic{2015 · An application to analog circuits.}Grzechca combined circuit topology, sensitivity functions and fuzzy rules to locate parametric faults and infer the direction of change. For an RC filter, students can derive the physical cutoff sensitivity directly.
+
+\eqn{f_c=\frac{1}{2\pi RC},\qquad \frac{\partial\ln f_c}{\partial\ln R}=-1}
+
+\topic{Worked example.}Hold C fixed and increase R by 10\%. The new cutoff is 1/1.10 = 0.9091 times the original, a 9.09\% decrease. The small-change linear approximation predicts a 10\% decrease.
+
+\topic{Try it.}Does a measured 9.09\% decrease in cutoff establish that R has risen?
+
+\par\smallskip{\small\color{teal}\hyperref[refs]{Primary sources [1–3]}}
+
+\chaptermarkid{le9}{09 Explaining individual predictions}
+
+\kicker{Lesson 09\enspace /\enspace Explaining a prediction, 2014–2018}
+
+\head{Explaining individual predictions}
+
+2016–2018. Three publications suggest three different questions to ask when interpreting a fault score.
+
+\topic{2016 · LIME fits a local approximation.}Ribeiro, Singh and Guestrin fitted a simple model around a prediction, weighting nearby perturbations more heavily. Their examples used text and images. For an RC waveform, vary R and C and simulate the resulting trace so that the local samples obey the circuit equations.
+
+\topic{2017 · SHAP allocates a difference.}Lundberg and Lee attributed the difference between a prediction and a baseline to its features. Specify the output scale and reference population. Correlated quantities such as rise time and time constant can carry overlapping information.
+
+\topic{2018 · Test the explanation itself.}Adebayo and colleagues compared saliency maps before and after randomizing model weights or retraining with shuffled labels. Some methods still produced similar maps. A waveform exercise can repeat these comparisons on the same input trace.
+
+\eqn{f(x)=\phi_0+\phi_1+\phi_2}
+
+\topic{Worked example.}In a teaching example on a linear score scale, a baseline of 0.30 and contributions of +0.18 and −0.04 produce a score of 0.44. The first arithmetic check is that the contributions add up.
+
+\topic{Try it.}Does a contribution of +0.18 establish that replacing the capacitor will lower the score by exactly 0.18?
+
+\par\smallskip{\small\color{teal}\hyperref[refs]{Primary sources [4, 5, 7]}}
+
+\chaptermarkid{le10}{10 Two components, one waveform}
+
+\kicker{Lesson 10\enspace /\enspace Diagnostic laboratory, 2026}
+
+\head{Two components, one waveform}
+
+Application developed for the 2026 edition. When two faults generate the same ideal output, an explanation based solely on that output can identify only a set of possible causes.
+
+\begin{center}\includegraphics[width=.90\linewidth,height=31mm,keepaspectratio]{figures/09-equivalent-en.pdf}\par\vspace{1pt}{\fontsize{8.5}{10.5}\selectfont Both voltage curves coincide. Their initial currents are 3.00 mA and 2.40 mA.\par}\end{center}
+
+\topic{What the voltage measurement reveals.}Apply a 3 V step to a series RC circuit with an initially discharged capacitor. The capacitor voltage depends on the product RC. For every positive scale factor a, the pair (aR, C/a) gives exactly the same response at every time point.
+
+\topic{Choose a measurement that adds information.}Immediately after the step, the initial current is 3/R under the ideal-source and zero-initial-voltage assumptions. The current therefore identifies R. Combining R with the time constant identifies C.
+
+\topic{Design the test.}Tadeusiewicz and Hałgas (2017) studied how to arrange DC and AC diagnostic tests for multiple parametric faults. In this example a cutoff measurement adds another observation of the same RC product.
+
+\eqn{\tau=RC,\qquad I(0^+)=V_s/R,\qquad C=\tau I(0^+)/V_s}
+
+\topic{Worked example.}The pair 1.25 kΩ and 100 µF has the same 125 ms time constant as 1 kΩ and 125 µF. Their initial currents under a 3 V step are 2.40 mA and 3.00 mA, respectively.
+
+\topic{Try it.}Given τ = 100 ms and I(0+) = 2.40 mA, determine both components.
+
+\par\smallskip{\small\color{teal}\hyperref[refs]{Primary sources [6]}}
+
+\chaptermarkid{le11}{11 RC diagnostic laboratory}
+
+\kicker{Lesson 11\enspace /\enspace Diagnostic laboratory, 2026}
+
+\head{RC diagnostic laboratory}
+
+2026 edition. Run python3 rc\_diagnosis.py with Python 3.10 or later. The program generates its own data and uses the standard library.
+
+\begin{center}\includegraphics[width=.90\linewidth,height=31mm,keepaspectratio]{figures/08-lab-en.pdf}\par\vspace{1pt}{\fontsize{8.5}{10.5}\selectfont Measure capacitor voltage over time and the independent initial current.\par}\end{center}
+
+\topic{Generate the observations.}The nominal circuit has R = 1 kΩ, C = 100 µF and a 3 V input step. Generate 121 voltage samples 5 ms apart and an independent initial-current reading. Both components vary uniformly by ±1\% around their scenario values. Gaussian sensor noise has standard deviations of 6 mV and 15 µA.
+
+\topic{Estimate the time constant and inspect residuals.}Linearly interpolate the first crossing of 3(1 − e\textsuperscript{−1}) V to estimate τ. Reconstruct the entire ideal voltage trace. Request review if the crossing is missing or the root mean square voltage error exceeds 20 mV.
+
+\topic{Apply transparent component rules.}Estimate R from the initial current and C from τ/R. Deviations up to 8\% from nominal count as normal. At 12\% or more, report the component and the direction of deviation. Values between the thresholds trigger review.
+
+\eqn{R=V_s/I(0^+),\qquad C=\tau/R}
+
+\topic{Worked example.}For the first high-R case, the measured current is 2.3764 mA and the estimated time constant is 124.08 ms. This gives 1262.4 Ω and 98.29 µF with a voltage error of 5.21 mV. The rule flags high R.
+
+\topic{Try it.}Why check the residual before reporting a capacitor fault?
+
+\chaptermarkid{le12}{12 Reading results and requesting review}
+
+\kicker{Lesson 12\enspace /\enspace Diagnostic laboratory, 2026}
+
+\head{Reading results and requesting review}
+
+2026 edition. Count how often the system issues a component diagnosis, how often that diagnosis agrees with the prescribed action, and how much work is referred for review.
+
+\topic{Six test groups.}Seed 2026 produces 20 units per group. Four groups have component labels: nominal, R increased by 25\%, C increased by 25\%, and R increased by 25\% with C reduced by 20\%. The prescribed action for a voltage gain of 0.85 and a borderline 10\% rise in R is review.
+
+\topic{Reproducible results.}With voltage and initial current, all 80 units in the first four groups receive their scenario label. All 20 gain-error cases and 19 of 20 borderline cases go to review. One borderline unit receives a high-R diagnosis. With voltage alone, all 120 units go to review.
+
+\topic{Student report.}Use --csv results.csv to save each estimate and decision reason. Locate the borderline unit labeled high R and compare its estimated deviation with the threshold. For hardware measurements, thresholds require validation against component tolerances and instrument accuracy.
+
+\eqn{81/120=67.5\%,\qquad 80/81\approx98.8\%}
+
+\topic{Worked example.}Coverage is 67.5\%. Among the issued component diagnoses, 98.8\% agree with the action prescribed for their scenario. These results describe the specified simulation.
+
+\topic{Try it.}What information is lost if the report gives only 80/81?
+
+\chaptermarkid{history}{From circuit teaching to research}\kicker{Teaching and research chronology}\head{From circuit teaching to research}
+
+\vspace{5pt}\par\textbf{Electrical engineering teaching, 2009–2013}\par Kim Phuc Tran taught in the electrical engineering programme at Phan Chau Trinh University. His habilitation memoir records his appointment from December 2009 to May 2013. Circuit Theory belongs to this part of his teaching career.
+
+\vspace{5pt}\par\textbf{An instrumentation project, 2010–2011}\par As principal investigator, Tran led the university project to design a campus anti-theft system using infrared sensors and microelectronic circuits. It provides an early setting for the first question of this course: what electrical quantity does a sensor actually measure?
+
+\vspace{5pt}\par\textbf{From measurement to explanation, 2014–2018}\par Lessons 8–9 revisit published methods for explaining predictions and the use of fuzzy rules in analog circuit diagnosis. In a study published online in 2016 and in print in 2017, Tran, Castagliola and Balakrishnan examined how measurement error and repeated readings affect a Shewhart median chart. Lesson 12 asks a related practical question: when should we repeat a circuit measurement? In 2017–2018, Tran’s teaching of Python and machine learning at Université Bretagne Sud and his Smart Factory 4.0 postdoctoral work added a computational dimension to his engineering teaching.
+
+\vspace{5pt}\par\textbf{A decision under ambiguity, December 2026}\par Kim Duc Tran and Kim Phuc Tran examine which tests can justify a decision when the identity of a faulty resistor remains ambiguous. The public replication package is dated 18 December 2026. Its repository supplies the code and synthetic measurements for the research manuscript. The next page works through one record.
+
+{\small\href{https://doi.org/10.1002/qre.2087}{\color{teal}Tran, Castagliola, Balakrishnan · DOI 10.1002/qre.2087}}
+
+\vfill{\small Historical records\par\href{https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf}{\color{teal}Habilitation memoir, section 1.2.1}\quad\href{https://sites.google.com/view/kim-phuc-tran}{\color{teal}Author’s teaching and project record}}
+
+\chaptermarkid{bridge}{A five-resistor bridge}\kicker{Research case · Kim Duc Tran and Kim Phuc Tran}\head{A five-resistor bridge}
+
+Inspection and intervention answer different questions. In simulated bridge record 29, allow one probe reading to be erroneous. For each retained probe set, keep every fault scenario consistent with the observations and this error budget. Both sets below justify inspection.
+
+\topic{Proposed intervention.}An ideal 100 mS shunt across R3 corresponds to a 10 Ω resistor in parallel. For each compatible state, calculate the service-resistance change after adding the shunt, then take the worst change. The required upper limit is 2.5\%.
+
+\begin{center}\begin{tabular}{@{}lrr@{}}\toprule Retained probes & Worst change & Limit\\\midrule P1, P3, P4 & 4.96\% & 2.5\% \\ P3, P4, P5 & 1.72\% & 2.5\% \\\bottomrule\end{tabular}\end{center}
+
+\topic{Discuss.}Which set supports the proposed shunt? What can you conclude when the first set fails this test?
+
+\topic{Decision.}P3, P4 and P5 certify the 100 mS action: even the worst compatible state stays below the limit by 0.78 percentage points. For P1, P3 and P4 the worst case exceeds the limit by 2.46 points. Inspection is still justified, but the available readings leave an adverse state possible. These conclusions apply to the ideal synthetic bridge and the specified error model.
+
+\vfill{\small Kim Duc Tran and Kim Phuc Tran (2026). \emph{Test Selection and Decision Certificates for Resistive Networks With Ambiguous Faults}. Research manuscript.\par\href{https://github.com/kimphuctran/resistive-network-certificates}{\color{teal}Replication materials}\quad\href{https://kimphuctran.github.io/resistive-network-certificates/}{\color{teal}Interactive bridge}}
+
+\chaptermarkid{sheet}{After the experiment}\kicker{Laboratory worksheet}\head{After the experiment}
+
+\topic{1. Predict before simulating.}For the nominal 1 kΩ and 100 µF, mark the 3 V step response at 100 ms. Now increase R by 25\% and decrease C by 20\%. Sketch both voltage curves and predict their initial currents before revealing the reading.
+
+\topic{2. Interrogate the measurement.}Use the browser to overlay both curves. Their identical product gives 100 ms and about 1.896 V at that instant. The currents are 3.00 mA and 2.40 mA. State the assumptions about the source, capacitor initial voltage and sensor that make the distinction possible.
+
+\topic{3. Audit the error.}Run the Python script with --csv results.csv. In borderline unit 7 the measured current is 2.67554 mA. The fitted R is 1121.27 Ω (+12.13\%), while the simulated true R is 1106.67 Ω (+10.67\%). Explain why a threshold of 12\% gives the wrong action. Discuss the cost of a repeat reading.
+
+\topic{What to submit.}One labelled circuit, a two-row prediction table, one calculation showing non-identifiability and a short account of the erroneous decision. Report 81/120 coverage separately from 80/81 agreement among issued diagnoses.
+
+\vfill\href{https://kimphuctran.github.io/automatic-control-theory/circuit-theory/lab/?lang=en}{\color{teal}\underline{Open the RC experiment}}
+
+\chaptermarkid{solutions}{Answers to the exercises 1–6}\kicker{Worked solutions}\head{Answers to the exercises 1–6}
+
+\vspace{4pt}\par\textbf{\hyperref[le1]{01\quad Reference directions and Kirchhoff’s laws}}\par The branches draw 3 mA and 1.5 mA. The source delivers 4.5 mA. Its 40.5 mW equals 27 + 13.5 mW dissipated.
+
+\vspace{4pt}\par\textbf{\hyperref[le2]{02\quad Node-voltage and mesh-current analysis}}\par The remaining 2 kΩ and 6 kΩ form a divider. The current is 12/8 = 1.5 mA and the node voltage is 9 V.
+
+\vspace{4pt}\par\textbf{\hyperref[le3]{03\quad Superposition and two-terminal equivalents}}\par The 12 V source alone gives 6 V. The 6 V source alone gives 2 V. Their sum is 8 V. The series resistor of each source stays in circuit when that source is set to zero.
+
+\vspace{4pt}\par\textbf{\hyperref[le4]{04\quad First-order RC and RL transients}}\par τ = 0.1/200 = 0.5 ms. The final current is 50 mA. After 0.5 ms, $i_{L}$ ≈ 0.632 × 50 = 31.6 mA.
+
+\vspace{4pt}\par\textbf{\hyperref[le5]{05\quad RLC circuits and damping regimes}}\par $R_{\mathrm{crit}}$ = 2√(0.1/0.0001) ≈ 63.25 Ω. At 100 Ω, α = 500 s\textsuperscript{−1} > ω₀, so the circuit is overdamped.
+
+\vspace{4pt}\par\textbf{\hyperref[le6]{06\quad Phasors and AC power}}\par The capacitor must draw −600 var. Since $Q_{C}$ = −ωCU², C = 600/(2π × 50 × 100²) ≈ 191 µF. Source current then becomes 800/100 = 8 A.
+
+\chaptermarkid{solutionsB}{Answers to the exercises 7–12}\kicker{Worked solutions}\head{Answers to the exercises 7–12}
+
+\vspace{4pt}\par\textbf{\hyperref[le7]{07\quad Transfer functions, Bode plots and measurement loading}}\par The divider gives a gain of 0.5. The resistance seen by C is 1 kΩ \ensuremath{\parallel} 1 kΩ = 500 Ω. The cutoff rises to about 3.183 kHz.
+
+\vspace{4pt}\par\textbf{\hyperref[le8]{08\quad Sensitivity and diagnostic rules}}\par The data are ambiguous. A 10\% rise in C alone gives the same cutoff. Add an independent measurement.
+
+\vspace{4pt}\par\textbf{\hyperref[le9]{09\quad Explaining individual predictions}}\par A contribution to a prediction gives no such intervention effect. Establish the effect with a physical intervention model or a controlled substitution.
+
+\vspace{4pt}\par\textbf{\hyperref[le10]{10\quad Two components, one waveform}}\par R = 3/0.00240 = 1.25 kΩ. C = 0.100/1250 = 80 µF. The two deviations cancel in the voltage trace, mimicking the nominal 1 kΩ, 100 µF circuit.
+
+\vspace{4pt}\par\textbf{\hyperref[le11]{11\quad RC diagnostic laboratory}}\par A voltage-channel gain error can shift the threshold crossing. A large residual indicates that the measurement model needs review.
+
+\vspace{4pt}\par\textbf{\hyperref[le12]{12\quad Reading results and requesting review}}\par It omits the 39 units referred for review, or 32.5\% of the total. Their measurement time matters when planning an inspection.
+
+\chaptermarkid{refs}{References and further reading}\kicker{Bibliography}\head{References and further reading}
+
+\vspace{3pt}\par\hangindent=1.65em\hangafter=1\makebox[1.65em][l]{[1]}K. Simonyan, A. Vedaldi, A. Zisserman (2014). \href{https://www.robots.ox.ac.uk/~vgg/publications/2014/Simonyan14a/}{\color{teal}Deep Inside Convolutional Networks: Visualising Image Classification Models and Saliency Maps}.
+
+\vspace{3pt}\par\hangindent=1.65em\hangafter=1\makebox[1.65em][l]{[2]}S. Bach, A. Binder, G. Montavon, F. Klauschen, K.-R. Müller, W. Samek (2015). \href{https://doi.org/10.1371/journal.pone.0130140}{\color{teal}On Pixel-Wise Explanations for Non-Linear Classifier Decisions by Layer-Wise Relevance Propagation}.
+
+\vspace{3pt}\par\hangindent=1.65em\hangafter=1\makebox[1.65em][l]{[3]}D. E. Grzechca (2015). \href{https://doi.org/10.1515/eletel-2015-0010}{\color{teal}Construction of an Expert System Based on Fuzzy Logic for Diagnosis of Analog Electronic Circuits}.
+
+\vspace{3pt}\par\hangindent=1.65em\hangafter=1\makebox[1.65em][l]{[4]}M. T. Ribeiro, S. Singh, C. Guestrin (2016). \href{https://doi.org/10.1145/2939672.2939778}{\color{teal}“Why Should I Trust You?”: Explaining the Predictions of Any Classifier}.
+
+\vspace{3pt}\par\hangindent=1.65em\hangafter=1\makebox[1.65em][l]{[5]}S. M. Lundberg, S.-I. Lee (2017). \href{https://papers.nips.cc/paper_files/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html}{\color{teal}A Unified Approach to Interpreting Model Predictions}.
+
+\vspace{3pt}\par\hangindent=1.65em\hangafter=1\makebox[1.65em][l]{[6]}M. Tadeusiewicz, S. Hałgas (2017). \href{https://doi.org/10.1007/s10836-017-5650-4}{\color{teal}A Systematic Method for Arranging Diagnostic Tests in Linear Analog DC and AC Circuits}.
+
+\vspace{3pt}\par\hangindent=1.65em\hangafter=1\makebox[1.65em][l]{[7]}J. Adebayo, J. Gilmer, M. Muelly, I. Goodfellow, M. Hardt, B. Kim (2018). \href{https://proceedings.neurips.cc/paper_files/paper/2018/hash/294a8ed24b1ad22ec2e7efea049b8737-Abstract.html}{\color{teal}Sanity Checks for Saliency Maps}.
+
+\vspace{3pt}\par\hangindent=1.65em\hangafter=1\makebox[1.65em][l]{[8]}A. Agarwal, J. Lang · MIT OpenCourseWare (2007). \href{https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/}{\color{teal}Circuits and Electronics (6.002)}.
+
+\vfill\textbf{Course materials}\par\href{https://kimphuctran.github.io/automatic-control-theory/circuit-theory/}{\underline{Bilingual course website}}\quad\href{https://github.com/kimphuctran/automatic-control-theory/tree/master/circuit-theory}{\underline{GitHub}}
+
+\end{document}

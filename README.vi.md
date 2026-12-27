@@ -12,6 +12,8 @@
 
 Dự đoán kết quả, chạy thí nghiệm rồi thay đổi một giả thiết. Trong báo cáo, phân biệt chứng minh, kiểm tra bằng số và quan sát thực nghiệm.
 
+**Lý thuyết mạch tại Đại học Phan Châu Trinh** · [Bài giảng tiếng Việt](https://kimphuctran.github.io/automatic-control-theory/circuit-theory/vi/) · [English](https://kimphuctran.github.io/automatic-control-theory/circuit-theory/) · [Thực hành RC](https://kimphuctran.github.io/automatic-control-theory/circuit-theory/lab/?lang=vi) · [Học liệu](circuit-theory/)
+
 ## Lịch sử giảng dạy, biên soạn và biên tập
 
 Học phần này thuộc chương trình giảng dạy mà tôi từng bước xây dựng từ năm 2009 đến hết tháng 8 năm 2018. Sau khi dạy lý thuyết điều khiển và tự động hóa công nghiệp ở Việt Nam, tôi dạy Python và học máy tại Université Bretagne Sud. Tháng 9 năm 2018, tôi bắt đầu công tác tại ENSAIT. [Quá trình giảng dạy, mục 1.2.1 (PDF)](https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf#page=22)
