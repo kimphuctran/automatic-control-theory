@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital control · Kim Phuc Tran</title>
+<style>
+:root{--ink:#10283c;--paper:#f7f6f1;--teal:#006c77;--rust:#ae4421;--line:#c8d2cf;--muted:#465d68;--mint:#72e0ce;--orange:#ffac75;--serif:Georgia,'Times New Roman',serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 'Segoe UI',Helvetica,Arial,sans-serif}
+a{color:var(--teal);font-weight:650;text-underline-offset:.2em}
+button,input{font:inherit;color:inherit;cursor:pointer}
+button{border:1px solid var(--line);border-radius:4px;background:transparent;padding:.34rem .68rem;font-weight:650;font-size:.86rem}
+button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+button[aria-pressed=false]:hover{background:#e2ede9}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d76d35;outline-offset:3px}
+.wrap{width:min(1120px,91%);margin:auto}
+.top,nav,footer,.row,.presets,.end,.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top{padding:14px 0}.top a{text-decoration:none}nav,.presets{gap:4px}nav button{border-color:transparent}
+header{background:var(--ink);color:#fff;padding:22px 0 25px}
+header .wrap{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px}
+.kicker{font-weight:700;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mint)}
+h1,h2,p{margin:0}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.13;letter-spacing:-.03em}
+h1{font-size:clamp(2rem,4.4vw,3.55rem);margin:.12em 0}
+header p{color:#d6e5e9;max-width:65ch}
+header .eq{font-size:clamp(1.12rem,2.1vw,1.65rem);color:var(--orange)}
+.eq{font:500 1.15rem/1.45 var(--serif);white-space:nowrap}sub,sup{line-height:0}
+.controls{display:grid;grid-template-columns:minmax(240px,1fr) auto;gap:24px;padding:17px 0}
+.row label{font-weight:650}.row output{font:700 1.25rem var(--mono);color:var(--teal)}
+input{width:100%;margin:1px 0 0;accent-color:var(--teal);height:22px}
+.presets{justify-content:flex-start}.presets button{font-family:var(--mono)}
+legend,.end,.small,footer{font-size:.86rem;color:var(--muted)}
+fieldset{padding:0;margin:0;border:0;min-width:0}legend{padding:0 0 6px}
+.keys,.charts{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.keys{border-block:1px solid var(--line);padding:13px 0}
+.mode strong{font-size:1.05rem}.mode:first-child strong{color:var(--teal)}.mode:last-child strong{color:var(--rust)}
+.val{font:500 .92rem/1.5 var(--mono);margin-top:4px}
+.badge{font-size:.86rem;font-weight:650}.badge[data-state="0"]{color:var(--teal)}.badge[data-state="2"]{color:var(--rust)}
+.charts{grid-template-columns:minmax(0,37fr) minmax(0,63fr);margin:18px 0}
+h2{font-size:1.66rem}
+figure{margin:0;min-width:0}
+svg{display:block;width:100%;font-family:'Segoe UI',Helvetica,Arial,sans-serif;overflow:visible}
+#plane{max-width:420px;margin:auto}
+figcaption{font-size:.9rem;color:var(--muted)}
+.head{min-height:36px}.head button{font-size:.75rem;padding:.25rem .55rem}
+.hint{background:#e5efeb;border-left:3px solid var(--teal);padding:.8rem 1rem;margin:10px 0 18px;font-size:1rem}
+details{border-block:1px solid var(--line);padding:.9rem 0}summary{cursor:pointer;font-weight:650;color:var(--teal)}
+details p{max-width:82ch;margin-top:12px}
+footer{padding:20px 0 30px}
+@media(max-width:830px){header .wrap,.controls{grid-template-columns:1fr;gap:8px}.charts{grid-template-columns:1fr}.keys{gap:12px}.charts figure:first-child{border-bottom:1px solid var(--line);padding-bottom:12px}.head{margin-bottom:5px}}
+@media(max-width:590px){.keys{grid-template-columns:1fr}.mode+.mode{border-top:1px solid var(--line);padding-top:10px}.top{padding:10px 0}.wrap{width:92%}.top a{font-size:.9rem}nav button{padding:5px 7px}.val{font-size:.81rem}h2{font-size:1.4rem}.top,.row{gap:5px}header{padding:15px 0}.presets button{padding:.32rem .55rem}}
+</style>
+</head>
+<body>
+<div class="wrap top">
+<a id="back" href="index.html">← <span data-t="back"></span></a>
+<nav>
+<button lang="en" aria-label="English" data-lang="en">EN</button>
+<button lang="fr" aria-label="Français" data-lang="fr">FR</button>
+<button lang="nl" aria-label="Nederlands" data-lang="nl">NL</button>
+<button lang="vi" aria-label="Tiếng Việt" data-lang="vi">VI</button>
+</nav>
+</div>
+<header><div class="wrap"><div>
+<div class="kicker">Kim Phuc Tran · <span data-t="lab"></span></div>
+<h1 data-t="title"></h1><p data-t="intro"></p></div>
+<div class="eq">x<sub>k+1</sub> = 1.2 x<sub>k</sub> + u<sub>k</sub></div>
+</div></header>
+<main class="wrap">
+<section class="controls">
+<div><div class="row"><label for="gain" data-t="gain"></label><output id="readout" for="gain"></output></div>
+<input type="range" min="0" max="2.4" step=".01" value="1.1" id="gain">
+<div class="end"><span>0</span><span>2.40</span></div></div>
+<fieldset><legend data-t="presets"></legend><div class="presets">
+<button data-k=".2">0.20</button><button data-k=".36">0.36</button><button data-k="1">1.00</button><button data-k="1.1">1.10</button><button data-k="2.2">2.20</button>
+</div></fieldset></section>
+<div class="keys" aria-live="polite">
+<div class="mode"><div class="row"><strong>● <span data-t="fresh"></span></strong><span class="eq">u<sub>k</sub> = −K x<sub>k</sub></span></div>
+<div class="val" id="p1"></div><div class="badge" id="s1"></div></div>
+<div class="mode"><div class="row"><strong>◇ <span data-t="late"></span></strong><span class="eq">u<sub>k</sub> = −K x<sub>k−1</sub></span></div>
+<div class="val" id="p2"></div><div class="badge" id="s2"></div></div>
+</div>
+<section class="charts">
+<figure><div class="head"><h2 data-t="zplane"></h2></div>
+<svg id="plane" role="img" viewBox="0 0 400 320" aria-describedby="p1 p2"></svg>
+<figcaption data-t="d1"></figcaption></figure>
+<figure><div class="head"><h2 data-t="time"></h2>
+<div class="presets"><button data-n="12">12</button><button data-n="24">24</button><button data-n="48">48</button></div></div>
+<svg id="path" role="img" viewBox="0 0 640 320" aria-describedby="hint"></svg>
+<figcaption><span class="eq">x<sub>−1</sub> = x<sub>0</sub> = 1.</span> <span data-t="d2"></span></figcaption>
+</figure>
+</section>
+<p class="hint" id="hint"></p>
+<details open><summary data-t="proof"></summary>
+<p><b>●</b> <span class="eq">z = 1.2 − K.</span> <span data-t="test1"></span></p>
+<p><b>◇</b> <span class="eq">z² − 1.2z + K = 0.</span> <span data-t="test2"></span></p>
+<p data-t="test3"></p></details>
+<footer><span>Kim Phuc Tran · <i>Automatic Control Theory</i></span>
+<a id="chapter" href="index.html#lab32" data-t="chapter"></a></footer>
+</main>
+<script>
+'use strict';
+const words={
+back:['All labs','Tous les TP','Alle practica','Các bài thực hành'],
+lab:['Digital control','Commande numérique','Digitale regeling','Điều khiển số'],
+title:['One sample late','Un échantillon de retard','Eén monster te laat','Trễ một mẫu'],
+intro:['Use the same gain in both loops. Can one extra sample of delay turn decay into growing oscillations?',
+'Appliquez le même gain aux deux boucles. Un seul pas de retard peut-il transformer un amortissement en oscillations croissantes ?',
+'Gebruik in beide kringen dezelfde versterking. Kan één extra stap vertraging een uitdovende respons laten overgaan in groeiende oscillaties?',
+'Đặt cùng một hệ số cho hai vòng kín. Trễ thêm một mẫu có thể biến đáp ứng suy giảm thành dao động tăng dần hay không?'],
+gain:['Feedback gain K','Gain de retour K','Terugkoppelversterking K','Hệ số phản hồi K'],
+presets:['Try a special case','Cas particuliers','Bijzondere gevallen','Các trường hợp đặc biệt'],
+fresh:['Current sample','Mesure courante','Huidige meting','Số đo hiện tại'],
+late:['Previous sample','Mesure précédente','Vorige meting','Số đo trước'],
+stable:['Asymptotically stable','Asymptotiquement stable','Asymptotisch stabiel','Ổn định tiệm cận'],
+marginal:['Marginally stable','À la limite de stabilité','Marginaal stabiel','Ổn định biên'],
+unstable:['Unstable','Instable','Instabiel','Mất ổn định'],
+zplane:['Poles in the z-plane','Pôles dans le plan z','Polen in het z-vlak','Cực trên mặt phẳng z'],
+time:['State at sample k','État à l’instant k','Toestand op stap k','Trạng thái tại mẫu k'],
+d1:['The shaded disc has radius 1. The markers give the poles of each loop.',
+'Le disque coloré est de rayon 1. Les symboles indiquent les pôles de chaque boucle.',
+'De gekleurde schijf heeft straal 1. De symbolen geven de polen van elke kring aan.',
+'Đĩa tô màu có bán kính 1. Các ký hiệu chỉ cực của từng vòng kín.'],
+d2:['No external input. The two traces share an automatically scaled vertical axis.',
+'Aucune entrée externe. Les deux courbes partagent une échelle verticale automatique.',
+'Geen externe ingang. De twee lijnen delen een automatisch geschaalde verticale as.',
+'Không có tín hiệu vào từ bên ngoài. Hai đường dùng chung trục đứng tự động đổi tỉ lệ.'],
+proof:['Derive both stability intervals','Retrouver les deux intervalles de stabilité','Leid beide stabiliteitsintervallen af','Suy ra hai khoảng ổn định'],
+test1:['The pole must satisfy |1.2 − K| < 1, giving 0.2 < K < 2.2.',
+'La condition |1.2 − K| < 1 donne 0.2 < K < 2.2.',
+'De voorwaarde |1.2 − K| < 1 geeft 0.2 < K < 2.2.',
+'Điều kiện |1.2 − K| < 1 dẫn đến 0.2 < K < 2.2.'],
+test2:['The quadratic Jury conditions are |K| < 1, K − 0.2 > 0 and K + 2.2 > 0. Together they give 0.2 < K < 1.',
+'Le critère de Jury impose |K| < 1, K − 0.2 > 0 et K + 2.2 > 0. Leur intersection donne 0.2 < K < 1.',
+'De Jury-voorwaarden zijn |K| < 1, K − 0.2 > 0 en K + 2.2 > 0. Samen geven ze 0.2 < K < 1.',
+'Tiêu chuẩn Jury cho đa thức bậc hai đòi hỏi |K| < 1, K − 0.2 > 0 và K + 2.2 > 0. Kết hợp lại được 0.2 < K < 1.'],
+test3:['At each endpoint of its own interval, the loop has simple unit-modulus poles and no pole outside. Its free response is bounded but need not decay. This statement concerns internal stability.',
+'Aux bornes de son propre intervalle, chaque boucle a des pôles simples sur le cercle unité et aucun à l’extérieur. Sa réponse libre reste bornée sans forcément décroître. Il s’agit ici de stabilité interne.',
+'Op elk eindpunt van het eigen interval heeft de kring enkelvoudige polen op de eenheidscirkel en geen polen erbuiten. De vrije respons blijft begrensd maar hoeft niet uit te doven. Dit betreft interne stabiliteit.',
+'Tại mỗi đầu mút của khoảng tương ứng, vòng kín có cực đơn trên đường tròn đơn vị và không có cực nào bên ngoài. Đáp ứng tự do bị chặn nhưng chưa chắc suy giảm về không. Ở đây ta xét ổn định nội tại.'],
+chapter:['Chapter 32 · Python →','Chapitre 32 · Python →','Hoofdstuk 32 · Python →','Chương 32 · Python →'],
+low:['A pole of each loop lies outside the unit circle. Increasing K towards 0.2 brings them closer to +1.',
+'Chaque boucle possède un pôle hors du cercle unité. Quand K augmente vers 0.2, ces pôles se rapprochent de +1.',
+'Beide kringen hebben een pool buiten de eenheidscirkel. Bij toenemende K naderen deze polen +1 als K naar 0.2 gaat.',
+'Mỗi vòng kín có một cực ngoài đường tròn đơn vị. Khi K tăng về 0.2, hai cực này tiến tới +1.'],
+edge:['At K = 0.2 both loops retain a pole at +1. With these initial values, the two states remain exactly 1 and the curves coincide.',
+'Pour K = 0.2, les deux boucles ont un pôle en +1. Avec ces conditions initiales, les deux états restent à 1 et les courbes se superposent.',
+'Bij K = 0.2 hebben beide kringen een pool op +1. Met deze beginwaarden blijven beide toestanden gelijk aan 1 en vallen de lijnen samen.',
+'Khi K = 0.2, cả hai vòng kín đều có cực +1. Với các điều kiện đầu này, hai trạng thái giữ nguyên giá trị 1 nên hai đường trùng nhau.'],
+double:['At K = 0.36 the delayed poles coincide at 0.6. A term proportional to k·0.6ᵏ still decays.',
+'À K = 0.36, les deux pôles retardés coïncident en 0.6. Le terme proportionnel à k·0.6ᵏ tend encore vers zéro.',
+'Bij K = 0.36 vallen beide vertraagde polen samen in 0.6. Een term evenredig met k·0.6ᵏ dooft nog steeds uit.',
+'Với K = 0.36, vòng có trễ có cực kép tại 0.6. Số hạng tỉ lệ với k·0.6ᵏ vẫn tiến về không.'],
+both:['Both states decay. At K above 0.36 the two delayed poles form a complex pair with radius √K.',
+'Les deux états tendent vers zéro. Au-delà de 0.36, les pôles de la boucle retardée sont conjugués complexes de module √K.',
+'Beide toestanden doven uit. Boven K = 0.36 vormen de vertraagde polen een complex geconjugeerd paar met modulus √K.',
+'Cả hai trạng thái đều suy giảm về không. Khi K vượt 0.36, hai cực của vòng trễ là cặp liên hợp phức có môđun √K.'],
+one:['At K = 1 the delayed poles are 0.6 ± 0.8i. The oscillations persist while the current-sample state decays.',
+'À K = 1, les pôles retardés valent 0.6 ± 0.8i. Les oscillations persistent tandis que l’autre état tend vers zéro.',
+'Bij K = 1 zijn de vertraagde polen 0.6 ± 0.8i. De oscillaties houden aan terwijl de andere toestand uitdooft.',
+'Khi K = 1, các cực của vòng trễ là 0.6 ± 0.8i. Dao động duy trì trong khi trạng thái dùng số đo hiện tại tiến về không.'],
+split:['The current-sample loop converges. For the delayed loop, the product of the conjugate poles is K > 1, so their modulus exceeds 1.',
+'La boucle sans retard converge. Avec retard, le produit des pôles conjugués vaut K > 1, donc leur module dépasse 1.',
+'De kring met de huidige meting convergeert. Bij vertraging is het product van de geconjugeerde polen K > 1, dus hun modulus is groter dan 1.',
+'Vòng dùng mẫu hiện tại hội tụ. Trong vòng trễ, tích hai cực liên hợp bằng K > 1 nên môđun mỗi cực lớn hơn 1.'],
+flip:['The current-sample pole is −1. Its state alternates between +1 and −1. The growing delayed trace can hide this on the shared scale.',
+'Le pôle sans retard vaut −1. L’état alterne entre +1 et −1. L’amplitude croissante de la réponse retardée peut masquer cette alternance.',
+'De pool zonder vertraging is −1. De toestand wisselt tussen +1 en −1. De groeiende vertraagde respons kan dit op de gedeelde schaal verhullen.',
+'Vòng dùng mẫu hiện tại có cực −1. Trạng thái luân phiên giữa +1 và −1. Thang chung với đường trễ tăng nhanh có thể che mất điều này.'],
+high:['Both loops diverge. Shorten the plot to 12 samples to compare the early responses.',
+'Les deux boucles divergent. Limitez la courbe à 12 pas pour comparer les premières valeurs.',
+'Beide kringen divergeren. Kies 12 stappen om het begin van de respons te vergelijken.',
+'Cả hai vòng đều phân kỳ. Chọn 12 bước để so sánh giai đoạn đầu.']
+};
+
+const $=id=>document.getElementById(id);
+const languages=['en','fr','nl','vi'];
+const query=new URLSearchParams(location.search);
+let lang=Math.max(0,languages.indexOf(query.get('lang')));
+const t=key=>words[key][lang];
+const colors=['#006c77','#ae4421'],grid='#c8d2cf',ink='#465d68';
+const supplied=Number(query.get('k'));
+if(query.has('k')&&Number.isFinite(supplied)&&supplied>=0&&supplied<=2.4)$('gain').value=supplied;
+let N=[12,24,48].includes(+query.get('n'))?+query.get('n'):24;
+function line(x1,y1,x2,y2,c=grid,w=1){
+  return '<line x1="'+x1+'" x2="'+x2+'" y1="'+y1+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+}
+function label(x,y,msg,align='middle',size=15){
+  return '<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" fill="'+ink+'" font-size="'+size+'">'+msg+'</text>';
+}
+function mark(x,y,i,size){
+  if(i===0) return '<circle cx="'+x+'" cy="'+y+'" r="'+size+'" fill="'+colors[0]+'"/>';
+  return '<path d="M'+x+' '+(y-size)+'l'+size+' '+size+' -'+size+' '+size+' -'+size+' -'+size+'Z" stroke="'+colors[1]+'" fill="none" stroke-width="2.4"/>';
+}
+function plane(poles){
+  const x=v=>200+91*v, y=v=>160-91*v;
+  let out='<circle cx="200" cy="160" r="91" fill="#e1eeea" stroke="#698a86" stroke-width="1.7"/>';
+  for(const a of [-1,0,1]){
+    out+=line(x(a),13,x(a),307,a?grid:ink)+line(28,y(a),372,y(a),a?grid:ink);
+    out+=label(x(a)+(a?0:-11),y(0)+21,a);
+    if(a)out+=label(x(0)-11,y(a)-6,a);
+  }
+  out+=label(376,151,'Re','end')+label(209,19,'Im','start');
+  poles.forEach(([re,im],i)=>{out+=mark(x(re),y(im),i,i===0?5.8:10)});
+  $('plane').innerHTML=out;
+}
+function trace(K,N){
+  const a=[1],b=[1];
+  for(let k=0;k<N;k++){
+    a.push((1.2-K)*a[k]);
+    b.push(1.2*b[k]-K*(k===0?1:b[k-1]));
+  }
+  return [a,b];
+}
+function path(series){
+  const peak=Math.max(...series.flat().map(Math.abs));
+  const order=10**Math.floor(Math.log10(peak));
+  const lim=Math.ceil(peak/order*5)*order/5;
+  const x=k=>84+538*k/N, y=v=>148-v/lim*122;
+  let out='';
+  for(const s of [-1,-.5,0,.5,1]){
+    const v=s*lim;
+    out+=line(84,y(v),622,y(v),s===0?ink:grid);
+    const txt=Math.abs(v)>=1e4?v.toExponential(1).replace('e+','e'):String(+v.toFixed(2));
+    out+=label(73,y(v)+6,txt,'end',17);
+  }
+  for(let k=0;k<=N;k+=N/6){
+    out+=line(x(k),26,x(k),270)+label(x(k),295,k,'middle',17);
+  }
+  out+=label(82,17,'x[k]','start',16)+label(620,316,'k','middle',17);
+  series.forEach((v,i)=>{
+    const points=v.map((u,k)=>x(k)+','+y(u)).join(' ');
+    out+='<polyline points="'+points+'" fill="none" stroke="'+colors[i]+'" stroke-width="2" '+(i?'stroke-dasharray="6 4"':'')+'/>';
+    v.forEach((u,k)=>{out+=mark(x(k),y(u),i,i?5:3.3)});
+  });
+  $('path').innerHTML=out;
+}
+function solve(tick){
+  const K=tick/100, p=(120-tick)/100;
+  const d=Math.sqrt(Math.abs(36-tick)/100);
+  const c=tick>36;
+  const poles=[[p,0],c?[.6,d]:[.6+d,0],c?[.6,-d]:[.6-d,0]];
+  const rho=[Math.abs(p),c?Math.sqrt(K):.6+d];
+  const states=[220,100].map(hi=>tick<20||tick>hi?2:tick===20||tick===hi?1:0);
+  const note=tick<20?'low':tick===20?'edge':tick===36?'double':tick<100?'both':tick===100?'one':tick<220?'split':tick===220?'flip':'high';
+  return {K,p,d,c,poles,rho,states,note};
+}
+function sync(){
+  const tick=Math.round(Number($('gain').value)*100);
+  const {K,p,d,c,poles,rho,states,note}=solve(tick);
+  $('readout').value=K.toFixed(2);
+  document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===K));
+  document.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===N));
+  const fmt=v=>v.toFixed(4).replace('-','−');
+  $('p1').textContent='z = '+fmt(p)+'  ·  ρ = '+fmt(rho[0]);
+  $('p2').textContent='z = '+(c?'0.6 ± '+fmt(d)+'i':tick===36?'0.6 (×2)':fmt(.6+d)+', '+fmt(.6-d))+'  ·  ρ = '+fmt(rho[1]);
+  states.forEach((state,i)=>{
+    const el=$('s'+(i+1));
+    el.dataset.state=state;
+    el.textContent=t(['stable','marginal','unstable'][state]);
+  });
+  $('hint').textContent=t(note);
+  plane(poles); path(trace(K,N));
+  const url=new URL(location.href);
+  url.searchParams.set('lang',languages[lang]);
+  url.searchParams.set('k',K.toFixed(2));
+  url.searchParams.set('n',N);
+  if(location.protocol==='https:'||location.protocol==='http:')history.replaceState(null,'',url);
+}
+function translate(){
+  const code=languages[lang];
+  document.documentElement.lang=code;
+  document.title=t('title')+' · Kim Phuc Tran';
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===code));
+  document.querySelectorAll('[data-t]').forEach(b=>b.textContent=t(b.dataset.t));
+  $('plane').setAttribute('aria-label',t('zplane'));
+  $('path').setAttribute('aria-label',t('time'));
+  $('back').href='index.html?lang='+code;
+  $('chapter').href='index.html?lang='+code+'#lab32';
+  sync();
+}
+$('gain').addEventListener('input',sync);
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{$('gain').value=b.dataset.k;sync()});
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{N=+b.dataset.n;sync()});
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=languages.indexOf(b.dataset.lang);translate()});
+translate();
+</script>
+</body></html>
