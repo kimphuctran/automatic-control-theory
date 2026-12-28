@@ -6,8 +6,8 @@ First prepared in 2009 and taught in 2009–2012, the core materials were edited
 
 | Student edition | Read online | Download |
 | --- | --- | --- |
-| English, 178 pages | [Read the English textbook](https://cdn.jsdelivr.net/gh/kimphuctran/automatic-control-theory@5dbf26f31b329d6b49a97a5f825be33e90056a63/textbook/Automatic_Control_Theory_Student.pdf) | [Download the English PDF](https://raw.githubusercontent.com/kimphuctran/automatic-control-theory/5dbf26f31b329d6b49a97a5f825be33e90056a63/textbook/Automatic_Control_Theory_Student.pdf) |
-| Tiếng Việt, 186 trang | [Đọc giáo trình tiếng Việt](https://cdn.jsdelivr.net/gh/kimphuctran/automatic-control-theory@5dbf26f31b329d6b49a97a5f825be33e90056a63/textbook/Ly_thuyet_dieu_khien_tu_dong.pdf) | [Tải PDF tiếng Việt](https://raw.githubusercontent.com/kimphuctran/automatic-control-theory/5dbf26f31b329d6b49a97a5f825be33e90056a63/textbook/Ly_thuyet_dieu_khien_tu_dong.pdf) |
+| English, 178 pages | [Read the English textbook](https://kimphuctran.github.io/automatic-control-theory/textbook/Automatic_Control_Theory_Student.pdf) | [Download the English PDF](https://raw.githubusercontent.com/kimphuctran/automatic-control-theory/master/textbook/Automatic_Control_Theory_Student.pdf) |
+| Tiếng Việt, 186 trang | [Đọc giáo trình tiếng Việt](https://kimphuctran.github.io/automatic-control-theory/textbook/Ly_thuyet_dieu_khien_tu_dong.pdf) | [Tải PDF tiếng Việt](https://raw.githubusercontent.com/kimphuctran/automatic-control-theory/master/textbook/Ly_thuyet_dieu_khien_tu_dong.pdf) |
 
 Browse the chapter questions and experiments in [English](../README.md#python-experiments), [français](../README.fr.md), [Nederlands](../README.nl.md) or [tiếng Việt](../README.vi.md).
 

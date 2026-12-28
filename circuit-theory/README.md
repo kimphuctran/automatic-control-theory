@@ -1,6 +1,6 @@
 # Circuit Theory · Lý thuyết mạch
 
-Kim Phuc Tran · Phan Chau Trinh University · Expanded bilingual author’s edition, December 2026
+Kim Phuc Tran · Expanded bilingual author’s edition, December 2026
 
 [Read the English book](https://kimphuctran.github.io/automatic-control-theory/circuit-theory/) · [Đọc sách bằng tiếng Việt](https://kimphuctran.github.io/automatic-control-theory/circuit-theory/vi/) · [Bilingual Springer Nature LaTeX source](src/Circuit_Theory_Springer_LaTeX.zip)
 
@@ -15,7 +15,7 @@ Kim Phuc Tran · Phan Chau Trinh University · Expanded bilingual author’s edi
 
 Which measurement would change an engineer’s decision? Part I develops balance equations, meter loading and two-terminal equivalents. Part II connects transient and sinusoidal observations to circuit parameters. Part III examines XAI work from 2014–2018, then identifies which RC parameters a waveform can support. Part IV traces the author’s early instrumentation work to research on measurement error, a five-resistor bridge manuscript with Kim Duc Tran, and a proposed prospective evaluation motivated by Human-Centered Learning Mechanics. Fifteen chapters share worked examples, 42 solved problems, reproducible experiments, a glossary, references and an index.
 
-Trang lịch sử nối đề tài cảm biến hồng ngoại và mạch vi điện tử tại Đại học Phan Châu Trinh (2010–2011), bài báo về sai số đo công bố trực tuyến năm 2016, và nghiên cứu mạng điện trở năm 2026. Chương 14 tính lại các cận cho mạch cầu từ năm số đọc gốc. Chương 15 thiết kế một đánh giá tiến cứu về việc chấp thuận quy tắc mới. Các cỡ mẫu ở chương này là kết quả tính toán phục vụ thiết kế.
+Trang lịch sử nối đề tài cảm biến hồng ngoại và mạch vi điện tử (2010–2011), bài báo về sai số đo công bố trực tuyến năm 2016, và nghiên cứu mạng điện trở năm 2026. Chương 14 tính lại các cận cho mạch cầu từ năm số đọc gốc. Chương 15 thiết kế một đánh giá tiến cứu về việc chấp thuận quy tắc mới. Các cỡ mẫu ở chương này là kết quả tính toán phục vụ thiết kế.
 
 [Bridge manuscript and public data](https://github.com/kimphuctran/resistive-network-certificates) · [Measurement-error paper](https://doi.org/10.1002/qre.2087) · [HCLM preprint, version 4](https://arxiv.org/abs/2605.22940v4)
 

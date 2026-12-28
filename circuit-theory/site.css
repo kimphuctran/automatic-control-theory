@@ -11,11 +11,11 @@ a:hover,a:focus-visible{color:var(--rust)}
 :focus-visible{outline:2px solid var(--rust);outline-offset:3px}
 .skip{position:absolute;left:1rem;top:-6rem;padding:.4rem;background:white;z-index:3}.skip:focus{top:.5rem}
 body>nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:16px;border-bottom:1px solid var(--rule);font-size:1rem}
-.brand{font-weight:bold;text-decoration:none}
+.brand{color:#226E93;font-weight:bold;text-decoration:none}
 .navlinks{display:flex;gap:7px 18px;align-items:center;flex-wrap:wrap}
 .navlinks a[aria-current]{color:var(--ink);text-decoration:none;font-weight:bold}
 .hero{padding-block:clamp(32px,5vw,70px) clamp(28px,4vw,48px);display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(20px,4.8vw,60px);align-items:center}
-h1{font-size:clamp(44px,6.1vw,77px);line-height:1.05;letter-spacing:-.03em}
+h1{color:#226E93;font-size:clamp(44px,6.1vw,77px);line-height:1.05;letter-spacing:-.03em}
 .by{font-size:1rem;color:var(--rust);margin-bottom:.53rem}
 .subtitle{margin-top:.45rem;color:var(--teal);font-size:clamp(23px,2.4vw,32px);line-height:1.19}
 .intro{margin-top:.95rem;max-width:60ch}
