@@ -12,6 +12,13 @@
 
 Faites une prédiction, lancez la simulation et modifiez une hypothèse. Dans votre compte rendu, distinguez démonstration, vérification numérique et observation.
 
+## Commande des robots · 21 / 24
+
+Prolongement des TP 21 et 24. Modifiez la période, la charge et la limite de couple d’un bras de manutention. Testez ensuite la récupération de l’équilibre lorsque chaque pas dure 10 ms de plus. Comparez les pôles locaux à la simulation avec saturation et déterminez la frontière du bassin d’attraction.
+
+[**Bras industriel**](https://kimphuctran.github.io/automatic-control-theory/robotics/?lang=fr&case=arm) · [**Équilibre humanoïde**](https://kimphuctran.github.io/automatic-control-theory/robotics/?lang=fr&case=humanoid)  
+Cours · [PDF EN](https://kimphuctran.github.io/automatic-control-theory/robotics/Control_EN.pdf) · [PDF VI](https://kimphuctran.github.io/automatic-control-theory/robotics/Control_VI.pdf) · [Python](robotics/robot_control.py) · [Colab](https://colab.research.google.com/github/kimphuctran/automatic-control-theory/blob/master/robotics/Robot_Control.ipynb) · [Jupyter](robotics/Robot_Control.ipynb)
+
 ## Enseignement, rédaction et révision du manuel
 
 De 2009 à 2018, j’ai enseigné les matières suivantes à l’université Phan Chau Trinh (PCT) et à l’université Dong A (UDA).

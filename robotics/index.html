@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot control · Automatic Control Theory · Kim Phuc Tran</title>
+<meta name="description" content="Two interactive control experiments on a pick-and-place arm and humanoid balance. Analyse delayed torque and foot placement with the matching Python notebook.">
+<style>
+:root{--ink:#10283c;--paper:#f7f6f1;--teal:#006c77;--rust:#aa4225;--line:#c8d2cf;--muted:#465d68;--mint:#72e0ce;--orange:#ffac75;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:1rem/1.65 var(--sans);background:var(--paper)}.wrap{width:min(1150px,93%);margin:auto}a{color:var(--teal);text-underline-offset:4px}button,a,input,select{touch-action:manipulation}button,select{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:5px;padding:7px 13px;cursor:pointer}button:hover,select:hover{border-color:var(--teal)}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}:focus-visible{outline:3px solid #d28535;outline-offset:3px}
+nav,.row,.modes,.cap,.actions,.legend,footer,.dial label,.reading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav,.cap,.dial label,.reading,footer{justify-content:space-between}nav{padding:15px 0}nav a{font:600 1.15rem var(--serif);text-decoration:none;color:var(--ink)}nav button{font-size:.82rem;padding:5px 9px;border-color:transparent}.hero{background:var(--ink);color:#fff;padding:30px 0 25px}.hero p{margin:7px 0 0;color:#e1ebea;max-width:75ch}small,.tag{font:bold .73rem/1.45 var(--sans);letter-spacing:.13em;text-transform:uppercase}.hero .tag{color:var(--mint)}h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.13;margin:0}h1{font-size:clamp(2rem,4vw,3.55rem);letter-spacing:-.03em;margin:8px 0}.hero .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}.actions{gap:9px;min-width:225px;justify-content:flex-end}.actions a{color:white;border:1px solid #789194;text-decoration:none;padding:6px 12px;font-size:.86rem;border-radius:4px}.actions a:hover{color:var(--mint)}
+.modes{margin:24px 0 18px}.modes button{font-weight:600;line-height:1.35;padding:12px 19px}.modes #reset{font-weight:500;margin-left:auto;border:0;text-decoration:underline;text-underline-offset:4px}.lab{display:grid;grid-template-columns:30% 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:white}.controls{padding:24px;background:#eff3ef;border-right:1px solid var(--line)}.controls h2{font-size:1.55rem}.dial{margin-top:19px}.dial label,.reading{font-size:.9rem;font-weight:550;line-height:1.42}.dial output,.reading output{color:var(--teal);font-variant-numeric:tabular-nums;font-weight:700}input[type=range]{width:100%;margin:12px 0 0;accent-color:var(--teal);cursor:pointer}input[type=checkbox]{accent-color:var(--teal);width:18px;height:18px;flex-shrink:0}select{width:100%;font-size:.88rem;margin-top:8px;background:white}#hint{color:var(--muted);font-size:.84rem;margin:20px 0 0}#compare{background:white;margin-top:21px;border-color:var(--teal);color:var(--teal);font-weight:600;font-size:.9rem}
+.display{min-width:0;padding:20px 25px 24px}.tag{color:var(--rust)}.cap h2{font-size:1.7rem;max-width:96%}.view{display:grid;grid-template-columns:36% 1fr;align-items:center;gap:10px;margin:12px 0 6px}svg{display:block;width:100%;font:13px var(--sans);overflow:visible}.legend{gap:14px;font-size:.78rem;color:var(--muted);justify-content:flex-end;margin-bottom:8px}.legend span:before{content:'';display:inline-block;width:21px;border-top:3px solid var(--teal);margin:0 6px 3px 0}.legend span+span:before{border-top:2px dashed var(--rust)}.metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0 10px;border-block:1px solid var(--line);padding:11px 0}.metrics div{padding:0 12px;border-right:1px solid var(--line)}.metrics div:first-child{padding-left:0}.metrics div:last-child{border:0}.metrics strong{display:block;color:var(--ink);font-size:clamp(1rem,1.8vw,1.43rem);font-weight:550;font-variant-numeric:tabular-nums}.metrics span{font-size:.78rem;line-height:1.3;display:block;color:var(--muted)}.verdict{line-height:1.5;margin:10px 0 0;padding-left:13px;border-left:4px solid var(--teal);font-size:.94rem}.verdict.warn{border-color:var(--rust)}.under{margin:16px 0 24px}.under a,.under button{font-size:.9rem}.under button{color:var(--teal);background:white}.lesson{display:grid;grid-template-columns:1.24fr 1fr;gap:4%;border-block:1px solid var(--line);padding:28px 0 36px}h3{font-size:1.6rem;margin-bottom:13px}.lesson p{margin:8px 0 15px}.eq{font:1.05rem/1.7 var(--serif);padding:10px 14px;background:#e6eeed;overflow-wrap:anywhere;border-radius:5px}details{border-block:1px solid var(--line);padding-block:12px;margin:14px 0}summary{cursor:pointer;color:var(--teal);font-weight:650}footer{padding:18px 0 32px;font-size:.83rem;color:var(--muted)}#limits{font-size:.85rem;color:var(--muted)}.check{display:flex;align-items:center;gap:7px;margin-top:20px;font-size:.92rem;line-height:1.42;cursor:pointer}
+@media(max-width:890px){.hero .wrap{display:block}.actions{margin-top:14px;justify-content:flex-start}.lab,.lesson{display:block}.controls{border-right:none;border-bottom:1px solid var(--line);padding:17px}#sliders{display:grid;grid-template-columns:1fr 1fr;gap:4px 19px}.lesson article+article{margin-top:25px}#hint{margin-top:12px}}@media(max-width:560px){nav{gap:5px}.hero{padding:24px 0}.modes{gap:6px}.modes button{padding:9px 10px;font-size:.9rem}.view{grid-template-columns:1fr;gap:5px}.view svg:first-child{max-width:210px;margin:auto}.display{padding:15px}.dial label{gap:4px}.metrics div{padding:0 6px}.metrics strong{font-size:.92rem}.metrics span{font-size:.74rem}.cap h2{font-size:1.5rem}.legend{justify-content:start}#sliders{gap:5px 12px}.dial{margin-top:12px}.actions{min-width:0}.dial select{font-size:.8rem}#compare{margin-top:14px}.reading{gap:4px}}@media(max-width:370px){#sliders{display:block}.metrics{display:block}.metrics div{padding:4px 0;border:0}.metrics strong{display:inline}}@media print{body{background:white}.hero{background:white;color:var(--ink)}.hero p,.hero .tag{color:var(--ink)}nav,.actions,.modes,.under,#compare{display:none}.lab{break-inside:avoid}.lesson{display:block}}
+</style></head>
+<body><nav class="wrap"><a id="home" href="../">← Automatic Control Theory</a><div id="languages"><button lang="en">EN</button><button lang="fr">FR</button><button lang="nl">NL</button><button lang="vi">VI</button></div></nav>
+<header class="hero"><div class="wrap"><div><div class="tag">Kim Phuc Tran &nbsp; / &nbsp; 21 + 24</div><h1 id="title"></h1><p id="subtitle"></p></div><div class="actions"><a href="Control_EN.pdf">PDF · EN</a><a href="Control_VI.pdf">PDF · VI</a><a href="https://colab.research.google.com/github/kimphuctran/automatic-control-theory/blob/master/robotics/Robot_Control.ipynb">Colab</a></div></div></header>
+<main class="wrap">
+<div class="modes"><button id="arm"></button><button id="walk"></button><button id="reset"></button></div>
+<div class="lab"><section class="controls"><h2 id="params"></h2><div id="sliders"></div><button id="compare"></button><p id="hint"></p></section>
+<section class="display"><div class="cap"><h2 id="question"></h2></div>
+<div class="view"><svg id="sketch" role="img" viewBox="0 0 260 195"></svg><svg id="graph" role="img" viewBox="0 0 440 210"></svg></div>
+<div class="legend"><span id="current"></span><span id="baseline"></span></div>
+<label class="reading" for="step"><span id="label"></span><output id="readout"></output></label><input id="step" type="range" min="0" value="0" step="1">
+<div class="metrics" id="results"></div><p role="status" id="verdict" class="verdict"></p></section></div>
+<div class="row under"><button id="csv"></button><a href="robot_control.py" download>Python</a> · <a href="Robot_Control.ipynb" download>Jupyter</a> · <a id="repo" href="https://github.com/kimphuctran/automatic-control-theory/tree/master/robotics">GitHub</a> · <a id="source"></a></div>
+<section class="lesson"><article><h3 id="how"></h3><div id="model"></div></article><article><h3 id="try"></h3><p id="task"></p><details><summary id="solution"></summary><div id="answer"></div></details><p id="limits"></p></article></section>
+<footer><span>Kim Phuc Tran · Automatic Control Theory · 2026</span><a id="ref"></a></footer>
+</main><script>
+"use strict";
+
+const terms={
+title:['Robot control','Commande des robots','Robotregeling','Điều khiển robot'],
+subtitle:['A late command changes the motion. Compare a factory arm placing a part with a humanoid taking a recovery step.','Une commande tardive modifie le mouvement. Comparez la dépose d’une pièce par un bras industriel et un pas de rattrapage humanoïde.','Een vertraagd commando verandert de beweging. Vergelijk een robotarm die een onderdeel plaatst met een humanoïde robot die zijn evenwicht herstelt.','Lệnh đến trễ làm thay đổi chuyển động ra sao? So sánh cánh tay gắp đặt trong nhà máy với bước chân lấy lại thăng bằng của robot hình người.'],
+arm:['21 · Industrial arm','21 · Bras industriel','21 · Industriële robotarm','21 · Robot công nghiệp'],
+walk:['24 · Humanoid balance','24 · Équilibre humanoïde','24 · Evenwicht van een humanoïde','24 · Robot hình người'],
+reset:['Reset','Réinitialiser','Herstellen','Đặt lại'],
+params:['Experiment settings','Paramètres','Instellingen','Thông số thí nghiệm'],
+current:['Your settings','Votre réglage','Jouw instellingen','Thiết lập hiện tại'],
+how:['From physics to the update rule','Du modèle à la récurrence','Van model naar stapvergelijking','Từ mô hình đến phương trình sai phân'],
+try:['Predict before running','Prédire avant de simuler','Voorspel de uitkomst','Dự đoán trước khi chạy'],
+solution:['Check your reasoning','Vérifier le raisonnement','Controleer je redenering','Đối chiếu lời giải'],
+csv:['Download trace · CSV','Télécharger la trace · CSV','Meetreeks downloaden · CSV','Tải chuỗi mô phỏng · CSV'],
+mass:['Payload','Charge utile','Nuttige last','Khối lượng tải'],
+h:['Sample period','Période','Bemonsteringstijd','Chu kỳ lấy mẫu'],
+limit:['Torque limit','Couple maximal','Koppellimiet','Giới hạn mômen'],
+g:['Friction compensation g','Compensation du frottement g','Wrijvingscompensatie g','Hệ số bù ma sát g'],
+late:['Delay actuation by one sample','Retarder le couple d’une période','Koppel één periode uitstellen','Trễ chấp hành một chu kỳ'],
+x:['Initial position x','Position initiale x','Beginpositie x','Vị trí ban đầu x'],
+v:['Initial speed v','Vitesse initiale v','Beginsnelheid v','Vận tốc đầu v'],
+reach:['Step reach L','Portée du pas L','Maximale stap L','Tầm bước L'],
+extra:['Extra time per step','Retard à chaque pas','Extra tijd per stap','Trễ thêm mỗi bước'],
+noLate:['Apply immediately','Appliquer sans retard','Direct toepassen','Tác động ngay'],
+addLate:['Add one sample of delay','Ajouter une période de retard','Eén periode vertragen','Thêm một chu kỳ trễ'],
+addTen:['Try +10 ms','Essayer +10 ms','Probeer +10 ms','Thử trễ thêm 10 ms'],
+rmTen:['Remove extra delay','Supprimer le retard','Vertraging wegnemen','Bỏ trễ thêm'],
+hintA:['The arm starts 0.25 rad from the target. The two traces differ only in the timing of the torque.','Le bras démarre à 0,25 rad de la cible. Seul l’instant d’application du couple diffère entre les courbes.','De arm start 0,25 rad van het doel. Alleen het tijdstip waarop het koppel ingaat verschilt.','Góc ban đầu lệch 0,25 rad so với đích. Hai đường chỉ khác thời điểm tác động của mômen.'],
+hintH:['The dashed curve uses 300 ms steps. The first point combines position and velocity. Stop after 12 steps or when |z| exceeds 0.45 m.','La courbe en tirets utilise des pas de 300 ms. Le premier point combine position et vitesse. Arrêt après 12 pas ou si |z| dépasse 0,45 m.','De stippellijn gebruikt stappen van 300 ms. Het eerste punt combineert positie en snelheid. Stop na 12 stappen of bij |z| groter dan 0,45 m.','Đường đứt ứng với bước 300 ms. Điểm đầu kết hợp vị trí và vận tốc. Dừng sau 12 bước hoặc khi |z| vượt 0,45 m.'],
+qa:['Will the gripper settle on target?','La pince se stabilise-t-elle sur la cible ?','Komt de grijper tot rust op het doel?','Tay gắp có ổn định tại đích?'],
+qh:['Can the next steps recover balance?','Les pas suivants rétabliront-ils l’équilibre ?','Kan de robot zijn evenwicht herwinnen?','Những bước tiếp theo có giúp lấy lại thăng bằng?'],
+now:['Immediate','Sans retard','Direct','Không trễ'],
+delay:['One tick late','Retard d’une période','Eén stap later','Trễ một nhịp'],
+sample:['Sample','Échantillon','Monster','Mẫu'],
+step:['Step','Pas','Stap','Bước'],
+target:['Target','Cible','Doel','Đích'],
+foot:['Stance foot','Pied d’appui','Standvoet','Chân trụ'],
+radius:['Local pole radius','Rayon spectral local','Lokale spectraalstraal','Bán kính phổ cục bộ'],
+peak:['Peak |q| at samples','Pic de |q| aux instants de mesure','Piek |q| op meetpunten','Đỉnh |q| tại mẫu'],
+tip:['Final tool error','Écart final de la pince','Eindfout grijper','Sai lệch đầu gắp cuối'],
+bound:['Basin radius','Rayon du bassin','Straal attractiegebied','Bán kính miền hút'],
+one:['One-step limit','Limite en un pas','Grens voor één stap','Giới hạn một bước'],
+margin:['Initial margin','Marge initiale','Beginmarge','Biên ban đầu'],
+stable:['Locally stable. A pole test alone cannot certify the entire torque-limited motion.','Stabilité locale. Le test des pôles ne certifie pas tout le mouvement avec saturation.','Lokaal stabiel. De polen alleen bewijzen de stabiliteit van de volledige begrensde beweging niet.','Ổn định cục bộ. Kiểm tra cực chưa đủ để kết luận cho toàn bộ chuyển động khi có giới hạn mômen.'],
+unstable:['The equilibrium is locally unstable. Even a small final error can be a transient crossing.','L’équilibre est localement instable. Une faible erreur finale peut être un passage transitoire.','Het evenwicht is lokaal instabiel. Een kleine eindfout kan tijdelijk zijn.','Điểm cân bằng mất ổn định cục bộ. Sai số cuối nhỏ có thể chỉ do cánh tay vừa đi ngang qua đích.'],
+critical:['Near a unit pole modulus. Check the boundary separately.','Module proche de un. Examiner la frontière séparément.','Poolmodulus dicht bij één. Onderzoek de grens apart.','Môđun cực gần 1. Cần kiểm tra biên riêng.'],
+inside:['Inside the basin. Repeated steps converge in the stated model.','Dans le bassin. Les pas successifs convergent dans ce modèle.','Binnen het attractiegebied. Opeenvolgende stappen convergeren in dit model.','Nằm trong miền hút. Chuỗi bước hội tụ theo mô hình đã nêu.'],
+outside:['Outside the basin. Even a maximum step cannot reduce this offset.','Hors du bassin. Même un pas maximal ne peut réduire cet écart.','Buiten het attractiegebied. Zelfs de grootste stap kan deze afwijking niet verkleinen.','Ngoài miền hút. Ngay cả bước dài nhất cũng không giảm được độ lệch này.'],
+edge:['At the boundary the offset persists.','Sur la frontière, l’écart persiste.','Op de grens blijft de afwijking bestaan.','Tại biên, độ lệch giữ nguyên.'],
+optimal:['An optimally placed step can cancel the offset.','Un pas optimal peut annuler l’écart.','Eén optimale stap kan de afwijking opheffen.','Một bước tối ưu có thể triệt tiêu độ lệch.'],
+more:['One-step cancellation exceeds reach.','L’annulation en un pas dépasse la portée.','Eén stap zou te groot zijn.','Muốn triệt tiêu trong một bước cần vượt tầm bước.'],
+ta:['At the default load, compare 40 ms with 10 ms. At each period add one tick of delay. Which setting changes the local verdict? Repeat with the fitted coefficient 4.5.','À charge initiale, comparez 40 et 10 ms. Ajoutez une période de retard dans chaque cas. Quand le diagnostic local change-t-il ? Recommencez avec le coefficient estimé 4,5.','Vergelijk bij de standaardlast 40 en 10 ms met en zonder één periode vertraging. Wanneer verandert de lokale stabiliteit? Herhaal met de geschatte waarde 4,5.','Với tải mặc định, so sánh 40 ms và 10 ms. Thử trễ một nhịp ở mỗi chu kỳ. Trường hợp nào đổi kết luận ổn định cục bộ? Lặp lại với hệ số ước lượng 4,5.'],
+th:['Start at 0.10 m and 0.30 m/s. How many milliseconds can a slow perception module add on every step before the initial offset reaches the basin boundary? Then try 0.33 m/s.','Partez de 0,10 m et 0,30 m/s. Quel retard constant de perception amène l’écart initial à la frontière du bassin ? Essayez ensuite 0,33 m/s.','Start bij 0,10 m en 0,30 m/s. Welke constante waarnemingsvertraging brengt de beginafwijking op de grens? Probeer daarna 0,33 m/s.','Bắt đầu ở 0,10 m và 0,30 m/s. Bộ nhận dạng chậm thêm bao nhiêu mili giây mỗi bước sẽ đưa trạng thái đầu đến biên miền hút? Sau đó thử 0,33 m/s.'],
+aa:['With g = 2.6 the delay moves ρ from 0.8780 to 1.1076 at 40 ms. At 10 ms both radii are below one. At 40 ms even immediate control with g = 4.5 gives ρ ≈ 1.0040. The friction estimate comes from a different operating regime.','Avec g = 2,6 et 40 ms, le retard fait passer ρ de 0,8780 à 1,1076. À 10 ms, les deux rayons restent inférieurs à un. Avec g = 4,5 à 40 ms, même sans retard, ρ ≈ 1,0040. Le frottement a été estimé dans un autre régime.','Met g = 2,6 bij 40 ms stijgt ρ door de vertraging van 0,8780 naar 1,1076. Bij 10 ms blijven beide waarden onder één. Bij 40 ms met g = 4,5 is ρ zelfs zonder vertraging ongeveer 1,0040. De wrijving werd in een ander werkgebied geschat.','Với g = 2,6 tại 40 ms, trễ làm ρ tăng từ 0,8780 lên 1,1076. Tại 10 ms cả hai bán kính đều dưới 1. Tại 40 ms, ngay cả khi tác động tức thời với g = 4,5, ta có ρ ≈ 1,0040. Hệ số ma sát được ước lượng ở chế độ khác.'],
+ah:['With L = 0.30 m and z₀ = 0.20 m the strict limit is d < ln(1 + L/|z₀|)/3 − 0.30 ≈ 5.43 ms. At 0.33 m/s the initial offset is 0.21 m, outside the basin even without extra delay.','Avec L = 0,30 m et z₀ = 0,20 m, il faut d < ln(1 + L/|z₀|)/3 − 0,30 ≈ 5,43 ms. À 0,33 m/s, z₀ = 0,21 m est déjà hors du bassin sans retard.','Bij L = 0,30 m en z₀ = 0,20 m geldt strikt d < ln(1 + L/|z₀|)/3 − 0,30 ≈ 5,43 ms. Bij 0,33 m/s is z₀ = 0,21 m zelfs zonder vertraging buiten het gebied.','Với L = 0,30 m và z₀ = 0,20 m, điều kiện chặt là d < ln(1 + L/|z₀|)/3 − 0,30 ≈ 5,43 ms. Tại 0,33 m/s, z₀ = 0,21 m đã nằm ngoài miền hút dù không có trễ thêm.'],
+la:['Simulation only. One rigid horizontal axis, no gravity torque, backlash, contact or flexible modes. Never use these gains on hardware.','Simulation uniquement. Axe horizontal rigide, sans couple de gravité, jeu, contact ni flexion. Ne pas transférer ces gains sur machine.','Alleen simulatie. Eén starre horizontale beweging zonder zwaartekrachtskoppel, speling, contact of buiging. Neem de versterkingen niet over op een machine.','Chỉ mô phỏng một chuyển động xoay trong mặt phẳng ngang, bỏ qua mômen trọng lực, khe hở, tiếp xúc và độ mềm. Không dùng các hệ số này trên máy thật.'],
+lh:['Simulation only. Constant height, point contacts, instantaneous support changes and no slip. The drawing marks the divergent component, not the physical torso.','Simulation uniquement. Hauteur fixe, contacts ponctuels, changement d’appui instantané, sans glissement. Le repère indique la composante divergente, pas le torse.','Alleen simulatie. Constante hoogte, puntcontacten, onmiddellijke steunwissels en geen slip. De markering toont de divergente component, niet de romp.','Chỉ mô phỏng với chiều cao cố định, tiếp xúc điểm, đổi chân trụ tức thời và không trượt. Dấu trên hình biểu diễn thành phần phân kỳ, không phải thân robot.']
+};
+const lawA='<p class="eq">J = 0.12 + 0.60²m &nbsp;·&nbsp; Jq̈ + q̇ = u<br>rₖ = −80qₖ + (g − 5)vₖ<br>cₖ = clip(rₖ, −U, U)</p>';
+const lawH='<p class="eq">z = (x − p) + v/ω &nbsp;·&nbsp; ω = 3 s⁻¹<br>T = 0.300 s + d &nbsp;·&nbsp; a = exp(ωT)<br>zₖ₊₁ = azₖ − clip(3.1zₖ, −L, L)</p>';
+terms.modelA=[
+'<p>A gripper rotates in a horizontal plane. The part is a point mass m at 0.60 m. The inertia J includes the empty arm. The target is q = 0, v = q̇ and U limits the motor torque.</p>'+lawA+'<p>Hold cₖ or the previous cₖ₋₁ for h seconds. Start with zero stored torque. With viscous friction b = 1, set s = 1 − exp(−h/J). Then v⁺ = (1 − s)v + su and q⁺ = q + Jsv + (h − Js)u. Use seconds in both equations.</p><p>Include the stored torque as a third state when delayed. Compute ρ as the largest pole modulus before clipping. A chord of length 1.20 |sin(q/2)| m separates the tool and the target. Drag the sample slider to inspect each held torque.</p>',
+'<p>La pince tourne dans le plan horizontal. La pièce de masse m est à 0,60 m de l’axe. J inclut le bras à vide. La cible est q = 0, v = q̇ et U limite le couple moteur.</p>'+lawA+'<p>Maintenir cₖ ou la valeur précédente cₖ₋₁ durant h secondes. Initialiser la mémoire à zéro. Avec b = 1 et s = 1 − exp(−h/J), on obtient v⁺ = (1 − s)v + su et q⁺ = q + Jsv + (h − Js)u.</p><p>En cas de retard, le couple mémorisé devient le troisième état. Le rayon ρ est le module maximal des pôles sans saturation. La distance entre la pince et la cible vaut 1,20 |sin(q/2)| m. Parcourir les instants pour lire le couple appliqué.</p>',
+'<p>Een grijper draait in het horizontale vlak. De puntmassa m zit op 0,60 m van de as. J omvat de lege arm. Het doel is q = 0, v = q̇ en U begrenst het motorkoppel.</p>'+lawA+'<p>Houd cₖ of de vorige waarde cₖ₋₁ gedurende h seconden vast. Begin met nul in het geheugen. Voor b = 1 en s = 1 − exp(−h/J) geldt v⁺ = (1 − s)v + su en q⁺ = q + Jsv + (h − Js)u.</p><p>Bij vertraging is het opgeslagen koppel de derde toestand. De grootste poolmodulus zonder begrenzing is ρ. De afstand tot het doel is 1,20 |sin(q/2)| m. Beweeg de schuifregelaar om het toegepaste koppel te zien.</p>',
+'<p>Tay gắp quay trong mặt phẳng ngang, mang tải điểm m cách trục 0,60 m. J gồm cả quán tính tay máy khi không tải. Đích là q = 0, v = q̇ và U giới hạn mômen.</p>'+lawA+'<p>Giữ lệnh cₖ hoặc lệnh trước cₖ₋₁ trong h giây. Khởi tạo mômen lưu bằng 0. Với hệ số cản b = 1, đặt s = 1 − exp(−h/J). Khi đó v⁺ = (1 − s)v + su và q⁺ = q + Jsv + (h − Js)u.</p><p>Khi có trễ, mômen lưu là trạng thái thứ ba. Bán kính phổ ρ là môđun cực lớn nhất khi chưa bão hòa. Khoảng cách từ tay gắp tới đích là 1,20 |sin(q/2)| m. Kéo thanh chọn mẫu để xem mômen đã tác động.</p>'
+];
+terms.modelH=[
+'<p>The centre of mass above a point foot at p obeys ẍ = ω²(x − p). Its divergent component z grows as ż = ωz. Set p₀ = 0 and convert extra milliseconds to seconds.</p>'+lawH+'<p>The next foot shifts by at most L. A freely chosen step can cancel z exactly when |z| ≤ L/a. The fixed gain 3.1 may require several steps. In the slider range |a − 3.1| &lt; 1, so small offsets contract.</p><p>In saturation, the boundary solves aR − L = R. Thus |z| &lt; R = L/(a − 1) gives recovery. A point on the boundary stays there. The green band marks this interval for the selected timing. The step trace retains the first point beyond the plotting threshold.</p>',
+'<p>Avec un pied ponctuel en p, le centre de masse vérifie ẍ = ω²(x − p). La composante divergente croît selon ż = ωz. Prendre p₀ = 0 et convertir le retard en secondes.</p>'+lawH+'<p>Le déplacement du pied est limité à L. Un pas librement choisi peut annuler z si et seulement si |z| ≤ L/a. Avec le gain 3,1 plusieurs pas peuvent être nécessaires. Sur la plage proposée, |a − 3,1| &lt; 1 assure la contraction locale.</p><p>En saturation, aR − L = R. Le retour exige |z| &lt; R = L/(a − 1). À la frontière, l’écart persiste. La bande verte représente ce domaine. Le tracé conserve le premier point au-delà du seuil.</p>',
+'<p>Voor het massamiddelpunt boven een puntvoet op p geldt ẍ = ω²(x − p). De divergente component groeit volgens ż = ωz. Neem p₀ = 0 en zet de vertraging om in seconden.</p>'+lawH+'<p>De voet verschuift hoogstens L. Eén vrij gekozen stap kan z op nul brengen als en slechts als |z| ≤ L/a. Met de vaste versterking 3,1 kunnen meerdere stappen nodig zijn. Hier geldt |a − 3,1| &lt; 1, dus kleine afwijkingen krimpen.</p><p>Bij verzadiging volgt de grens uit aR − L = R. Herstel vereist |z| &lt; R = L/(a − 1). Op de grens blijft de afwijking bestaan. De groene strook toont het gebied. Het eerste punt voorbij de stopgrens blijft zichtbaar.</p>',
+'<p>Khối tâm phía trên chân trụ điểm p thỏa ẍ = ω²(x − p). Thành phần phân kỳ z tăng theo ż = ωz. Đặt p₀ = 0 và đổi trễ từ mili giây ra giây.</p>'+lawH+'<p>Chân mới dịch tối đa L. Nếu được chọn tự do, một bước có thể triệt tiêu z khi và chỉ khi |z| ≤ L/a. Với hệ số cố định 3,1, robot có thể cần nhiều bước. Trên dải điều chỉnh, |a − 3,1| &lt; 1 nên độ lệch nhỏ co lại.</p><p>Khi bước bão hòa, biên thỏa aR − L = R. Điều kiện phục hồi là |z| &lt; R = L/(a − 1). Trên biên, độ lệch giữ nguyên. Vùng xanh biểu diễn khoảng này. Đồ thị giữ lại điểm đầu tiên vượt ngưỡng dừng.</p>'
+];
+const $=id=>document.getElementById(id),langs=['en','fr','nl','vi'],url=new URL(location.href);
+let lang=langs.includes(url.searchParams.get('lang'))?url.searchParams.get('lang'):'en',walk=url.searchParams.get('case')==='humanoid';
+const tr=k=>terms[k][langs.indexOf(lang)],fmt=(x,n=2)=>x.toLocaleString(lang,{minimumFractionDigits:n,maximumFractionDigits:n,useGrouping:false});
+const clip=(x,l)=>Math.min(l,Math.max(-l,x));
+function quad(b,c){const d=b*b-4*c;return d<0?Math.sqrt(c):(Math.abs(b)+Math.sqrt(d))/2}
+function cubic(b,c,d){
+ // Deflate one real root of s^3+b*s^2+c*s+d using a Cauchy bound.
+ const B=1+Math.max(Math.abs(b),Math.abs(c),Math.abs(d));
+ let lo=-B,hi=B;
+ for(let k=0;k<80;k++){const m=(lo+hi)/2;if(((m+b)*m+c)*m+d<0)lo=m;else hi=m}
+ const r=(lo+hi)/2;return Math.max(Math.abs(r),quad(b+r,c+r*(b+r)))
+}
+function armModel(m,ms,g,L,late){
+ const J=.12+.36*m,h=ms/1000,s=-Math.expm1(-h/J),a=J*s,b=1-s,c=h-a,k=-80,l=g-5;
+ const rho=late?cubic(-1-b,b-l*s-k*c,l*s+k*(c*b-a*s)):quad(-(1+c*k+b+s*l),(1+c*k)*(b+s*l)-(a+c*l)*s*k);
+ const rows=[];let q=.25,v=0,w=0;
+ for(let i=0;i<=Math.floor(2/h+1e-12);i++){
+  const r=k*q+l*v,cmd=clip(r,L),u=late?w:cmd;
+  rows.push([i,i*h,q,v,r,u,1200*Math.abs(Math.sin(q/2))]);
+  q=q+a*v+c*u;v=b*v+s*u;w=cmd;
+ }
+ rows.at(-1)[4]=rows.at(-1)[5]='';
+ return {rows,rho,y:rows.map(r=>r[2]),L,h,columns:'sample,t_s,q_rad,v_rad_s,request_Nm,applied_Nm,tool_error_mm'};
+}
+function walkModel(x,v,d,L){
+ const T=.300+d/1000,A=Math.exp(3*T),R=L/(A-1),rows=[];let z=x+v/3;
+ for(let i=0;i<=12;i++){
+  const end=i===12||Math.abs(z)>.45,u=clip(3.1*z,L);
+  rows.push([i,i*T,z,end?'':u,R,L/A]);
+  if(end) break;
+  z=A*z-u;
+ }
+ return {rows,y:rows.map(r=>r[2]),L,R,A,T,columns:'step,t_s,z_m,next_step_m,basin_radius_m,one_step_limit_m'};
+}
+const navy='#10283c',teal='#006c77',rust='#aa4225',line='#ccd8d8';
+function path(d,c,w=1.5,dash=''){return '<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+dash+'"/>'}
+function dot(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function label(x,y,t,col=navy,anchor='middle'){return '<text x="'+x+'" y="'+y+'" fill="'+col+'" text-anchor="'+anchor+'">'+t+'</text>'}
+let result,base;
+function draw(){
+ const i=+$('step').value,r=result.rows[i],z=r[2],xmax=walk?12:result.rows.length-1;
+ const top=Math.max(.01,...result.y.map(Math.abs),...base.y.map(Math.abs),walk?result.R:0)*1.13;
+ const X=t=>58+367*t/xmax,Y=y=>101-71*y/top;
+ let plot=label(54,16,walk?'z (m)':'q (rad)',navy,'start');
+ if(walk)plot+='<rect x="58" y="'+Y(result.R)+'" width="367" height="'+(Y(-result.R)-Y(result.R))+'" fill="#e1f1ec"/>';
+ for(let a of [-1,0,1]){
+  const y=a*top/1.13;
+  plot+=path('M58 '+Y(y)+'H425',a?line:'#92a4a9',1)+label(52,Y(y)+4,fmt(y),navy,'end');
+ }
+ for(let a=0;a<=4;a++){
+  let t=a*xmax/4;plot+=label(X(t),191,walk?t:fmt(t*result.h,2));
+ }
+ plot+=label(425,16,walk?'k':'t (s)',navy,'end');
+ function curve(data,color,w,dash){
+  let p=path(data.y.map((y,j)=>(j?'L':'M')+X(j)+' '+Y(y)).join(' '),color,w,dash);
+  if(walk)p+=data.y.map((y,j)=>dot(X(j),Y(y),3,color)).join('');
+  return p;
+ }
+ plot+=curve(base,rust,2,'5 4')+curve(result,teal,2.3,'')+path('M'+X(i)+' 25V173',navy,1,'3 4')+dot(X(i),Y(z),4.8,navy);
+ $('graph').innerHTML=plot;$('graph').setAttribute('aria-label',tr('current')+' / '+$('baseline').textContent+' '+(walk?'z (m)':'q (rad)'));
+ let fig='';
+ if(!walk){
+  const fit=Math.abs(z)>.51;
+  fig=(fit?'<g transform="translate(77 30) scale(.60)">':'<g>')+dot(85,98,74,'#eff3f3')+path('M85 98H231',rust,1.5,'4 4')+dot(206,98,8,rust)+label(209,z>=0?123:70,tr('target'),rust);
+  fig+='<g transform="rotate('+(-z*180/Math.PI)+' 85 98)">'+path('M85 98H188',navy,17)+path('M91 98H181',teal,8)+path('M205 86H187V110H205',navy,4)+dot(206,98,8,teal)+'</g>'+dot(85,98,17,navy)+dot(85,98,7,'white')+'</g>'+label(132,193,'q = '+fmt(z,4)+' rad');
+  $('readout').textContent='k = '+i+'  ·  '+fmt(r[1],3)+' s  ·  '+(r[5]===''?'—':fmt(r[5])+' N·m');
+ }else{
+  const P=130,S=113/Math.max(.35,result.L,Math.abs(z),result.R),xx=P+S*z;
+  fig='<rect x="'+(P-S*result.R)+'" y="130" width="'+(2*result.R*S)+'" height="23" rx="3" fill="#cae6df"/>';
+  fig+=path('M12 142H248',navy,1.4)+path('M'+(P-S*result.L)+' 167v7h'+(2*S*result.L)+'v-7',rust,1.6)+label(130,192,'±'+fmt(result.L)+' m',rust);
+  fig+=dot(130,26,12,navy)+path('M130 46V86M114 50H146M114 50L99 80M146 50L161 80M130 86L126 112L130 139H143M130 86L160 104L179 123H189',navy,7)+label(123,158,tr('foot'),navy,'end');
+  fig+=path('M'+xx+' 113V144',teal,2)+dot(xx,142,6,teal)+label(126,10,'z = '+fmt(z,4)+' m',teal);
+  $('readout').textContent='k = '+i+'  ·  '+fmt(r[1],3)+' s  ·  z = '+fmt(z,4)+' m';
+ }
+ $('sketch').innerHTML=fig;$('sketch').setAttribute('aria-label',(walk?'z = '+fmt(z,4)+' m':'q = '+fmt(z,4)+' rad'));
+}
+const num=k=>+$(k).value;
+function update(){
+ let metrics,warning,verdict;
+ document.querySelectorAll('.dial input').forEach(t=>$(t.id+'Val').textContent=fmt(+t.value,+t.dataset.n)+' '+t.dataset.unit);
+ if(!walk){
+  const m=num('mass'),h=num('h'),g=num('g'),l=num('limit'),late=$('late').checked;
+  result=armModel(m,h,g,l,late);base=armModel(m,h,g,l,!late);
+  $('baseline').textContent=tr(late?'now':'delay');$('compare').textContent=tr(late?'noLate':'addLate');
+  metrics=[['radius',fmt(result.rho,4)],['peak',fmt(Math.max(...result.y.map(Math.abs)),3)+' rad'],['tip',fmt(result.rows.at(-1)[6],3)+' mm']];
+  warning=result.rho>=1-1e-8;verdict=tr(Math.abs(1-result.rho)<1e-8?'critical':warning?'unstable':'stable');
+ }else{
+  const x=num('x'),v=num('v'),d=num('extra'),L=num('reach');
+  result=walkModel(x,v,d,L);base=walkModel(x,v,0,L);
+  $('baseline').textContent='300 ms';$('compare').textContent=tr(d===10?'rmTen':'addTen');
+  const z=Math.abs(result.y[0]),margin=result.R-z;
+  metrics=[['bound',fmt(result.R,4)+' m'],['one',fmt(L/result.A,4)+' m'],['margin',fmt(margin*1000,2)+' mm']];
+  warning=margin<=1e-10;verdict=tr(Math.abs(margin)<1e-10?'edge':warning?'outside':'inside')+' '+tr(z<=L/result.A+1e-10?'optimal':'more');
+ }
+ $('results').innerHTML=metrics.map(([k,t])=>'<div><span>'+tr(k)+'</span><strong>'+t+'</strong></div>').join('');
+ $('verdict').textContent=verdict;$('verdict').className='verdict'+(warning?' warn':'');
+ $('step').max=result.y.length-1;$('step').value=Math.min(+$('step').value,result.y.length-1);draw();
+}
+function dial(k,a,b,s,t,n,u){return '<div class="dial"><label for="'+k+'">'+tr(k)+'<output id="'+k+'Val"></output></label><input id="'+k+'" type="range" min="'+a+'" max="'+b+'" step="'+s+'" value="'+t+'" data-n="'+n+'" data-unit="'+u+'"></div>'}
+function render(keep=false){
+ const memory=keep?[...$('sliders').querySelectorAll('input,select')].map(e=>[e.id,e.value,e.checked]):[];
+ document.documentElement.lang=lang;
+ for(let k of ['title','subtitle','arm','walk','reset','params','current','how','try','solution','csv'])$(k).textContent=tr(k);
+ $('home').href='../?lang='+lang;
+ $('arm').setAttribute('aria-pressed',!walk);$('walk').setAttribute('aria-pressed',walk);
+ document.querySelectorAll('#languages button').forEach(b=>b.setAttribute('aria-pressed',b.lang===lang));
+ $('sliders').innerHTML=walk?dial('x',-.2,.2,.01,.1,2,'m')+dial('v',-.6,.6,.01,.3,2,'m/s')+dial('reach',.15,.45,.01,.3,2,'m')+dial('extra',0,100,1,0,0,'ms'):
+ dial('mass',0,2,.05,.5,2,'kg')+dial('h',5,100,5,40,0,'ms')+dial('limit',4,28,1,12,0,'N·m')+'<div class="dial"><label for="g">'+tr('g')+'</label><select id="g">'+[0,2.6,4.5].map(g=>'<option value="'+g+'" '+(g===2.6?'selected':'')+'>'+fmt(g,1)+' N·m·s/rad</option>').join('')+'</select></div><label class="check"><input id="late" type="checkbox">'+tr('late')+'</label>';
+ for(let [k,v,c] of memory){$(k).value=v;if(c!==undefined)$(k).checked=c}
+ if(!keep){$('step').value=0;document.querySelector('details').open=false}
+ $('question').textContent=tr(walk?'qh':'qa');$('label').textContent=tr(walk?'step':'sample');
+ $('hint').textContent=tr(walk?'hintH':'hintA');
+ $('task').textContent=tr(walk?'th':'ta');$('answer').textContent=tr(walk?'ah':'aa');$('limits').textContent=tr(walk?'lh':'la');
+ $('model').innerHTML=tr(walk?'modelH':'modelA');
+ $('source').href='../?lang='+lang+'#lab'+(walk?24:21);$('source').textContent='Lab '+(walk?24:21)+'';
+ $('ref').href=walk?'https://groups.csail.mit.edu/robotics-center/public_papers/Pratt05.pdf':'https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-4-motion-control-with-torque-or-force-inputs-part-1-of-3/';
+ $('ref').textContent=walk?'Pratt & Tedrake · Capture point':'Lynch & Park · Modern Robotics §11.4';
+ url.searchParams.set('lang',lang);url.searchParams.set('case',walk?'humanoid':'arm');
+ if(location.protocol!=='file:')history.replaceState(null,'',url);
+ update();
+}
+$('languages').onclick=e=>{if(e.target.lang && langs.includes(e.target.lang)){lang=e.target.lang;render(true)}};
+$('walk').onclick=()=>{walk=true;render()};$('arm').onclick=()=>{walk=false;render()};
+$('reset').onclick=()=>render();$('sliders').oninput=update;$('step').oninput=draw;
+$('compare').onclick=()=>{if(walk)$('extra').value=num('extra')===10?0:10;else $('late').checked=!$('late').checked;update()};
+$('csv').onclick=()=>{
+ const out=[result.columns,...result.rows.map(r=>r.join(','))].join('\r\n')+'\r\n';
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/csv;charset=utf-8'}));a.download=walk?'humanoid.csv':'industrial_arm.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+render();</script></body></html>

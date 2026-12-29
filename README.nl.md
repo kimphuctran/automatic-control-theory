@@ -12,6 +12,13 @@
 
 Voorspel de uitkomst, voer het experiment uit en verander één aanname. Maak in je verslag onderscheid tussen een bewijs, een numerieke controle en een waarneming.
 
+## Robotregeling · 21 / 24
+
+Uitbreiding van practica 21 en 24. Verander de bemonsteringstijd, last en koppellimiet van een robotarm. Onderzoek daarna of een humanoïde robot zijn evenwicht kan herstellen als elke stap 10 ms langer duurt. Vergelijk de lokale polen met een begrensde simulatie en bepaal de grens van het attractiegebied.
+
+[**Industriële robotarm**](https://kimphuctran.github.io/automatic-control-theory/robotics/?lang=nl&case=arm) · [**Evenwicht van een humanoïde**](https://kimphuctran.github.io/automatic-control-theory/robotics/?lang=nl&case=humanoid)  
+Lesmateriaal · [PDF EN](https://kimphuctran.github.io/automatic-control-theory/robotics/Control_EN.pdf) · [PDF VI](https://kimphuctran.github.io/automatic-control-theory/robotics/Control_VI.pdf) · [Python](robotics/robot_control.py) · [Colab](https://colab.research.google.com/github/kimphuctran/automatic-control-theory/blob/master/robotics/Robot_Control.ipynb) · [Jupyter](robotics/Robot_Control.ipynb)
+
 ## Onderwijs, totstandkoming en herziening van het boek
 
 Van 2009 tot en met 2018 gaf ik de volgende vakken aan Phan Chau Trinh University (PCT) en Dong A University (UDA).

@@ -117,6 +117,7 @@ pre,code{font-family:var(--mono)}
 </div>
 <div class="tools">
 <a id="stability" class="primary" href="stability.html?lang=en"><span id="interactive"></span><svg aria-hidden="true" width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 8H16M10 2L16 8L10 14"/></svg></a>
+<a id="robotLink" href="robotics/?lang=en">Robot control</a>
 <a id="digital" href="digital.html?lang=en">Poles and delay</a>
 <a href="Python_Labs.zip" download id="zip"></a>
 </div></div>
@@ -199,6 +200,7 @@ languages:'Taal',heading:'Pythonpracticum · 40 experimenten',lead:'Voorspel de 
 vi:{
 languages:'Ngôn ngữ',heading:'Thực hành Python · 40 thí nghiệm',lead:'Hãy dự đoán đáp ứng, chạy mô phỏng rồi thay đổi một giả thiết. Mỗi chương có một bài toán điều khiển, một tệp mã Python và một sổ tay Jupyter.',interactive:'Khảo sát tính ổn định',zip:'Tải bộ thực hành (.zip)',plotTitle:'03  ·  Đáp ứng bước đơn vị',damping:'Tỷ số cản ζ',peak:'Độ quá điều chỉnh',how:'Cách chạy các bài thực hành Python',install:'Tải và giải nén tệp ZIP. Mở cửa sổ dòng lệnh trong thư mục chứa requirements.txt và labs. Sử dụng một môi trường ảo Python 3 mới.',commands:'Cài các thư viện và chạy thí nghiệm đầu tiên. Thay 01 bằng số chương cần thực hành, từ 01 đến 40.',results:'Đối chiếu kết quả trên màn hình với dự đoán và mở tệp PDF trong thư mục figures/. Thay đổi một tham số rồi chạy lại. Các liên kết đến sổ tay Jupyter mở trang GitHub và cần kết nối Internet.',title:'Bài thực hành',query:'Tìm theo chủ đề hoặc số bài',filters:'Lọc theo phần',all:'Tất cả',parts:['Điều khiển phản hồi cổ điển','Trạng thái, ổn định và điều khiển có ràng buộc','Thực hành điều khiển với Python','Học máy trong vòng điều khiển','Ứng dụng trong các hệ thống tích hợp AI',"Điều khiển, bằng chứng và học máy","Điều khiển số và thiết kế bộ điều khiển dự báo","Điều khiển mờ, điều khiển trượt và tính bền vững"],short:['Phản hồi','Trạng thái và ổn định','Công cụ Python','Học máy và học tăng cường','Ứng dụng',"Nghiên cứu","Điều khiển số và MPC","Mờ và trượt"],part:'Phần',counter:'Bài thực hành',empty:'Chưa tìm thấy bài phù hợp. Hãy thử chủ đề khác hoặc chọn tất cả các phần.',github:'Mã nguồn trên GitHub',back:'Về đầu trang',time:'Thời gian (s)',plot:'Đáp ứng bước đơn vị của hệ bậc hai có tần số góc riêng 4 rad/s',notebook:'Sổ tay Jupyter'}
 };
+const robotLinks={"en": ["Robot control", "Industrial arm", "Humanoid balance"], "fr": ["Commande des robots", "Bras industriel", "Équilibre humanoïde"], "nl": ["Robotregeling", "Industriële robotarm", "Evenwicht van een humanoïde"], "vi": ["Điều khiển robot", "Robot công nghiệp", "Thăng bằng robot hình người"]};
 const el=id=>document.getElementById(id);
 const bounds=[0,6,12,15,20,25,30,35,40],roman=['I','II','III','IV','V','VI','VII','VIII'];
 const fmt=(n,d=1)=>n.toLocaleString(lang,{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -246,8 +248,8 @@ function catalogue(){
    let cards='';
    for(let i=bounds[p];i<bounds[p+1];i++){
       const n=String(i+1).padStart(2,'0'), [title,question]=labs[i][lang];
-      if(q && (/^[0-9]{1,2}$/.test(q)?Number(q)!==i+1:!fold([n,'lab'+n+'.py',title,question,labs[i].en[0],words.parts[p]].join(' ')).includes(q)))continue;
-      cards+='<div class="chap" id="lab'+n+'"><span class="idx">'+n+'</span><div class="desc"><strong>'+title+'</strong><p>'+question+'</p></div><div class="resources"><a href="'+readerBase+'Automatic_Control_Theory_Student.pdf#page='+firstPages[i]+'" aria-label="'+pdfWords[lang][6]+' '+n+' (PDF) · EN">PDF EN</a><a href="'+readerBase+'Ly_thuyet_dieu_khien_tu_dong.pdf#page='+firstVI[i]+'" aria-label="'+pdfWords[lang][6]+' '+n+' (PDF) · VI">PDF VI</a><a class="code"   href="labs/lab'+n+'.py" download>'+codeIcon+'lab'+n+'.py</a><a href="https://github.com/kimphuctran/automatic-control-theory/blob/master/notebooks/notebook'+n+'.ipynb" aria-label="'+words.notebook+' '+n+' (GitHub)">'+bookIcon+words.notebook+'</a></div></div>';
+      if(q && (/^[0-9]{1,2}$/.test(q)?Number(q)!==i+1:!fold([n,'lab'+n+'.py',title,question,labs[i].en[0],words.parts[p],i===20||i===23?'robot '+robotLinks[lang][i===20?1:2]:''].join(' ')).includes(q)))continue;
+      cards+='<div class="chap" id="lab'+n+'"><span class="idx">'+n+'</span><div class="desc"><strong>'+title+'</strong><p>'+question+'</p>'+([21,24].includes(i+1)?'<a href="robotics/?lang='+lang+'&amp;case='+(i===20?'arm':'humanoid')+'">'+robotLinks[lang][i===20?1:2]+'</a>':'')+'</div><div class="resources"><a href="'+readerBase+'Automatic_Control_Theory_Student.pdf#page='+firstPages[i]+'" aria-label="'+pdfWords[lang][6]+' '+n+' (PDF) · EN">PDF EN</a><a href="'+readerBase+'Ly_thuyet_dieu_khien_tu_dong.pdf#page='+firstVI[i]+'" aria-label="'+pdfWords[lang][6]+' '+n+' (PDF) · VI">PDF VI</a><a class="code"   href="labs/lab'+n+'.py" download>'+codeIcon+'lab'+n+'.py</a><a href="https://github.com/kimphuctran/automatic-control-theory/blob/master/notebooks/notebook'+n+'.ipynb" aria-label="'+words.notebook+' '+n+' (GitHub)">'+bookIcon+words.notebook+'</a></div></div>';
       count++;
    }
    if(cards)result+='<section><h3><span class="tag">'+words.part+' '+roman[p]+'</span>'+words.parts[p]+'</h3>'+cards+'</section>';
@@ -285,6 +287,7 @@ function render(local){
  circuitLink.textContent=lang==='vi'?'Lý thuyết mạch · Chuyên khảo (2026)':'Circuit Theory · Monograph (2026)';
  const courseParagraph=document.createElement('p');courseParagraph.append(circuitLink);el('origins').append(courseParagraph);
  el('stability').href='stability.html?lang='+lang;
+ el('robotLink').href='robotics/?lang='+lang; el('robotLink').textContent=robotLinks[lang][0];
  el('digital').href='digital.html?lang='+lang; el('digital').textContent={"en": "Poles and delay", "fr": "Pôles et retard", "nl": "Polen en vertraging", "vi": "Cực và độ trễ"}[lang];
  el('skip').textContent=t.title;
  el('query').placeholder=t.query;el('query').setAttribute('aria-label',t.query);

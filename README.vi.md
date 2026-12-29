@@ -14,6 +14,13 @@ Dự đoán kết quả, chạy thí nghiệm rồi thay đổi một giả thi�
 
 **Lý thuyết mạch · Chuyên khảo 2026** · [Sách tiếng Việt](https://kimphuctran.github.io/automatic-control-theory/circuit-theory/vi/) · [English](https://kimphuctran.github.io/automatic-control-theory/circuit-theory/) · [Thực hành RC](https://kimphuctran.github.io/automatic-control-theory/circuit-theory/lab/?lang=vi) · [Nguồn LaTeX Việt–Anh](circuit-theory/src/Circuit_Theory_Springer_LaTeX.zip) · [Nghiên cứu và học liệu](circuit-theory/) · [Thực hành mạch cầu Chương 14 (Colab)](https://colab.research.google.com/github/kimphuctran/automatic-control-theory/blob/master/circuit-theory/lab/Mach_cau_Ban_ghi_29_VI.ipynb)
 
+## Điều khiển robot · 21 / 24
+
+Mở rộng bài 21 và 24. Thay đổi chu kỳ lấy mẫu, tải và giới hạn mômen của cánh tay gắp đặt. Sau đó kiểm tra khả năng lấy lại thăng bằng của robot hình người khi mỗi bước kéo dài thêm 10 ms. So sánh cực cục bộ với mô phỏng có bão hòa và tìm biên miền hút.
+
+[**Robot công nghiệp**](https://kimphuctran.github.io/automatic-control-theory/robotics/?lang=vi&case=arm) · [**Thăng bằng robot hình người**](https://kimphuctran.github.io/automatic-control-theory/robotics/?lang=vi&case=humanoid)  
+Bài giảng · [PDF EN](https://kimphuctran.github.io/automatic-control-theory/robotics/Control_EN.pdf) · [PDF VI](https://kimphuctran.github.io/automatic-control-theory/robotics/Control_VI.pdf) · [Python](robotics/robot_control.py) · [Colab](https://colab.research.google.com/github/kimphuctran/automatic-control-theory/blob/master/robotics/Robot_Control.ipynb) · [Jupyter](robotics/Robot_Control.ipynb)
+
 ## Lịch sử giảng dạy, biên soạn và biên tập
 
 Từ năm 2009 đến năm 2018, tôi giảng dạy các học phần sau tại Trường Đại học Phan Châu Trinh (PCT) và Trường Đại học Đông Á (UDA).

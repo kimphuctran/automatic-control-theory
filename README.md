@@ -14,6 +14,13 @@ Predict a result, run the experiment and change one assumption. In your report d
 
 **Circuit Theory · Expanded 2026 monograph** · [English book](https://kimphuctran.github.io/automatic-control-theory/circuit-theory/) · [Tiếng Việt](https://kimphuctran.github.io/automatic-control-theory/circuit-theory/vi/) · [RC experiment](https://kimphuctran.github.io/automatic-control-theory/circuit-theory/lab/) · [Bilingual LaTeX source](circuit-theory/src/Circuit_Theory_Springer_LaTeX.zip) · [Research bridge and teaching materials](circuit-theory/) · [Chapter 14 bridge lab (Colab)](https://colab.research.google.com/github/kimphuctran/automatic-control-theory/blob/master/circuit-theory/lab/Bridge_Record29_EN.ipynb)
 
+## Robot control · 21 / 24
+
+Extend Labs 21 and 24. Change the sample period, payload and torque limit of a pick-and-place arm. Then test whether a humanoid can recover when every step takes 10 ms longer. Compare a local pole test with constrained simulation and identify the boundary of the recovery region.
+
+[**Industrial arm**](https://kimphuctran.github.io/automatic-control-theory/robotics/?lang=en&case=arm) · [**Humanoid balance**](https://kimphuctran.github.io/automatic-control-theory/robotics/?lang=en&case=humanoid)  
+Lecture notes · [PDF EN](https://kimphuctran.github.io/automatic-control-theory/robotics/Control_EN.pdf) · [PDF VI](https://kimphuctran.github.io/automatic-control-theory/robotics/Control_VI.pdf) · [Python](robotics/robot_control.py) · [Colab](https://colab.research.google.com/github/kimphuctran/automatic-control-theory/blob/master/robotics/Robot_Control.ipynb) · [Jupyter](robotics/Robot_Control.ipynb)
+
 ## Teaching, writing and revision history
 
 From 2009 to 2018, I taught the following courses at Phan Chau Trinh University (PCT) and Dong A University (UDA).
