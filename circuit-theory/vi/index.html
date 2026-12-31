@@ -1,7 +1,15 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lý thuyết mạch · Kim Phuc Tran</title><meta name="description" content="Từ định luật Kirchhoff đến chẩn đoán mạch có thể giải thích">
-<link rel="alternate" hreflang="en" href="../"><link rel="alternate" hreflang="vi" href="./"><link rel="stylesheet" href="../site.css"></head>
+<link rel="alternate" hreflang="en" href="../"><link rel="alternate" hreflang="vi" href="./"><link rel="stylesheet" href="../site.css">
+<style>
+.lab-brief{box-sizing:border-box;min-width:0;max-width:100%;margin:1rem 0;padding:.75rem 1rem;border-inline-start:4px solid #177269;border-radius:0 .45rem .45rem 0;background:#edf7f4;color:#163d3b;font:normal .95rem/1.48 system-ui,sans-serif;text-align:start;overflow-wrap:anywhere;letter-spacing:normal;text-transform:none;grid-column:1/-1}
+.lab-brief .lab-step+.lab-step{margin-top:.28rem}
+.lab-brief .lab-label{font-weight:700;color:#125b53;margin-inline-end:.42em}
+.lab-brief[hidden],html:not(:lang(en)) .lab-brief [lang=en],html:not(:lang(fr)) .lab-brief [lang=fr],html:not(:lang(nl)) .lab-brief [lang=nl],html:not(:lang(vi)) .lab-brief [lang=vi]{display:none}
+@media(max-width:540px){.lab-brief{padding:.65rem .75rem;margin:.75rem 0}}
+</style>
+</head>
 <body><a class="skip" href="#main">Đến nội dung</a>
 <nav aria-label="Điều hướng học phần"><a href="#main" class="brand">Lý thuyết mạch</a><div class="navlinks"><a href="#contents" class="area">Mục lục</a><a href="#research" class="area">Nghiên cứu</a>
 <a data-language href="../" hreflang="en" lang="en" >English</a><a data-language href="./" hreflang="vi" lang="vi" aria-current="page">Tiếng Việt</a>
@@ -257,7 +265,11 @@
 <h3>2. Kiểm tra giá trị thông tin của phép đo</h3><p>Chồng hai đường điện áp trên trình duyệt. Tích RC bằng nhau nên cả hai mạch có hằng số thời gian 100 ms và điện áp khoảng 1,896 V tại thời điểm đó. Dòng ban đầu bằng 3,00 mA và 2,40 mA. Nêu giả thiết về nguồn, điện áp ban đầu của tụ và cảm biến để phân biệt được hai mạch.</p>
 <h3>3. Truy nguyên sai số</h3><p>Chạy mã Python với --csv results.csv. Ở mạch số 7 thuộc nhóm sát ngưỡng, dòng đo là 2,67554 mA. Điện trở ước lượng đạt 1121,27 Ω (+12,13%), trong khi giá trị thật mô phỏng là 1106,67 Ω (+10,67%). Giải thích vì sao ngưỡng 12% dẫn đến quyết định sai. Thảo luận chi phí của một lần đo lại.</p>
 <h3>Sản phẩm nộp</h3><p>Một sơ đồ có chú thích, bảng dự đoán hai dòng, một phép tính chứng minh tính không nhận dạng được và phân tích ngắn về quyết định sai. Báo cáo riêng tỷ lệ đưa ra kết luận 81/120 và tỷ lệ phù hợp trong số kết luận đã đưa ra 80/81.</p>
-</div><div class="resources"><a href="../lab/index.html?lang=vi">Chạy mô phỏng RC</a><a href="../lab/rc_diagnosis.py">Chạy thực nghiệm Python</a></div></section>
+</div>
+<div class="lab-brief">
+<div lang="vi"><div class="lab-step"><span class="lab-label">Mục tiêu</span>Xác định linh kiện nào đã thay đổi khi hai mạch RC có cùng đường cong điện áp.</div><div class="lab-step"><span class="lab-label">Thử làm</span>Chọn chế độ tăng R và giảm C. Đo dòng điện ban đầu, rồi so sánh phép thử thứ hai khi mắc thêm 0 Ω và 500 Ω.</div><div class="lab-step"><span class="lab-label">Ý nghĩa</span>Đường cong điện áp chỉ cho biết tích RC. Dòng điện ban đầu hoặc điện trở mắc thêm đã biết giúp xác định riêng R và C.</div></div>
+</div>
+<div class="resources"><a href="../lab/index.html?lang=vi">Chạy mô phỏng RC</a><a href="../lab/rc_diagnosis.py">Chạy thực nghiệm Python</a></div></section>
 <section class="block" id="reproduce"><h3>Tái lập bản ghi 29</h3><p>Từ thư mục gốc của học phần, chạy hai lệnh dưới đây bằng Python 3.10 trở lên. Đối chiếu kết luận mô phỏng RC với tệp CSV. Với mạch cầu, ghi các điện trở còn khả dĩ, mức thay đổi nhỏ nhất và lớn nhất trước can thiệp, mức thay đổi xấu nhất sau khi mắc nhánh song song và điện dẫn tới hạn.</p><pre><code>python3 lab/rc_diagnosis.py --csv results.csv
 python3 lab/bridge_record29.py</code></pre><div class="resources"><a href="#lecture-14">Đối chiếu bảng mạch cầu</a><a href="https://kimphuctran.github.io/resistive-network-certificates/?lang=vi">Mở mô phỏng mạch cầu</a></div><h3>Thực hành Colab · Từ số đọc đến quyết định trên mạch cầu</h3><div class="resources"><a href="https://colab.research.google.com/github/kimphuctran/automatic-control-theory/blob/master/circuit-theory/lab/Mach_cau_Ban_ghi_29_VI.ipynb">Mở bài mạch cầu trong Colab</a><a href="../lab/Mach_cau_Ban_ghi_29_VI.ipynb">Tải notebook (.ipynb)</a></div><ol class="calculation"><li><strong>Nạp dữ liệu.</strong> Mở notebook và chọn chạy tất cả các ô trong trình đơn Runtime. Tìm năm điện dẫn danh định tính bằng siemens và năm số đọc tương đối ứng với hạt giống 41, bản ghi 29. Số đọc 0,076147 tương ứng khoảng 7,6147%.</li><li><strong>Kiểm tra bài toán thuận.</strong> Xác định hai cực thử và dấu của từng dòng bơm vào nút. Kiểm tra cân bằng dòng thử 1 A và dấu dương của điện trở tương đương tính được. Phân biệt cổng vận hành (0,3) với đầu dò P3 đặt tại (1,3).</li><li><strong>Dựng lại bảng kết quả.</strong> Với mỗi bộ đầu dò, ghi các nhánh lỗi còn phù hợp, mức thay đổi tương đối nhỏ nhất và lớn nhất trước can thiệp, rồi cận lớn nhất sau khi mắc thêm 100 mS song song với R3. So sánh giá trị chưa làm tròn với giới hạn vận hành nghiêm ngặt 2,5%.</li><li><strong>Nộp kết quả và giải thích.</strong> Nộp dự đoán ban đầu, ba dòng kết quả đã tái lập và lời giải thích vì sao hai bộ đầu dò cùng cho kết luận cần kiểm tra nhưng có thể dẫn đến các quyết định can thiệp khác nhau. Đổi điện dẫn nhánh mắc thêm một lần, ghi dự đoán trước rồi báo cáo cận mới.</li></ol></section>
 <section class="block" id="glossary"><h2>Thuật ngữ</h2><dl class="readmeasure glossary">

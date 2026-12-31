@@ -51,6 +51,14 @@ footer{padding:20px 0 30px}
 @media(max-width:830px){header .wrap,.controls{grid-template-columns:1fr;gap:8px}.charts{grid-template-columns:1fr}.keys{gap:12px}.charts figure:first-child{border-bottom:1px solid var(--line);padding-bottom:12px}.head{margin-bottom:5px}}
 @media(max-width:590px){.keys{grid-template-columns:1fr}.mode+.mode{border-top:1px solid var(--line);padding-top:10px}.top{padding:10px 0}.wrap{width:92%}.top a{font-size:.9rem}nav button{padding:5px 7px}.val{font-size:.81rem}h2{font-size:1.4rem}.top,.row{gap:5px}header{padding:15px 0}.presets button{padding:.32rem .55rem}}
 </style>
+
+<style>
+.lab-brief{box-sizing:border-box;min-width:0;max-width:100%;margin:1rem 0;padding:.75rem 1rem;border-inline-start:4px solid #177269;border-radius:0 .45rem .45rem 0;background:#edf7f4;color:#163d3b;font:normal .95rem/1.48 system-ui,sans-serif;text-align:start;overflow-wrap:anywhere;letter-spacing:normal;text-transform:none;grid-column:1/-1}
+.lab-brief .lab-step+.lab-step{margin-top:.28rem}
+.lab-brief .lab-label{font-weight:700;color:#125b53;margin-inline-end:.42em}
+.lab-brief[hidden],html:not(:lang(en)) .lab-brief [lang=en],html:not(:lang(fr)) .lab-brief [lang=fr],html:not(:lang(nl)) .lab-brief [lang=nl],html:not(:lang(vi)) .lab-brief [lang=vi]{display:none}
+@media(max-width:540px){.lab-brief{padding:.65rem .75rem;margin:.75rem 0}}
+</style>
 </head>
 <body>
 <div class="wrap top">
@@ -68,6 +76,13 @@ footer{padding:20px 0 30px}
 <div class="eq">x<sub>k+1</sub> = 1.2 x<sub>k</sub> + u<sub>k</sub></div>
 </div></header>
 <main class="wrap">
+
+<div class="lab-brief">
+<div lang="en"><div class="lab-step"><span class="lab-label">Goal</span>Find a gain that stabilises immediate feedback but fails with a one-sample delay.</div><div class="lab-step"><span class="lab-label">Try it</span>Compare K = 1.00 and 1.10. Match each pole to the corresponding time trace.</div><div class="lab-step"><span class="lab-label">Why it matters</span>A pole on the unit circle can sustain oscillations. Outside it, disturbances can grow. Timing changes which gains work.</div></div>
+<div lang="fr"><div class="lab-step"><span class="lab-label">Objectif</span>Trouver un gain stabilisant en retour immédiat qui ne convient plus avec un retard d’une période.</div><div class="lab-step"><span class="lab-label">À essayer</span>Comparez K = 1,00 et 1,10. Reliez chaque pôle à la courbe temporelle correspondante.</div><div class="lab-step"><span class="lab-label">Enjeu</span>Sur le cercle unité, des oscillations peuvent persister. À l’extérieur, les perturbations peuvent s’amplifier. Le retard modifie les gains admissibles.</div></div>
+<div lang="nl"><div class="lab-step"><span class="lab-label">Doel</span>Zoek een versterking die de lus bij directe terugkoppeling stabiliseert, maar bij één stap vertraging niet meer.</div><div class="lab-step"><span class="lab-label">Probeer het</span>Vergelijk K = 1,00 en 1,10. Koppel elke pool aan de bijbehorende tijdrespons.</div><div class="lab-step"><span class="lab-label">Waarom dit telt</span>Op de eenheidscirkel kunnen oscillaties aanhouden. Erbuiten kunnen verstoringen groeien. Vertraging bepaalt mee welke versterkingen bruikbaar zijn.</div></div>
+<div lang="vi"><div class="lab-step"><span class="lab-label">Mục tiêu</span>Tìm hệ số khuếch đại giúp hệ ổn định khi phản hồi tức thời nhưng mất ổn định khi trễ một mẫu.</div><div class="lab-step"><span class="lab-label">Thử làm</span>So sánh K = 1,00 và 1,10. Đối chiếu vị trí các cực với từng đáp ứng theo thời gian.</div><div class="lab-step"><span class="lab-label">Ý nghĩa</span>Cực trên đường tròn đơn vị có thể duy trì dao động. Cực nằm ngoài có thể khiến sai lệch tăng dần. Khi chọn K, cần tính đến độ trễ.</div></div>
+</div>
 <section class="controls">
 <div><div class="row"><label for="gain" data-t="gain"></label><output id="readout" for="gain"></output></div>
 <input type="range" min="0" max="2.4" step=".01" value="1.1" id="gain">

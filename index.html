@@ -98,6 +98,14 @@ p,#origins,#edition p,#conclusion{line-height:1.65}
 .math{font-family:var(--serif)}
 pre,code{font-family:var(--mono)}
 </style>
+
+<style>
+.lab-brief{box-sizing:border-box;min-width:0;max-width:100%;margin:1rem 0;padding:.75rem 1rem;border-inline-start:4px solid #177269;border-radius:0 .45rem .45rem 0;background:#edf7f4;color:#163d3b;font:normal .95rem/1.48 system-ui,sans-serif;text-align:start;overflow-wrap:anywhere;letter-spacing:normal;text-transform:none;grid-column:1/-1}
+.lab-brief .lab-step+.lab-step{margin-top:.28rem}
+.lab-brief .lab-label{font-weight:700;color:#125b53;margin-inline-end:.42em}
+.lab-brief[hidden],html:not(:lang(en)) .lab-brief [lang=en],html:not(:lang(fr)) .lab-brief [lang=fr],html:not(:lang(nl)) .lab-brief [lang=nl],html:not(:lang(vi)) .lab-brief [lang=vi]{display:none}
+@media(max-width:540px){.lab-brief{padding:.65rem .75rem;margin:.75rem 0}}
+</style>
 </head>
 <body>
 <a class="skip" href="#catalogue" id="skip">Experiments</a>
@@ -124,6 +132,13 @@ pre,code{font-family:var(--mono)}
 <figure>
 <figcaption class="chartTop"><span id="plotTitle"></span><span style="display:grid;text-align:right;gap:3px" aria-live="polite"><span id="peakLabel"></span><span id="peak" class="number"></span></span></figcaption>
 <svg id="curve" role="img" viewBox="0 0 470 208" xmlns="http://www.w3.org/2000/svg"></svg>
+
+<div class="lab-brief">
+<div lang="en"><div class="lab-step"><span class="lab-label">Goal</span>Predict how damping changes overshoot after a step.</div><div class="lab-step"><span class="lab-label">Try it</span>Compare 0.3 and 0.8. Read the peak and count the oscillations.</div><div class="lab-step"><span class="lab-label">Why it matters</span>A smaller peak helps meet a travel limit. Check how quickly the response reaches the target too.</div></div>
+<div lang="fr"><div class="lab-step"><span class="lab-label">Objectif</span>Prévoir l’effet de l’amortissement sur le dépassement en réponse à un échelon.</div><div class="lab-step"><span class="lab-label">À essayer</span>Comparez 0,3 et 0,8. Relevez le pic et comptez les oscillations.</div><div class="lab-step"><span class="lab-label">Enjeu</span>Un pic plus faible aide à respecter une limite de course. Vérifiez aussi le temps nécessaire pour atteindre la consigne.</div></div>
+<div lang="nl"><div class="lab-step"><span class="lab-label">Doel</span>Voorspel hoe de demping de overschrijding bij een stap beïnvloedt.</div><div class="lab-step"><span class="lab-label">Probeer het</span>Vergelijk 0,3 en 0,8. Lees de piek af en tel de oscillaties.</div><div class="lab-step"><span class="lab-label">Waarom dit telt</span>Een lagere piek helpt om binnen de slaggrens te blijven. Kijk ook hoe snel de respons de doelwaarde bereikt.</div></div>
+<div lang="vi"><div class="lab-step"><span class="lab-label">Mục tiêu</span>Dự đoán ảnh hưởng của hệ số tắt dần đến độ quá điều chỉnh khi đầu vào là tín hiệu bậc thang.</div><div class="lab-step"><span class="lab-label">Thử làm</span>So sánh hai mức 0,3 và 0,8. Đọc giá trị đỉnh và đếm số lần dao động.</div><div class="lab-step"><span class="lab-label">Ý nghĩa</span>Đỉnh thấp giúp tránh vượt giới hạn hành trình. Hãy xem cả thời gian đáp ứng đạt giá trị đặt.</div></div>
+</div>
 <div class="tune" role="group" aria-labelledby="damping"><span id="damping"></span><button data-ratio="0.3"></button><button data-ratio="0.5"></button><button data-ratio="0.8"></button></div>
 </figure>
 </div></header>
