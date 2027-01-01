@@ -132,3 +132,9 @@ python -m jupyterlab
 | 38 | [EN](https://kimphuctran.github.io/automatic-control-theory/textbook/Automatic_Control_Theory_Student.pdf#page=214) · [VI](https://kimphuctran.github.io/automatic-control-theory/textbook/Ly_thuyet_dieu_khien_tu_dong.pdf#page=221) | **Sliding mode control** · What disturbance bound makes the reaching argument valid for a positioning stage? | [Python](labs/lab38.py) | [Jupyter](notebooks/notebook38.ipynb) |
 | 39 | [EN](https://kimphuctran.github.io/automatic-control-theory/textbook/Automatic_Control_Theory_Student.pdf#page=221) · [VI](https://kimphuctran.github.io/automatic-control-theory/textbook/Ly_thuyet_dieu_khien_tu_dong.pdf#page=228) | **Sampled sliding and super-twisting** · What remains of the continuous-time guarantee once the input is held between samples? | [Python](labs/lab39.py) | [Jupyter](notebooks/notebook39.ipynb) |
 | 40 | [EN](https://kimphuctran.github.io/automatic-control-theory/textbook/Automatic_Control_Theory_Student.pdf#page=228) · [VI](https://kimphuctran.github.io/automatic-control-theory/textbook/Ly_thuyet_dieu_khien_tu_dong.pdf#page=235) | **Tube MPC and bounded errors** · Compare PI, fuzzy, sliding and tube MPC on the same 41-level drive. Which constraints can you prove? | [Python](labs/lab40.py) | [Jupyter](notebooks/notebook40.ipynb) |
+
+## Project history
+
+My research and teaching in 2016–2023 gave me new ways to explore the stability questions in my 2009 lecture notes. In the materials accompanying the 2026 student editions, I invite readers to change a robot arm’s payload and sampling period and test whether the controller still works.
+
+— Kim Phuc Tran
